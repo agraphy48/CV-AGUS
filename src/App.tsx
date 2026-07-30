@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ShaderCanvas } from './components/ShaderCanvas';
 import { Navbar } from './components/Navbar';
+import { LoginModal } from './components/LoginModal';
 import { Hero } from './components/Hero';
 import { ProfilSection } from './components/ProfilSection';
 import { PengajaranSection } from './components/PengajaranSection';
@@ -64,6 +65,8 @@ export default function App() {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [loggedInUser, setLoggedInUser] = useState<{ name: string; email: string; role: string } | null>(null);
 
   // Save to LocalStorage on updates
   useEffect(() => {
@@ -115,7 +118,9 @@ export default function App() {
           setIsAdminModalOpen(!isAdminModalOpen);
           setIsAdmin(!isAdmin);
         }}
+        onOpenLoginModal={() => setIsLoginModalOpen(true)}
         isAdmin={isAdmin}
+        loggedInUser={loggedInUser}
       />
 
       {/* Main Page Content */}
@@ -204,6 +209,12 @@ export default function App() {
         onAddCourse={handleAddCourse}
         onAddPublication={handleAddPublication}
         onResetData={handleResetData}
+      />
+
+      <LoginModal
+        isOpen={isLoginModalOpen}
+        onClose={() => setIsLoginModalOpen(false)}
+        onLoginSuccess={(user) => setLoggedInUser(user)}
       />
 
     </div>

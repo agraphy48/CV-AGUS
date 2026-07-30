@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FileText, Search, Menu, X, Settings, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { FileText, Search, Menu, X, Settings, GraduationCap, LogIn, LogOut, User } from 'lucide-react';
 import { Profile } from '../types';
 
 interface NavbarProps {
@@ -7,7 +7,9 @@ interface NavbarProps {
   onOpenCvModal: () => void;
   onOpenSearchModal: () => void;
   onToggleAdminModal: () => void;
+  onOpenLoginModal: () => void;
   isAdmin: boolean;
+  loggedInUser: { name: string; email: string; role: string } | null;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -15,7 +17,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenCvModal,
   onOpenSearchModal,
   onToggleAdminModal,
-  isAdmin
+  onOpenLoginModal,
+  isAdmin,
+  loggedInUser
 }) => {
   const [activeSection, setActiveSection] = useState('hero');
   const [isScrolled, setIsScrolled] = useState(false);
@@ -121,6 +125,23 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Action Buttons */}
           <div className="hidden sm:flex items-center gap-2.5">
+            {/* Login / User Button */}
+            {loggedInUser ? (
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                <User className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">{loggedInUser.name}</span>
+              </div>
+            ) : (
+              <button
+                onClick={onOpenLoginModal}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
+                title="Login ke Admin Panel"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Login</span>
+              </button>
+            )}
+
             {/* Search Palette Button */}
             <button
               onClick={onOpenSearchModal}
@@ -196,6 +217,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="flex flex-col gap-2 pt-3 border-t border-slate-800">
+            {loggedInUser ? (
+              <div className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30">
+                <User className="w-4 h-4" />
+                <span>{loggedInUser.name}</span>
+              </div>
+            ) : (
+              <button
+                onClick={() => { setMobileMenuOpen(false); onOpenLoginModal(); }}
+                className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-slate-300 bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Login Admin Panel</span>
+              </button>
+            )}
+
             <button
               onClick={() => { setMobileMenuOpen(false); onOpenCvModal(); }}
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950"

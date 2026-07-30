@@ -73,6 +73,21 @@
                     <input type="email" name="email" value="{{ old('email', $profile->email ?? '') }}" 
                            class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
                 </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">KUM Points</label>
+                    <input type="number" name="kum_points" value="{{ old('kum_points', $profile->kum_points ?? 0) }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Employment Status</label>
+                    <input type="text" name="employment_status" value="{{ old('employment_status', $profile->employment_status ?? '') }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Office Location</label>
+                    <input type="text" name="office_location" value="{{ old('office_location', $profile->office_location ?? '') }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
             </div>
         </div>
         
@@ -102,6 +117,16 @@
                     <input type="number" name="i10_index" value="{{ old('i10_index', $profile->i10_index ?? 0) }}" 
                            class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
                 </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">SINTA Score (3 Year)</label>
+                    <input type="number" step="0.01" name="sinta_score_3yr" value="{{ old('sinta_score_3yr', $profile->sinta_score_3yr ?? 0) }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">SINTA Score (Overall)</label>
+                    <input type="number" step="0.01" name="sinta_score_overall" value="{{ old('sinta_score_overall', $profile->sinta_score_overall ?? 0) }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
             </div>
         </div>
         
@@ -127,6 +152,38 @@
                 <div>
                     <label class="block text-sm font-medium text-slate-400 mb-1">ORCID URL</label>
                     <input type="url" name="orcid" value="{{ old('orcid', $profile->orcid ?? '') }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">ResearchGate URL</label>
+                    <input type="url" name="research_gate" value="{{ old('research_gate', $profile->research_gate ?? '') }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Settings -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <h2 class="text-lg font-semibold text-white mb-4">Additional Settings</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Avatar URL</label>
+                    <input type="url" name="avatar_url" value="{{ old('avatar_url', $profile->avatar_url ?? '') }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Hero Image URL</label>
+                    <input type="url" name="hero_image_url" value="{{ old('hero_image_url', $profile->hero_image_url ?? '') }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Status Badge</label>
+                    <input type="text" name="status_badge" value="{{ old('status_badge', $profile->status_badge ?? '') }}" 
+                           class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Academic Year</label>
+                    <input type="text" name="academic_year" value="{{ old('academic_year', $profile->academic_year ?? '') }}" 
                            class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors">
                 </div>
             </div>

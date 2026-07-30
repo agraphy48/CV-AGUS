@@ -24,8 +24,8 @@ return new class extends Migration
             $table->string('email');
             $table->text('office_location');
             $table->text('bio');
-            $table->json('scholar_stats');
-            $table->json('profiles');
+            $table->json('scholar_stats')->nullable();
+            $table->json('profiles')->nullable();
             $table->string('avatar_url')->nullable();
             $table->string('hero_image_url')->nullable();
             $table->string('status_badge')->nullable();

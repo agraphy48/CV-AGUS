@@ -2,14 +2,20 @@
     "name": "agus-setiawan/cv-agus-laravel",
     "type": "project",
     "description": "Portfolio Website - Agus Setiawan, M.Kom. - Dosen Manajemen Informatika POLSRI",
-    "keywords": ["laravel", "portfolio", "academic", "dosen"],
+    "keywords": [
+        "laravel",
+        "portfolio",
+        "academic",
+        "dosen"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.2",
-        "laravel/framework": "^13.0",
-        "laravel/sanctum": "^4.0",
         "barryvdh/laravel-dompdf": "^3.0",
-        "guzzlehttp/guzzle": "^7.8"
+        "filament/filament": "^3.2",
+        "guzzlehttp/guzzle": "^7.8",
+        "laravel/framework": "^13.0",
+        "laravel/sanctum": "^4.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -34,7 +40,8 @@
     "scripts": {
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
+            "@php artisan package:discover --ansi",
+            "@php artisan filament:upgrade"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"

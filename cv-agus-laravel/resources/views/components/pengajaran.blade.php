@@ -10,7 +10,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse($courses as $course)
             <div class="bento-card rounded-2xl p-6 cursor-pointer" 
-                 @click="courseModal = true; $wire.courseId = '{{ $course->id }}'">
+                 @click="loadCourse('{{ $course->id }}')">
                 <div class="flex items-start justify-between mb-4">
                     <span class="px-2.5 py-1 bg-amber-500/10 text-amber-400 text-xs font-medium rounded-full">{{ $course->code }}</span>
                     <span class="text-xs text-slate-500">{{ $course->sks }} SKS</span>

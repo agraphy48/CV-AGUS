@@ -10,8 +10,8 @@
             <div class="lg:col-span-1">
                 <div class="bento-card rounded-2xl p-6 text-center">
                     <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-2 border-amber-500/30 mb-4">
-                        <img src="{{ $profile->avatar_url ?? 'https://ui-avatars.com/api/?name=Agus+Setiawan&background=amber&color=fff&size=128' }}" 
-                             alt="{{ $profile->name }}" class="w-full h-full object-cover">
+<img src="{{ $profile->avatar_url ?? 'https://ui-avatars.com/api/?name=Agus+Setiawan&background=amber&color=fff&size=128' }}" 
+              alt="{{ $profile->name }}" class="w-full h-full object-top">
                     </div>
                     <h3 class="text-xl font-bold text-white">{{ $profile->name }}, {{ $profile->degree }}</h3>
                     <p class="text-slate-400 text-sm mt-1">{{ $profile->title }}</p>

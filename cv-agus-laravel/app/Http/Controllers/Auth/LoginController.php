@@ -10,6 +10,11 @@ class LoginController extends Controller
 {
     public function login(Request $request)
     {
+        return redirect('/admin/login');
+    }
+
+    public function authenticate(Request $request)
+    {
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required',

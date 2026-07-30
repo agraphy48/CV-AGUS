@@ -12,7 +12,7 @@
             <h3 class="text-xl font-semibold text-white mb-6">Publikasi Ilmiah</h3>
             @forelse($publications as $pub)
             <div class="bento-card rounded-2xl p-6 cursor-pointer" 
-                 @click="pubModal = true; $wire.pubId = '{{ $pub->id }}'">
+                 @click="loadPublication('{{ $pub->id }}')">
                 <div class="flex items-start justify-between gap-4">
                     <div class="flex-1">
                         <div class="flex items-center gap-2 mb-2">

@@ -23,20 +23,24 @@ class AdminController extends Controller
     public function dashboard()
     {
         $stats = [
+            'profile' => Profile::count(),
             'courses' => Course::count(),
             'publications' => Publication::count(),
             'pkmProjects' => PkmProject::count(),
             'certifications' => Certification::count(),
         ];
 
-        return view('admin.dashboard', compact('stats'));
+        $recentCourses = Course::orderBy('semester')->take(5)->get();
+        $recentPublications = Publication::orderBy('year', 'desc')->take(5)->get();
+
+        return view('admin.dashboard', compact('stats', 'recentCourses', 'recentPublications'));
     }
 
     // Profile Management
     public function editProfile()
     {
         $profile = Profile::first();
-        return view('admin.profile.edit', compact('profile'));
+        return view('admin.profile', compact('profile'));
     }
 
     public function updateProfile(Request $request)
@@ -75,7 +79,7 @@ class AdminController extends Controller
         $profile = Profile::first();
         $profile->update($validated);
 
-        return redirect()->route('admin.profile.edit')
+        return redirect()->route('admin.profile')
             ->with('success', 'Profil berhasil diperbarui!');
     }
 
@@ -83,12 +87,7 @@ class AdminController extends Controller
     public function courses()
     {
         $courses = Course::orderBy('semester')->get();
-        return view('admin.courses.index', compact('courses'));
-    }
-
-    public function createCourse()
-    {
-        return view('admin.courses.create');
+        return view('admin.courses', compact('courses'));
     }
 
     public function storeCourse(Request $request)
@@ -116,7 +115,10 @@ class AdminController extends Controller
 
     public function editCourse(Course $course)
     {
-        return view('admin.courses.edit', compact('course'));
+        $course->learning_outcomes = json_decode($course->learning_outcomes);
+        $course->syllabus = json_decode($course->syllabus);
+        $course->recommended_textbooks = json_decode($course->recommended_textbooks);
+        return response()->json($course);
     }
 
     public function updateCourse(Request $request, Course $course)
@@ -153,12 +155,7 @@ class AdminController extends Controller
     public function publications()
     {
         $publications = Publication::orderBy('year', 'desc')->get();
-        return view('admin.publications.index', compact('publications'));
-    }
-
-    public function createPublication()
-    {
-        return view('admin.publications.create');
+        return view('admin.publications', compact('publications'));
     }
 
     public function storePublication(Request $request)
@@ -186,7 +183,9 @@ class AdminController extends Controller
 
     public function editPublication(Publication $publication)
     {
-        return view('admin.publications.edit', compact('publication'));
+        $publication->authors = json_decode($publication->authors);
+        $publication->keywords = json_decode($publication->keywords);
+        return response()->json($publication);
     }
 
     public function updatePublication(Request $request, Publication $publication)
@@ -223,12 +222,7 @@ class AdminController extends Controller
     public function pkmProjects()
     {
         $pkmProjects = PkmProject::orderBy('year', 'desc')->get();
-        return view('admin.pkm.index', compact('pkmProjects'));
-    }
-
-    public function createPkmProject()
-    {
-        return view('admin.pkm.create');
+        return view('admin.pkm', compact('pkmProjects'));
     }
 
     public function storePkmProject(Request $request)
@@ -253,7 +247,8 @@ class AdminController extends Controller
 
     public function editPkmProject(PkmProject $pkmProject)
     {
-        return view('admin.pkm.edit', compact('pkmProject'));
+        $pkmProject->outcomes = json_decode($pkmProject->outcomes);
+        return response()->json($pkmProject);
     }
 
     public function updatePkmProject(Request $request, PkmProject $pkmProject)
@@ -287,7 +282,7 @@ class AdminController extends Controller
     public function certifications()
     {
         $certifications = Certification::orderBy('year', 'desc')->get();
-        return view('admin.certifications.index', compact('certifications'));
+        return view('admin.certifications', compact('certifications'));
     }
 
     public function storeCertification(Request $request)
@@ -308,6 +303,29 @@ class AdminController extends Controller
             ->with('success', 'Sertifikasi berhasil ditambahkan!');
     }
 
+    public function editCertification(Certification $certification)
+    {
+        return response()->json($certification);
+    }
+
+    public function updateCertification(Request $request, Certification $certification)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:500',
+            'issuer' => 'required|string|max:255',
+            'year' => 'required|integer|min:2000|max:2099',
+            'valid_until' => 'nullable|string|max:10',
+            'certificate_no' => 'nullable|string|max:100',
+            'type' => 'required|in:Profesi,Pendidik,Teknis',
+            'icon' => 'required|string|max:100',
+        ]);
+
+        $certification->update($validated);
+
+        return redirect()->route('admin.certifications')
+            ->with('success', 'Sertifikasi berhasil diperbarui!');
+    }
+
     public function deleteCertification(Certification $certification)
     {
         $certification->delete();
@@ -319,7 +337,7 @@ class AdminController extends Controller
     public function awards()
     {
         $awards = Award::orderBy('year', 'desc')->get();
-        return view('admin.awards.index', compact('awards'));
+        return view('admin.awards', compact('awards'));
     }
 
     public function storeAward(Request $request)
@@ -338,6 +356,27 @@ class AdminController extends Controller
             ->with('success', 'Penghargaan berhasil ditambahkan!');
     }
 
+    public function editAward(Award $award)
+    {
+        return response()->json($award);
+    }
+
+    public function updateAward(Request $request, Award $award)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:500',
+            'event' => 'required|string|max:500',
+            'issuer' => 'required|string|max:255',
+            'year' => 'required|integer|min:2000|max:2099',
+            'category' => 'required|string|max:255',
+        ]);
+
+        $award->update($validated);
+
+        return redirect()->route('admin.awards')
+            ->with('success', 'Penghargaan berhasil diperbarui!');
+    }
+
     public function deleteAward(Award $award)
     {
         $award->delete();
@@ -349,7 +388,7 @@ class AdminController extends Controller
     public function organizations()
     {
         $organizations = Organization::all();
-        return view('admin.organizations.index', compact('organizations'));
+        return view('admin.organizations', compact('organizations'));
     }
 
     public function storeOrganization(Request $request)
@@ -367,6 +406,26 @@ class AdminController extends Controller
             ->with('success', 'Organisasi berhasil ditambahkan!');
     }
 
+    public function editOrganization(Organization $organization)
+    {
+        return response()->json($organization);
+    }
+
+    public function updateOrganization(Request $request, Organization $organization)
+    {
+        $validated = $request->validate([
+            'role' => 'required|string|max:255',
+            'organization_name' => 'required|string|max:500',
+            'period' => 'required|string|max:50',
+            'level' => 'required|in:Nasional,Internasional,Institusi',
+        ]);
+
+        $organization->update($validated);
+
+        return redirect()->route('admin.organizations')
+            ->with('success', 'Organisasi berhasil diperbarui!');
+    }
+
     public function deleteOrganization(Organization $organization)
     {
         $organization->delete();
@@ -378,7 +437,7 @@ class AdminController extends Controller
     public function books()
     {
         $books = BookHki::orderBy('year', 'desc')->get();
-        return view('admin.books.index', compact('books'));
+        return view('admin.books', compact('books'));
     }
 
     public function storeBook(Request $request)
@@ -397,6 +456,29 @@ class AdminController extends Controller
 
         return redirect()->route('admin.books')
             ->with('success', 'Buku/HKI berhasil ditambahkan!');
+    }
+
+    public function editBook(BookHki $bookHki)
+    {
+        return response()->json($bookHki);
+    }
+
+    public function updateBook(Request $request, BookHki $bookHki)
+    {
+        $validated = $request->validate([
+            'type' => 'required|in:Buku Ajar,Buku Referensi,Hak Cipta HKI,Paten',
+            'title' => 'required|string|max:500',
+            'year' => 'required|integer|min:2000|max:2099',
+            'registration_number' => 'nullable|string|max:100',
+            'publisher_or_agency' => 'required|string|max:255',
+            'description' => 'required|string',
+            'link' => 'nullable|url',
+        ]);
+
+        $bookHki->update($validated);
+
+        return redirect()->route('admin.books')
+            ->with('success', 'Buku/HKI berhasil diperbarui!');
     }
 
     public function deleteBook(BookHki $bookHki)

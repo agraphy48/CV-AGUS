@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Profile extends Model
 {
@@ -26,11 +27,11 @@ class Profile extends Model
         'i10_index',
         'sinta_score_3yr',
         'sinta_score_overall',
-        'google_scholar_url',
-        'sinta_url',
-        'scopus_url',
-        'orcid_url',
-        'researchgate_url',
+        'google_scholar',
+        'sinta',
+        'scopus',
+        'orcid',
+        'research_gate',
         'avatar_url',
         'hero_image_url',
         'status_badge',
@@ -45,4 +46,35 @@ class Profile extends Model
         'sinta_score_3yr' => 'float',
         'sinta_score_overall' => 'float',
     ];
+
+    protected $appends = [
+        'scholar_stats',
+        'profiles',
+    ];
+
+    protected function scholarStats(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => [
+                'citations' => $this->citations ?? 0,
+                'h_index' => $this->h_index ?? 0,
+                'i10_index' => $this->i10_index ?? 0,
+                'sinta_score_3yr' => $this->sinta_score_3yr ?? 0,
+                'sinta_score_overall' => $this->sinta_score_overall ?? 0,
+            ],
+        );
+    }
+
+    protected function profiles(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => [
+                'google_scholar' => $this->google_scholar ?? '#',
+                'sinta' => $this->sinta ?? '#',
+                'scopus' => $this->scopus ?? '#',
+                'orcid' => $this->orcid ?? '#',
+                'research_gate' => $this->research_gate ?? '#',
+            ],
+        );
+    }
 }

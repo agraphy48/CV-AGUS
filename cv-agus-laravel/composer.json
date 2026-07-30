@@ -7,7 +7,6 @@
     "require": {
         "php": "^8.2",
         "laravel/framework": "^13.0",
-        "laravel/tinker": "^2.9",
         "laravel/sanctum": "^4.0",
         "barryvdh/laravel-dompdf": "^3.0",
         "guzzlehttp/guzzle": "^7.8"

@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Agus Setiawan',
             'email' => 'admin@polsri.ac.id',
             'password' => bcrypt('admin123'),
-            'is_admin' => true,
+            'role' => 'admin',
         ]);
 
         // Create profile

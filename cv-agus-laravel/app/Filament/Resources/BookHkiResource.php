@@ -101,7 +101,7 @@ class BookHkiResource extends Resource
                     ->label('No. Registrasi')
                     ->searchable()
                     ->copyable()
-                    ->monospace()
+                    ->fontFamily('monospace')
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('publisher_or_agency')
                     ->label('Penerbit')

@@ -8,11 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
-    public function login(Request $request)
-    {
-        return redirect('/admin/login');
-    }
-
     public function authenticate(Request $request)
     {
         $credentials = $request->validate([
@@ -23,7 +18,7 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('admin.dashboard'));
+            return redirect()->intended('/admin');
         }
 
         return back()->withErrors([
@@ -38,6 +33,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('http://localhost:3001');
     }
 }

@@ -90,6 +90,7 @@ class CourseResource extends Resource
                         Forms\Components\Textarea::make('prerequisites')
                             ->label('Prasyarat')
                             ->rows(2)
+                            ->maxLength(255)
                             ->placeholder('MI101 Algoritma Pemrograman'),
                         Forms\Components\TagsInput::make('learning_outcomes')
                             ->label('Capaian Pembelajaran')
@@ -162,7 +163,7 @@ class CourseResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->weight('bold')
-                    ->monospace()
+                    ->fontFamily('monospace')
                     ->color('amber'),
                 Tables\Columns\TextColumn::make('title')
                     ->label('Mata Kuliah')

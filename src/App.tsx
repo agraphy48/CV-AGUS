@@ -31,6 +31,8 @@ import {
   initialOrganizations
 } from './data/portfolioData';
 
+const API_BASE = 'http://localhost:8000';
+
 export default function App() {
   // State with Local Storage persistence
   const [profile, setProfile] = useState<Profile>(() => {
@@ -57,6 +59,34 @@ export default function App() {
     const saved = localStorage.getItem('polsri_pkm');
     return saved ? JSON.parse(saved) : initialPkMProjects;
   });
+
+  // Sync data from Laravel on mount
+  useEffect(() => {
+    fetch(`${API_BASE}/api/portfolio`)
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (!data) return;
+        const p = data.profile;
+        if (p) {
+          setProfile({
+            name: p.name, degree: p.degree, title: p.title,
+            institution: p.institution, department: p.department,
+            studyProgram: p.studyProgram, nidn: p.nidn, nip: p.nip,
+            functionalRank: p.functionalRank, kumPoints: p.kumPoints,
+            employmentStatus: p.employmentStatus, email: p.email,
+            officeLocation: p.officeLocation, bio: p.bio,
+            scholarStats: p.scholarStats, profiles: p.profiles,
+            avatarUrl: p.avatarUrl, heroImageUrl: p.heroImageUrl,
+            statusBadge: p.statusBadge, academicYear: p.academicYear,
+          });
+        }
+        if (data.courses) setCourses(data.courses);
+        if (data.publications) setPublications(data.publications);
+        if (data.booksAndHKI) setBooksAndHKI(data.booksAndHKI);
+        if (data.pkmProjects) setPkmProjects(data.pkmProjects);
+      })
+      .catch(() => {});
+  }, []);
 
   // Modal active states
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);

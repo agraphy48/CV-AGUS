@@ -53,3 +53,134 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
         ],
     ]);
 });
+
+// Portfolio API for frontend
+use App\Models\Profile;
+use App\Models\Course;
+use App\Models\Publication;
+use App\Models\BookHki;
+use App\Models\PkmProject;
+use App\Models\Certification;
+use App\Models\Award;
+use App\Models\Organization;
+
+Route::get('/portfolio', function () {
+    $profile = Profile::first();
+    if (!$profile) {
+        return response()->json(['error' => 'No data'], 404);
+    }
+
+    return response()->json([
+        'profile' => [
+            'name' => $profile->name,
+            'degree' => $profile->degree,
+            'title' => $profile->title,
+            'institution' => $profile->institution,
+            'department' => $profile->department,
+            'studyProgram' => $profile->study_program,
+            'nidn' => $profile->nidn,
+            'nip' => $profile->nip,
+            'functionalRank' => $profile->functional_rank,
+            'kumPoints' => (int) $profile->kum_points,
+            'employmentStatus' => $profile->employment_status,
+            'email' => $profile->email,
+            'bio' => $profile->bio,
+            'avatarUrl' => $profile->avatar_url,
+            'heroImageUrl' => $profile->hero_image_url,
+            'statusBadge' => $profile->status_badge,
+            'academicYear' => $profile->academic_year,
+            'officeLocation' => $profile->office_location,
+            'scholarStats' => [
+                'citations' => (int) $profile->citations,
+                'hIndex' => (int) $profile->h_index,
+                'i10Index' => (int) $profile->i10_index,
+                'sintaScore3Yr' => (float) $profile->sinta_score_3yr,
+                'sintaScoreOverall' => (float) $profile->sinta_score_overall,
+            ],
+            'profiles' => [
+                'googleScholar' => $profile->google_scholar,
+                'sinta' => $profile->sinta,
+                'scopus' => $profile->scopus,
+                'orcid' => $profile->orcid,
+                'researchGate' => $profile->research_gate,
+            ],
+        ],
+        'courses' => Course::orderBy('semester')->get()->map(fn($c) => [
+            'id' => (string) $c->id,
+            'code' => $c->code,
+            'title' => $c->title,
+            'englishTitle' => $c->english_title,
+            'semester' => (int) $c->semester,
+            'sks' => (int) $c->sks,
+            'category' => $c->category,
+            'program' => $c->program,
+            'description' => $c->description,
+            'prerequisites' => $c->prerequisites,
+            'learningOutcomes' => json_decode($c->learning_outcomes ?? '[]', true) ?: [],
+            'syllabus' => json_decode($c->syllabus ?? '[]', true) ?: [],
+            'recommendedTextbooks' => json_decode($c->recommended_textbooks ?? '[]', true) ?: [],
+            'iconName' => $c->icon_name,
+        ]),
+        'publications' => Publication::orderBy('year', 'desc')->get()->map(fn($p) => [
+            'id' => (string) $p->id,
+            'title' => $p->title,
+            'authors' => json_decode($p->authors ?? '[]', true) ?: [],
+            'year' => (int) $p->year,
+            'journalOrConference' => $p->journal_or_conference,
+            'publisher' => $p->publisher,
+            'type' => $p->type,
+            'indexation' => $p->indexation,
+            'doi' => $p->doi,
+            'url' => $p->url,
+            'citationCount' => (int) $p->citation_count,
+            'abstract' => $p->abstract,
+            'keywords' => json_decode($p->keywords ?? '[]', true) ?: [],
+        ]),
+        'booksAndHKI' => BookHki::orderBy('year', 'desc')->get()->map(fn($b) => [
+            'id' => (string) $b->id,
+            'type' => $b->type,
+            'title' => $b->title,
+            'year' => (int) $b->year,
+            'registrationNumber' => $b->registration_number,
+            'publisherOrAgency' => $b->publisher_or_agency,
+            'description' => $b->description,
+        ]),
+        'pkmProjects' => PkmProject::orderBy('year', 'desc')->get()->map(fn($p) => [
+            'id' => (string) $p->id,
+            'title' => $p->title,
+            'year' => (int) $p->year,
+            'location' => $p->location,
+            'targetCommunity' => $p->target_community,
+            'partner' => $p->partner,
+            'description' => $p->description,
+            'outcomes' => json_decode($p->outcomes ?? '[]', true) ?: [],
+            'imageUrl' => $p->image_url,
+            'fundingSource' => $p->funding_source,
+        ]),
+        'certifications' => Certification::orderBy('year', 'desc')->get()->map(fn($c) => [
+            'id' => (string) $c->id,
+            'title' => $c->title,
+            'issuer' => $c->issuer,
+            'year' => (int) $c->year,
+            'validUntil' => $c->valid_until,
+            'certificateNo' => $c->certificate_no,
+            'type' => $c->type,
+            'icon' => $c->icon,
+        ]),
+        'awards' => Award::orderBy('year', 'desc')->get()->map(fn($a) => [
+            'id' => (string) $a->id,
+            'title' => $a->title,
+            'event' => $a->event,
+            'issuer' => $a->issuer,
+            'year' => (int) $a->year,
+            'category' => $a->category,
+        ]),
+        'organizations' => Organization::all()->map(fn($o) => [
+            'id' => (string) $o->id,
+            'role' => $o->role,
+            'organizationName' => $o->organization_name,
+            'period' => $o->period,
+            'level' => $o->level,
+        ]),
+    ]);
+});

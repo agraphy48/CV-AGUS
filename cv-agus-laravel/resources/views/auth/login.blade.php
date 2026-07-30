@@ -1,81 +1,86 @@
-@extends('layouts.app')
-
-@section('title', 'Login — Admin CV Agus Setiawan')
-
-@section('content')
-<div class="min-h-screen flex items-center justify-center px-4">
-    <!-- Background Effect -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute -top-40 -right-40 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl"></div>
-    </div>
-
-    <div class="relative w-full max-w-md">
-        <!-- Logo / Brand -->
-        <div class="text-center mb-8">
-            <h1 class="text-2xl font-bold text-amber-400 font-serif">CV Akademik</h1>
-            <p class="text-slate-400 text-sm mt-1">Agus Setiawan, M.Kom.</p>
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Admin CV Agus Setiawan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Plus Jakarta Sans',sans-serif;background:#020617;color:#e2e8f0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+        .orb{position:fixed;pointer-events:none;border-radius:50%;filter:blur(100px)}
+        .orb-1{width:400px;height:400px;background:rgba(245,158,11,.12);top:-100px;right:-100px}
+        .orb-2{width:350px;height:350px;background:rgba(217,119,6,.08);bottom:-120px;left:-120px}
+        .card{position:relative;width:100%;max-width:420px;background:rgba(15,23,42,.85);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:1.5rem;padding:2.5rem 2rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.5)}
+        .logo{margin:0 auto 1.5rem;width:56px;height:56px;border-radius:1rem;background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(217,119,6,.2));border:1px solid rgba(245,158,11,.3);display:flex;align-items:center;justify-content:center}
+        .logo svg{width:26px;height:26px;color:#fbbf24}
+        h1{text-align:center;font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+        .sub{text-align:center;font-size:.8rem;color:#64748b;margin-bottom:1.5rem}
+        .badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .85rem;border-radius:999px;background:rgba(30,41,59,.6);border:1px solid rgba(51,65,85,.5);font-size:.7rem;color:#cbd5e1;margin:0 auto 1.5rem;width:fit-content}
+        .badge svg{width:12px;height:12px;color:#fbbf24}
+        label{display:block;font-size:.75rem;font-weight:500;color:#cbd5e1;margin-bottom:.35rem}
+        .input-group{position:relative;margin-bottom:1rem}
+        .input-group .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#475569;pointer-events:none}
+        input{width:100%;padding:.65rem .85rem .65rem 2.4rem;border-radius:.75rem;background:rgba(2,6,23,.8);border:1px solid rgba(51,65,85,.7);color:#fff;font-size:.85rem;outline:none;transition:border-color .2s,box-shadow .2s}
+        input:focus{border-color:rgba(245,158,11,.5);box-shadow:0 0 0 2px rgba(245,158,11,.15)}
+        input::placeholder{color:#475569}
+        .error-box{display:flex;align-items:flex-start;gap:.6rem;padding:.7rem;border-radius:.75rem;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.25);margin-bottom:1rem}
+        .error-box svg{width:14px;height:14px;color:#f87171;margin-top:2px;flex-shrink:0}
+        .error-box p{font-size:.78rem;color:#fca5a5}
+        button{width:100%;padding:.7rem;border:none;border-radius:.75rem;background:linear-gradient(135deg,#f59e0b,#d97706);color:#020617;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(245,158,11,.25)}
+        button:hover{background:linear-gradient(135deg,#fbbf24,#f59e0b);box-shadow:0 6px 20px rgba(245,158,11,.4);transform:translateY(-1px)}
+        button:active{transform:translateY(0)}
+        button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+        .footer{text-align:center;margin-top:1.5rem;font-size:.7rem;color:#475569}
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="card">
+        <div class="logo">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+            </svg>
+        </div>
+        <h1>Selamat Datang</h1>
+        <p class="sub">Panel administrasi dosen</p>
+        <div class="badge">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Manajemen Informatika POLSRI
         </div>
 
-        <!-- Login Card -->
-        <div class="bento-card rounded-2xl p-8">
-            <h2 class="text-xl font-semibold mb-6">Login Admin</h2>
-
-            @if ($errors->any())
-                <div class="mb-4 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
+        @if ($errors->any())
+            <div class="error-box">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+                <div>
                     @foreach ($errors->all() as $error)
-                        <p class="text-red-400 text-sm">{{ $error }}</p>
+                        <p>{{ $error }}</p>
                     @endforeach
                 </div>
-            @endif
+            </div>
+        @endif
 
-            <form method="POST" action="{{ route('login.post') }}" class="space-y-5">
-                @csrf
+        <form method="POST" action="{{ route('login.post') }}">
+            @csrf
+            <label for="email">Email</label>
+            <div class="input-group">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus placeholder="admin@polsri.ac.id">
+            </div>
 
-                <div>
-                    <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
-                    <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
-                        class="w-full px-4 py-2.5 bg-slate-800/50 border border-slate-700 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/30 transition-colors"
-                        placeholder="admin@polsri.ac.id">
-                </div>
+            <label for="password">Password</label>
+            <div class="input-group">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                <input type="password" id="password" name="password" required placeholder="password">
+            </div>
 
-                <div>
-                    <label for="password" class="block text-sm font-medium text-slate-300 mb-1.5">Password</label>
-                    <input type="password" id="password" name="password" required
-                        class="w-full px-4 py-2.5 bg-slate-800/50 border border-slate-700 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/30 transition-colors"
-                        placeholder="••••••••">
-                </div>
+            <button type="submit">Masuk ke Dashboard</button>
+        </form>
 
-                <div class="flex items-center justify-between">
-                    <label class="flex items-center gap-2 text-sm text-slate-400">
-                        <input type="checkbox" name="remember" class="rounded bg-slate-800 border-slate-600 text-amber-500 focus:ring-amber-500/30">
-                        Ingat saya
-                    </label>
-                </div>
-
-                <button type="submit"
-                    class="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-amber-500/25">
-                    Masuk
-                </button>
-            </form>
-
-            <p class="mt-6 text-center text-xs text-slate-500">
-                Hanya untuk admin. Kembali ke <a href="{{ route('home') }}" class="text-amber-400 hover:text-amber-300">beranda</a>.
-            </p>
-        </div>
+        <p class="footer">Kembali ke <a href="http://localhost:3001" style="color:#fbbf24;text-decoration:none">beranda</a></p>
     </div>
-</div>
-
-<style>
-    .bento-card {
-        background: rgba(15, 23, 42, 0.75);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .bento-card:hover {
-        border-color: rgba(245, 158, 11, 0.3);
-        box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.1);
-    }
-</style>
-@endsection
+</body>
+</html>

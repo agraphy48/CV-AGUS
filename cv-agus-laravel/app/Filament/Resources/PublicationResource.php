@@ -14,6 +14,7 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\Filter;
+use Illuminate\Database\Eloquent\Builder;
 
 class PublicationResource extends Resource
 {
@@ -122,7 +123,6 @@ class PublicationResource extends Resource
                         Forms\Components\Textarea::make('bibtex')
                             ->label('BibTeX')
                             ->rows(4)
-                            ->fontFamily('monospace')
                             ->columnSpanFull(),
                     ]),
             ]);

@@ -12,24 +12,24 @@ use App\Http\Controllers\Auth\LoginController;
 */
 
 // Public Routes
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::redirect('/', '/login');
 Route::get('/search', [HomeController::class, 'search'])->name('search');
 Route::get('/cv/download', [HomeController::class, 'downloadCv'])->name('cv.download');
 Route::post('/contact', [HomeController::class, 'contact'])->name('contact.send');
 
+// Redirect Filament's heavy admin login to our lightweight version
+Route::redirect('/admin/login', '/login');
+
 // Auth Routes
 Route::middleware('guest')->group(function () {
-    Route::get('/login', function () {
-        return redirect('/admin/login');
-    })->name('login');
-
+    Route::view('/login', 'auth.login')->name('login');
     Route::post('/login', [LoginController::class, 'authenticate'])->name('login.post');
 });
 
-Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::match(['get', 'post'], '/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Redirect legacy admin URLs to Filament
 Route::middleware('auth')->group(function () {
-    Route::redirect('/admin/dashboard', '/admin');
+    Route::redirect('/admin/dashboard', '/admin')->name('admin.dashboard');
     Route::redirect('/admin/books', '/admin/books-hki');
 });

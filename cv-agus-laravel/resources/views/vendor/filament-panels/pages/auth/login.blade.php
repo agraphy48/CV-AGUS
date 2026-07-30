@@ -1,4 +1,11 @@
 <x-filament-panels::page.simple>
+    @if (filament()->hasRegistration())
+        <x-slot name="subheading">
+            {{ __('filament-panels::pages/auth/login.actions.register.before') }}
+            {{ $this->registerAction }}
+        </x-slot>
+    @endif
+
     {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, scopes: $this->getRenderHookScopes()) }}
 
     <div class="text-center mb-6">
@@ -7,8 +14,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
             </svg>
         </div>
-        <h2 class="mt-4 text-xl font-bold text-white tracking-tight">Selamat Datang</h2>
-        <p class="mt-1 text-sm text-slate-400">Masuk ke panel administrasi</p>
+        <p class="text-sm text-slate-400">Masuk ke panel administrasi</p>
     </div>
 
     <x-filament-panels::form id="form" wire:submit="authenticate">

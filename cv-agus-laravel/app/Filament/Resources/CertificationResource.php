@@ -121,7 +121,7 @@ class CertificationResource extends Resource
                 Tables\Columns\TextColumn::make('certificate_no')
                     ->label('No. Sertifikat')
                     ->copyable()
-                    ->monospace()
+                    ->fontFamily('monospace')
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('year', 'desc')

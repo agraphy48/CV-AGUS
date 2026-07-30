@@ -158,7 +158,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCvModal }) => {
               <div className="relative bento-card rounded-2xl p-5 border border-slate-800 bg-slate-900/90 shadow-2xl overflow-hidden">
                 
                 {/* Image Container with Badge */}
-                <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-slate-950 mb-5 group">
+                <div className="relative rounded-xl overflow-hidden aspect-square bg-slate-950 mb-5 group">
                   <img 
                     src={profile.heroImageUrl} 
                     alt={profile.name}

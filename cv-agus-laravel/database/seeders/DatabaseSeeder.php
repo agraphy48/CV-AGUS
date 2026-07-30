@@ -18,44 +18,49 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Create admin user
-        User::create([
-            'name' => 'Agus Setiawan',
-            'email' => 'admin@polsri.ac.id',
-            'password' => bcrypt('admin123'),
-            'role' => 'admin',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@polsri.ac.id'],
+            [
+                'name' => 'Agus Setiawan',
+                'password' => bcrypt('admin123'),
+                'role' => 'admin',
+            ]
+        );
 
         // Create profile
-        Profile::create([
-            'name' => 'Agus Setiawan',
-            'degree' => 'M.Kom.',
-            'title' => 'Dosen Tetap Program Studi Manajemen Informatika',
-            'institution' => 'Politeknik Negeri Sriwijaya (POLSRI)',
-            'department' => 'Jurusan Manajemen Informatika',
-            'study_program' => 'D3 & D4 Manajemen Informatika',
-            'nidn' => '0012088801',
-            'nip' => '198808122019031012',
-            'functional_rank' => 'Lektor',
-            'kum_points' => 200,
-            'employment_status' => 'PNS Kemendikbudristek',
-            'email' => 'agus.setiawan@polsri.ac.id',
-            'office_location' => 'Gedung Manajemen Informatika Lt. 2, Kampus POLSRI Bukit Besar, Jl. Srijaya Negara, Bukit Lama, Kec. Ilir Barat I, Kota Palembang, Sumatera Selatan 30139',
-            'bio' => 'Dosen tetap Program Studi Manajemen Informatika, Politeknik Negeri Sriwijaya (Polsri). Fokus riset pada pengembangan sistem informasi terintegrasi, optimasi arsitektur basis data, dan analitika data terapan.',
-            'citations' => 142,
-            'h_index' => 6,
-            'i10_index' => 4,
-            'sinta_score_3yr' => 34.5,
-            'sinta_score_overall' => 78.2,
-            'google_scholar' => 'https://scholar.google.co.id/citations?user=AgusSetiawanPolsri',
-            'sinta' => 'https://sinta.kemdikbud.go.id/authors/profile/6712390',
-            'scopus' => 'https://www.scopus.com/authid/detail.uri?authorId=57218902100',
-            'orcid' => 'https://orcid.org/0000-0002-1827-3921',
-            'research_gate' => 'https://www.researchgate.net/profile/Agus-Setiawan-48',
-            'avatar_url' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuBlQokWDp8hwy_eDQsxM40gJejx2GsSdsIxrflRYBgOExnKNXvp2_3-k3bsyMFQP5EZ2F7NIywbc5UoqkUQxm-5jf5TJUYUWAfTkFapmwzTp2dapX5KiID2Nv64uJiO-QybuSbseFujFaAjSbgdThJ8cjCOXmePga2Q0TVfGAQlUHxYFIu9brUCYM1C9-eyYCqtgAxxH6etoqREiCE398wRb9VhXBU2yw33uZtSUFJwCz8J7lqbx_1Mcw-DJzsSRHyhzA',
-            'hero_image_url' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuBlQokWDp8hwy_eDQsxM40gJejx2GsSdsIxrflRYBgOExnKNXvp2_3-k3bsyMFQP5EZ2F7NIywbc5UoqkUQxm-5jf5TJUYUWAfTkFapmwzTp2dapX5KiID2Nv64uJiO-QybuSbseFujFaAjSbgdThJ8cjCOXmePga2Q0TVfGAQlUHxYFIu9brUCYM1C9-eyYCqtgAxxH6etoqREiCE398wRb9VhXBU2yw33uZtSUFJwCz8J7lqbx_1Mcw-DJzsSRHyhzA',
-            'status_badge' => 'Dosen Tetap • Manajemen Informatika POLSRI',
-            'academic_year' => '2024/2025',
-        ]);
+        Profile::firstOrCreate(
+            ['email' => 'agus.setiawan@polsri.ac.id'],
+            [
+                'name' => 'Agus Setiawan',
+                'degree' => 'M.Kom.',
+                'title' => 'Dosen Tetap Program Studi Manajemen Informatika',
+                'institution' => 'Politeknik Negeri Sriwijaya (POLSRI)',
+                'department' => 'Jurusan Manajemen Informatika',
+                'study_program' => 'D3 & D4 Manajemen Informatika',
+                'nidn' => '0012088801',
+                'nip' => '198808122019031012',
+                'functional_rank' => 'Lektor',
+                'kum_points' => 200,
+                'employment_status' => 'PNS Kemendikbudristek',
+                'email' => 'agus.setiawan@polsri.ac.id',
+                'office_location' => 'Gedung Manajemen Informatika Lt. 2, Kampus POLSRI Bukit Besar, Jl. Srijaya Negara, Bukit Lama, Kec. Ilir Barat I, Kota Palembang, Sumatera Selatan 30139',
+                'bio' => 'Dosen tetap Program Studi Manajemen Informatika, Politeknik Negeri Sriwijaya (Polsri). Fokus riset pada pengembangan sistem informasi terintegrasi, optimasi arsitektur basis data, dan analitika data terapan.',
+                'citations' => 142,
+                'h_index' => 6,
+                'i10_index' => 4,
+                'sinta_score_3yr' => 34.5,
+                'sinta_score_overall' => 78.2,
+                'google_scholar' => 'https://scholar.google.co.id/citations?user=AgusSetiawanPolsri',
+                'sinta' => 'https://sinta.kemdikbud.go.id/authors/profile/6712390',
+                'scopus' => 'https://www.scopus.com/authid/detail.uri?authorId=57218902100',
+                'orcid' => 'https://orcid.org/0000-0002-1827-3921',
+                'research_gate' => 'https://www.researchgate.net/profile/Agus-Setiawan-48',
+                'avatar_url' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuBlQokWDp8hwy_eDQsxM40gJejx2GsSdsIxrflRYBgOExnKNXvp2_3-k3bsyMFQP5EZ2F7NIywbc5UoqkUQxm-5jf5TJUYUWAfTkFapmwzTp2dapX5KiID2Nv64uJiO-QybuSbseFujFaAjSbgdThJ8cjCOXmePga2Q0TVfGAQlUHxYFIu9brUCYM1C9-eyYCqtgAxxH6etoqREiCE398wRb9VhXBU2yw33uZtSUFJwCz8J7lqbx_1Mcw-DJzsSRHyhzA',
+                'hero_image_url' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuBlQokWDp8hwy_eDQsxM40gJejx2GsSdsIxrflRYBgOExnKNXvp2_3-k3bsyMFQP5EZ2F7NIywbc5UoqkUQxm-5jf5TJUYUWAfTkFapmwzTp2dapX5KiID2Nv64uJiO-QybuSbseFujFaAjSbgdThJ8cjCOXmePga2Q0TVfGAQlUHxYFIu9brUCYM1C9-eyYCqtgAxxH6etoqREiCE398wRb9VhXBU2yw33uZtSUFJwCz8J7lqbx_1Mcw-DJzsSRHyhzA',
+                'status_badge' => 'Dosen Tetap • Manajemen Informatika POLSRI',
+                'academic_year' => '2024/2025',
+            ]
+        );
 
         // Create courses
         $courses = [

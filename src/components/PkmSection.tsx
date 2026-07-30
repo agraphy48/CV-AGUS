@@ -37,7 +37,7 @@ export const PkmSection: React.FC<PkmSectionProps> = ({ pkmProjects }) => {
                 
                 {/* Project Image Header */}
                 <div 
-                  className="relative h-56 sm:h-64 overflow-hidden bg-slate-950 cursor-pointer group/img"
+                  className="relative aspect-square overflow-hidden bg-slate-950 cursor-pointer group/img"
                   onClick={() => setSelectedGalleryImage(project.imageUrl)}
                 >
                   <img

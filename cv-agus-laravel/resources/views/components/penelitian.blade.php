@@ -26,7 +26,7 @@
                             <span class="text-xs text-slate-500">{{ $pub->type }}</span>
                         </div>
                         <h4 class="text-base font-semibold text-white mb-1">{{ $pub->title }}</h4>
-                        <p class="text-sm text-slate-400">{{ implode(', ', array_slice($pub->authors, 0, 3)) }}{{ count($pub->authors) > 3 ? ' et al.' : '' }}</p>
+                        <p class="text-sm text-slate-400">{{ implode(', ', array_slice((array) $pub->authors, 0, 3)) }}{{ count((array) $pub->authors) > 3 ? ' et al.' : '' }}</p>
                         <p class="text-sm text-slate-500 mt-1">{{ $pub->journal_or_conference }}</p>
                     </div>
                     <div class="text-right flex-shrink-0">

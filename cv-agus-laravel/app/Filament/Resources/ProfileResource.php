@@ -2,159 +2,207 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\ProfileResource\Pages;
-use App\Filament\Resources\ProfileResource\RelationManagers;
 use App\Models\Profile;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Tabs;
+use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\Placeholder;
+use Filament\Support\Colors\Color;
 
 class ProfileResource extends Resource
 {
     protected static ?string $model = Profile::class;
-
     protected static ?string $navigationIcon = 'heroicon-o-user-circle';
-    protected static ?string $navigationGroup = 'Content';
-
-    public static function getNavigationLabel(): string
-    {
-        return 'Profile';
-    }
-
-    public static function getModelLabel(): string
-    {
-        return 'Profile';
-    }
-
-    public static function getPluralModelLabel(): string
-    {
-        return 'Profile';
-    }
+    protected static ?string $navigationLabel = 'Profil Dosen';
+    protected static ?string $navigationGroup = 'Konten Utama';
+    protected static ?string $slug = 'profile';
+    protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Identity')
-                    ->schema([
-                        Forms\Components\TextInput::make('name')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('degree')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('title')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('institution')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('department')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('study_program')
-                            ->required()
-                            ->maxLength(255),
+                Tabs::make('Profile')
+                    ->tabs([
+                        Tabs\Tab::make('Identitas Diri')
+                            ->icon('heroicon-o-identification')
+                            ->schema([
+                                Grid::make(3)->schema([
+                                    Forms\Components\TextInput::make('name')
+                                        ->label('Nama Lengkap')
+                                        ->required()
+                                        ->maxLength(255)
+                                        ->columnSpan(2),
+                                    Forms\Components\TextInput::make('degree')
+                                        ->label('Gelar Akademik')
+                                        ->required()
+                                        ->maxLength(100)
+                                        ->placeholder('M.Kom.'),
+                                ]),
+                                Forms\Components\TextInput::make('title')
+                                    ->label('Jabatan/Titel')
+                                    ->required()
+                                    ->maxLength(255),
+                                Grid::make(3)->schema([
+                                    Forms\Components\TextInput::make('nidn')
+                                        ->label('NIDN')
+                                        ->required()
+                                        ->maxLength(20),
+                                    Forms\Components\TextInput::make('nip')
+                                        ->label('NIP')
+                                        ->required()
+                                        ->maxLength(30),
+                                    Forms\Components\TextInput::make('functional_rank')
+                                        ->label('Jabatan Fungsional')
+                                        ->required()
+                                        ->maxLength(100),
+                                ]),
+                                Grid::make(3)->schema([
+                                    Forms\Components\TextInput::make('kum_points')
+                                        ->label('Angka Kredit (KUM)')
+                                        ->numeric()
+                                        ->default(0),
+                                    Forms\Components\TextInput::make('employment_status')
+                                        ->label('Status Kepegawaian')
+                                        ->required()
+                                        ->maxLength(100),
+                                    Forms\Components\TextInput::make('academic_year')
+                                        ->label('Tahun Akademik')
+                                        ->maxLength(20)
+                                        ->placeholder('2024/2025'),
+                                ]),
+                                Grid::make(2)->schema([
+                                    Forms\Components\TextInput::make('institution')
+                                        ->label('Institusi')
+                                        ->required()
+                                        ->maxLength(255)
+                                        ->default('Politeknik Negeri Sriwijaya (POLSRI)'),
+                                    Forms\Components\TextInput::make('email')
+                                        ->label('Email')
+                                        ->email()
+                                        ->required()
+                                        ->maxLength(255),
+                                ]),
+                                Grid::make(2)->schema([
+                                    Forms\Components\TextInput::make('department')
+                                        ->label('Jurusan')
+                                        ->required()
+                                        ->maxLength(255),
+                                    Forms\Components\TextInput::make('study_program')
+                                        ->label('Program Studi')
+                                        ->required()
+                                        ->maxLength(255),
+                                ]),
+                                Forms\Components\Textarea::make('office_location')
+                                    ->label('Lokasi Kantor')
+                                    ->required()
+                                    ->rows(2),
+                                Forms\Components\Textarea::make('bio')
+                                    ->label('Biografi')
+                                    ->required()
+                                    ->rows(4),
+                                Forms\Components\TextInput::make('status_badge')
+                                    ->label('Status Badge')
+                                    ->maxLength(255)
+                                    ->placeholder('Dosen Tetap • Manajemen Informatika POLSRI'),
+                            ]),
+
+                        Tabs\Tab::make('Metrik Akademik')
+                            ->icon('heroicon-o-chart-bar-square')
+                            ->schema([
+                                Section::make('Google Scholar Metrics')
+                                    ->description('Data sitasi dan indeks dari Google Scholar')
+                                    ->icon('heroicon-o-academic-cap')
+                                    ->schema([
+                                        Grid::make(5)->schema([
+                                            Forms\Components\TextInput::make('citations')
+                                                ->label('Total Sitasi')
+                                                ->numeric()
+                                                ->default(0)
+                                                ->suffix('kali'),
+                                            Forms\Components\TextInput::make('h_index')
+                                                ->label('h-index')
+                                                ->numeric()
+                                                ->default(0),
+                                            Forms\Components\TextInput::make('i10_index')
+                                                ->label('i10-index')
+                                                ->numeric()
+                                                ->default(0),
+                                            Forms\Components\TextInput::make('sinta_score_3yr')
+                                                ->label('SINTA Score (3yr)')
+                                                ->numeric()
+                                                ->step(0.01)
+                                                ->default(0),
+                                            Forms\Components\TextInput::make('sinta_score_overall')
+                                                ->label('SINTA Score (Overall)')
+                                                ->numeric()
+                                                ->step(0.01)
+                                                ->default(0),
+                                        ]),
+                                    ]),
+                            ]),
+
+                        Tabs\Tab::make('Akademik Link')
+                            ->icon('heroicon-o-link')
+                            ->schema([
+                                Section::make('Profil Akademik Online')
+                                    ->description('Tautan ke profil akademik resmi')
+                                    ->columns(2)
+                                    ->schema([
+                                        Forms\Components\TextInput::make('google_scholar')
+                                            ->label('Google Scholar URL')
+                                            ->url()
+                                            ->maxLength(500)
+                                            ->prefixIcon('heroicon-o-globe-alt'),
+                                        Forms\Components\TextInput::make('sinta')
+                                            ->label('SINTA URL')
+                                            ->url()
+                                            ->maxLength(500)
+                                            ->prefixIcon('heroicon-o-globe-alt'),
+                                        Forms\Components\TextInput::make('scopus')
+                                            ->label('Scopus URL')
+                                            ->url()
+                                            ->maxLength(500)
+                                            ->prefixIcon('heroicon-o-globe-alt'),
+                                        Forms\Components\TextInput::make('orcid')
+                                            ->label('ORCID URL')
+                                            ->url()
+                                            ->maxLength(500)
+                                            ->prefixIcon('heroicon-o-globe-alt'),
+                                        Forms\Components\TextInput::make('research_gate')
+                                            ->label('ResearchGate URL')
+                                            ->url()
+                                            ->maxLength(500)
+                                            ->prefixIcon('heroicon-o-globe-alt'),
+                                    ]),
+                            ]),
+
+                        Tabs\Tab::make('Media & Foto')
+                            ->icon('heroicon-o-photo')
+                            ->schema([
+                                Section::make('Foto Profil')
+                                    ->description('URL gambar untuk avatar dan hero')
+                                    ->columns(2)
+                                    ->schema([
+                                        Forms\Components\TextInput::make('avatar_url')
+                                            ->label('Avatar URL (40x40)')
+                                            ->url()
+                                            ->maxLength(500)
+                                            ->columnSpanFull(),
+                                        Forms\Components\TextInput::make('hero_image_url')
+                                            ->label('Hero Image URL (besar)')
+                                            ->url()
+                                            ->maxLength(500)
+                                            ->columnSpanFull(),
+                                    ]),
+                            ]),
                     ])
-                    ->columns(2),
-                Forms\Components\Section::make('Identifiers')
-                    ->schema([
-                        Forms\Components\TextInput::make('nidn')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('nip')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('functional_rank')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('kum_points')
-                            ->required()
-                            ->numeric()
-                            ->default(0),
-                        Forms\Components\TextInput::make('employment_status')
-                            ->required()
-                            ->maxLength(255),
-                    ])
-                    ->columns(2),
-                Forms\Components\Section::make('Contact')
-                    ->schema([
-                        Forms\Components\TextInput::make('email')
-                            ->email()
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\Textarea::make('office_location')
-                            ->required()
-                            ->columnSpanFull(),
-                    ]),
-                Forms\Components\Section::make('Biography')
-                    ->schema([
-                        Forms\Components\Textarea::make('bio')
-                            ->required()
-                            ->columnSpanFull(),
-                    ]),
-                Forms\Components\Section::make('Scholar Stats')
-                    ->schema([
-                        Forms\Components\TextInput::make('citations')
-                            ->required()
-                            ->numeric()
-                            ->default(0),
-                        Forms\Components\TextInput::make('h_index')
-                            ->required()
-                            ->numeric()
-                            ->default(0),
-                        Forms\Components\TextInput::make('i10_index')
-                            ->required()
-                            ->numeric()
-                            ->default(0),
-                        Forms\Components\TextInput::make('sinta_score_3yr')
-                            ->numeric()
-                            ->default(null),
-                        Forms\Components\TextInput::make('sinta_score_overall')
-                            ->numeric()
-                            ->default(null),
-                    ])
-                    ->columns(3),
-                Forms\Components\Section::make('Social Links')
-                    ->schema([
-                        Forms\Components\TextInput::make('google_scholar')
-                            ->maxLength(255)
-                            ->default(null),
-                        Forms\Components\TextInput::make('sinta')
-                            ->maxLength(255)
-                            ->default(null),
-                        Forms\Components\TextInput::make('scopus')
-                            ->maxLength(255)
-                            ->default(null),
-                        Forms\Components\TextInput::make('orcid')
-                            ->maxLength(255)
-                            ->default(null),
-                        Forms\Components\TextInput::make('research_gate')
-                            ->maxLength(255)
-                            ->default(null),
-                    ])
-                    ->columns(2),
-                Forms\Components\Section::make('Media')
-                    ->schema([
-                        Forms\Components\Textarea::make('avatar_url')
-                            ->columnSpanFull(),
-                        Forms\Components\Textarea::make('hero_image_url')
-                            ->columnSpanFull(),
-                    ]),
-                Forms\Components\Section::make('Status')
-                    ->schema([
-                        Forms\Components\TextInput::make('status_badge')
-                            ->maxLength(255)
-                            ->default(null),
-                        Forms\Components\TextInput::make('academic_year')
-                            ->maxLength(255)
-                            ->default(null),
-                    ])
-                    ->columns(2),
+                    ->columnSpanFull(),
             ]);
     }
 
@@ -162,56 +210,61 @@ class ProfileResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\ImageColumn::make('avatar_url')
+                    ->label('Foto')
+                    ->circular()
+                    ->size(50),
                 Tables\Columns\TextColumn::make('name')
+                    ->label('Nama')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->weight('bold'),
                 Tables\Columns\TextColumn::make('degree')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('title')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('institution')
-                    ->searchable(),
+                    ->label('Gelar')
+                    ->badge()
+                    ->color('amber'),
+                Tables\Columns\TextColumn::make('nidn')
+                    ->label('NIDN')
+                    ->searchable()
+                    ->copyable()
+                    ->monospace(),
                 Tables\Columns\TextColumn::make('email')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('status_badge')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('academic_year')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Email')
+                    ->icon('heroicon-o-envelope'),
+                Tables\Columns\TextColumn::make('citations')
+                    ->label('Sitasi')
+                    ->numeric()
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->color('warning'),
+                Tables\Columns\TextColumn::make('h_index')
+                    ->label('h-index')
+                    ->numeric()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('functional_rank')
+                    ->label('Jabatan')
+                    ->badge()
+                    ->color('info'),
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Diperbarui')
+                    ->dateTime('d M Y')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\EditAction::make()
+                    ->slideOver()
+                    ->label('Edit'),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
-            ]);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
+            ->bulkActions([]);
     }
 
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListProfiles::route('/'),
-            'create' => Pages\CreateProfile::route('/create'),
-            'edit' => Pages\EditProfile::route('/{record}/edit'),
+            'index' => \App\Filament\Resources\ProfileResource\Pages\ListProfiles::route('/'),
+            'create' => \App\Filament\Resources\ProfileResource\Pages\CreateProfile::route('/create'),
+            'edit' => \App\Filament\Resources\ProfileResource\Pages\EditProfile::route('/{record}/edit'),
         ];
     }
 }

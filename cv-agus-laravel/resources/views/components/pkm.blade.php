@@ -31,11 +31,11 @@
                     @if($pkm->funding_source)
                     <p class="text-xs text-slate-500 mt-3">Sumber dana: {{ $pkm->funding_source }}</p>
                     @endif
-                    @if(count($pkm->outcomes) > 0)
+                    @if(count((array) $pkm->outcomes) > 0)
                     <div class="mt-3 pt-3 border-t border-slate-700/50">
                         <p class="text-xs text-slate-500 mb-1">Luaran:</p>
                         <ul class="space-y-1">
-                            @foreach($pkm->outcomes as $outcome)
+                            @foreach((array) $pkm->outcomes as $outcome)
                             <li class="text-xs text-slate-400 flex items-start gap-1">
                                 <span class="text-amber-400 mt-0.5">•</span>
                                 {{ $outcome }}

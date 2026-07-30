@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+cv-agus-laravel/storage/
+cv-agus-laravel/bootstrap/cache/*.php

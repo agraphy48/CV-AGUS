@@ -73,12 +73,12 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Teori & Praktikum',
                 'program' => 'D3 Manajemen Informatika',
                 'description' => 'Mata kuliah ini membahas konsep dan implementasi pengembangan aplikasi web modern menggunakan framework Laravel.',
-                'learning_outcomes' => json_encode(['Mahasiswa mampu merancang arsitektur web', 'Mahasiswa mampu mengimplementasikan MVC pattern', 'Mahasiswa mampu membangun REST API']),
-                'syllabus' => json_encode([
+                'learning_outcomes' => ['Mahasiswa mampu merancang arsitektur web', 'Mahasiswa mampu mengimplementasikan MVC pattern', 'Mahasiswa mampu membangun REST API'],
+                'syllabus' => [
                     ['week' => 1, 'topic' => 'Pengantar Web & Arsitektur', 'outcomes' => 'Memahami arsitektur web', 'sub_topics' => ['HTTP', 'Client-Server', 'URL Structure']],
                     ['week' => 2, 'topic' => 'HTML5 & CSS3 Modern', 'outcomes' => 'Mampu membuat layout responsif', 'sub_topics' => ['Semantic HTML', 'Flexbox', 'Grid']],
-                ]),
-                'recommended_textbooks' => json_encode(['Laravel: Up & Running', 'PHP & MySQL: Server-side Development']),
+                ],
+                'recommended_textbooks' => ['Laravel: Up & Running', 'PHP & MySQL: Server-side Development'],
                 'icon_name' => 'Globe',
             ],
             [
@@ -90,11 +90,11 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Teori & Praktikum',
                 'program' => 'D3 Manajemen Informatika',
                 'description' => 'Mata kuliah ini membahas konsep perancangan dan pengelolaan basis data relasional.',
-                'learning_outcomes' => json_encode(['Mahasiswa mampu merancang ERD', 'Mahasiswa mampu menulis query SQL kompleks', 'Mahasiswa mampu mengoptimasi performa database']),
-                'syllabus' => json_encode([
+                'learning_outcomes' => ['Mahasiswa mampu merancang ERD', 'Mahasiswa mampu menulis query SQL kompleks', 'Mahasiswa mampu mengoptimasi performa database'],
+                'syllabus' => [
                     ['week' => 1, 'topic' => 'Konsep Basis Data', 'outcomes' => 'Memahami model data relasional', 'sub_topics' => ['Entity Relationship', 'Normalization', 'Keys']],
-                ]),
-                'recommended_textbooks' => json_encode(['Database System Concepts', 'SQL Performance Explained']),
+                ],
+                'recommended_textbooks' => ['Database System Concepts', 'SQL Performance Explained'],
                 'icon_name' => 'Database',
             ],
             [
@@ -106,11 +106,11 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Teori',
                 'program' => 'D4 Manajemen Informatika',
                 'description' => 'Mata kuliah ini membahas teknik ekstraksi pengetahuan dari data menggunakan algoritma machine learning.',
-                'learning_outcomes' => json_encode(['Mahasiswa mampu memahami konsep data mining', 'Mahasiswa mampu menerapkan algoritma klasifikasi', 'Mahasiswa mampu melakukan evaluasi model']),
-                'syllabus' => json_encode([
+                'learning_outcomes' => ['Mahasiswa mampu memahami konsep data mining', 'Mahasiswa mampu menerapkan algoritma klasifikasi', 'Mahasiswa mampu melakukan evaluasi model'],
+                'syllabus' => [
                     ['week' => 1, 'topic' => 'Pengantar Data Mining', 'outcomes' => 'Memahami KDD process', 'sub_topics' => ['Data Preprocessing', 'CRISP-DM', 'Tools']],
-                ]),
-                'recommended_textbooks' => json_encode(['Data Mining: Concepts and Techniques', 'Introduction to Machine Learning']),
+                ],
+                'recommended_textbooks' => ['Data Mining: Concepts and Techniques', 'Introduction to Machine Learning'],
                 'icon_name' => 'BarChart3',
             ],
         ];
@@ -123,7 +123,7 @@ class DatabaseSeeder extends Seeder
         $publications = [
             [
                 'title' => 'Optimasi Kinerja Query Basis Data Menggunakan Indeks Komposit pada Sistem Informasi Akademik',
-                'authors' => json_encode(['Agus Setiawan', 'M. Imanullah', 'Rika Sadariawati']),
+                'authors' => ['Agus Setiawan', 'M. Imanullah', 'Rika Sadariawati'],
                 'year' => 2024,
                 'journal_or_conference' => 'Jurnal Teknologi Informasi dan Ilmu Komputer (JTIIK)',
                 'publisher' => 'Universitas Brawijaya',
@@ -133,11 +133,11 @@ class DatabaseSeeder extends Seeder
                 'url' => 'https://jtiik.ub.ac.id/index.php/jtiik/article/view/12345',
                 'citation_count' => 8,
                 'abstract' => 'Penelitian ini mengkaji penerapan indeks komposit pada basis data sistem informasi akademik untuk meningkatkan performa query.',
-                'keywords' => json_encode(['database optimization', 'composite index', 'academic information system', 'query performance']),
+                'keywords' => ['database optimization', 'composite index', 'academic information system', 'query performance'],
             ],
             [
                 'title' => 'Rancang Bangun Sistem Informasi Geografis Pemetaan UMKM Berbasis Web',
-                'authors' => json_encode(['Agus Setiawan', 'Nyimas Sopiah', 'Ahmad Riyadi']),
+                'authors' => ['Agus Setiawan', 'Nyimas Sopiah', 'Ahmad Riyadi'],
                 'year' => 2023,
                 'journal_or_conference' => 'International Conference on Information Technology Research (ICITech 2023)',
                 'publisher' => 'IEEE',
@@ -147,11 +147,11 @@ class DatabaseSeeder extends Seeder
                 'url' => 'https://ieeexplore.ieee.org/document/1234567',
                 'citation_count' => 15,
                 'abstract' => 'Penelitian ini mengembangkan sistem informasi geografis untuk pemetaan UMKM di Kota Palembang.',
-                'keywords' => json_encode(['GIS', 'UMKM', 'web mapping', 'geospatial']),
+                'keywords' => ['GIS', 'UMKM', 'web mapping', 'geospatial'],
             ],
             [
                 'title' => 'Penerapan Algoritma K-Nearest Neighbor untuk Klasifikasi Kelayakan Kredit UMKM',
-                'authors' => json_encode(['Agus Setiawan', 'Rizka Hadiwiyanti']),
+                'authors' => ['Agus Setiawan', 'Rizka Hadiwiyanti'],
                 'year' => 2024,
                 'journal_or_conference' => 'Jurnal Nasional Komputasi dan Teknologi Informasi',
                 'publisher' => 'Universitas Komputer Indonesia',
@@ -160,7 +160,7 @@ class DatabaseSeeder extends Seeder
                 'doi' => '10.32736/jnkti.v7i2.5678',
                 'citation_count' => 5,
                 'abstract' => 'Penelitian ini menerapkan algoritma KNN untuk mengklasifikasikan kelayakan kredit UMKM.',
-                'keywords' => json_encode(['KNN', 'credit scoring', 'UMKM', 'classification']),
+                'keywords' => ['KNN', 'credit scoring', 'UMKM', 'classification'],
             ],
         ];
 
@@ -195,7 +195,7 @@ class DatabaseSeeder extends Seeder
             'target_community' => 'Kelompok Sadar Wisata (Pokdarwis)',
             'partner' => 'Dinas Pariwisata Kota Palembang',
             'description' => 'Kegiatan pengabdian masyarakat berupa pelatihan pengembangan website desa wisata untuk meningkatkan promosi wisata.',
-            'outcomes' => json_encode(['Website desa wisata', 'Modul pelatihan', 'Pendampingan teknis']),
+            'outcomes' => ['Website desa wisata', 'Modul pelatihan', 'Pendampingan teknis'],
             'image_url' => '/images/pkm/pulau-kemaro.jpg',
             'funding_source' => 'PNBP POLSRI',
         ]);
@@ -207,7 +207,7 @@ class DatabaseSeeder extends Seeder
             'target_community' => 'Pelaku UMKM',
             'partner' => 'Kecamatan Ilir Barat I',
             'description' => 'Pelatihan literasi digital untuk membantu UMKM dalam pemasaran online dan manajemen keuangan digital.',
-            'outcomes' => json_encode(['Modul literasi digital', 'Pendampingan UMKM', 'Katalog produk digital']),
+            'outcomes' => ['Modul literasi digital', 'Pendampingan UMKM', 'Katalog produk digital'],
             'image_url' => '/images/pkm/umkm-ib1.jpg',
             'funding_source' => 'Mandiri',
         ]);

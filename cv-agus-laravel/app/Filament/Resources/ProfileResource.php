@@ -227,7 +227,7 @@ class ProfileResource extends Resource
                     ->label('NIDN')
                     ->searchable()
                     ->copyable()
-                    ->monospace(),
+                    ->fontFamily('monospace'),
                 Tables\Columns\TextColumn::make('email')
                     ->label('Email')
                     ->icon('heroicon-o-envelope'),

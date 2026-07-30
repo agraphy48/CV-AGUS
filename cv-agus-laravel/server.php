@@ -9,6 +9,13 @@ if (in_array($host, ['localhost', '127.0.0.1', '::1'])) {
     $_SERVER['PHP_SELF'] = '/server.php';
 }
 
+// Serve static files directly
+$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$publicPath = __DIR__ . '/public' . $uri;
+if ($uri !== '/' && file_exists($publicPath)) {
+    return false;
+}
+
 require __DIR__.'/vendor/autoload.php';
 
 $app = require_once __DIR__.'/bootstrap/app.php';

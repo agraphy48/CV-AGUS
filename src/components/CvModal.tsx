@@ -76,7 +76,7 @@ export const CvModal: React.FC<CvModalProps> = ({
               <img
                 src={profile.avatarUrl}
                 alt={profile.name}
-                className="w-16 h-16 rounded-full object-cover border-2 border-amber-500/80 shrink-0"
+                className="w-16 h-16 rounded-full object-cover object-top border-2 border-amber-500/80 shrink-0"
               />
             </div>
           </div>

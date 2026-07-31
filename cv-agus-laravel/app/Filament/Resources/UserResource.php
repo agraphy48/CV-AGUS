@@ -12,7 +12,6 @@ use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Select;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 use Filament\Tables\Filters\SelectFilter;
 
 class UserResource extends Resource
@@ -42,7 +41,7 @@ class UserResource extends Resource
                             ->email()
                             ->required()
                             ->maxLength(255)
-                            ->rule(fn () => Rule::unique('users', 'email')->ignore(request()->route('record'))),
+                            ->unique(ignoreRecord: true),
                         Forms\Components\TextInput::make('password')
                             ->label('Password')
                             ->password()

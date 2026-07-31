@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
               <img
                 src={profile.avatarUrl}
                 alt={profile.name}
-                className="w-10 h-10 rounded-full object-cover border border-amber-500/60"
+                className="w-10 h-10 rounded-full object-cover object-top border border-amber-500/60"
               />
               <div>
                 <span className="font-bold text-white text-base block">{profile.name} {profile.degree}</span>

@@ -73,11 +73,17 @@ class PkmProjectResource extends Resource
                 Section::make('Media & Dokumentasi')
                     ->columns(2)
                     ->schema([
-                        Forms\Components\TextInput::make('image_url')
-                            ->label('URL Gambar Utama')
-                            ->url()
-                            ->maxLength(500)
-                            ->columnSpanFull(),
+                        Forms\Components\FileUpload::make('image_url')
+                            ->label('Gambar Utama (Foto Kegiatan)')
+                            ->image()
+                            ->imageEditor()
+                            ->directory('pkm-images')
+                            ->visibility('public')
+                            ->disk('public')
+                            ->imageResizeMode('cover')
+                            ->imageCropAspectRatio('4:3')
+                            ->columnSpanFull()
+                            ->helperText('Upload foto dokumentasi kegiatan PkM. Disimpan di storage dan disajikan otomatis.'),
                         Repeater::make('gallery_urls')
                             ->label('Galeri Foto (URL)')
                             ->simple(

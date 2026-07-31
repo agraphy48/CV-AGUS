@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <img 
                 src={profile.avatarUrl} 
                 alt={profile.name}
-                className="w-10 h-10 rounded-full object-cover border-2 border-amber-500/60 group-hover:border-amber-400 transition-colors shadow-md shadow-amber-500/10" 
+                className="w-10 h-10 rounded-full object-cover object-top border-2 border-amber-500/60 group-hover:border-amber-400 transition-colors shadow-md shadow-amber-500/10" 
               />
               <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-slate-950" title="Aktif Mengajar Semester Ini"></span>
             </div>

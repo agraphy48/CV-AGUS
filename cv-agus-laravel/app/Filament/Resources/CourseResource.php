@@ -13,7 +13,6 @@ use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Filters\SelectFilter;
-use Illuminate\Validation\Rule;
 use Filament\Tables\Filters\Filter;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -39,9 +38,7 @@ class CourseResource extends Resource
                             ->label('Kode MK')
                             ->required()
                             ->maxLength(20)
-                            ->rule(function (string $operation, ?string $state) {
-                                return Rule::unique('courses', 'code')->ignore(request()->route('record'));
-                            })
+                            ->unique(ignoreRecord: true)
                             ->placeholder('MI203'),
                         Forms\Components\TextInput::make('title')
                             ->label('Nama Mata Kuliah')

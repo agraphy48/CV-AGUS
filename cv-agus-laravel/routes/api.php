@@ -64,6 +64,44 @@ use App\Models\Certification;
 use App\Models\Award;
 use App\Models\Organization;
 
+if (!function_exists('decodeJson')) {
+    function decodeJson(mixed $value): array
+    {
+        if (is_array($value)) {
+            return $value;
+        }
+
+        if (is_string($value)) {
+            $decoded = json_decode($value, true);
+
+            return is_array($decoded) ? $decoded : [];
+        }
+
+        return [];
+    }
+}
+
+if (!function_exists('resolveImageUrl')) {
+    function resolveImageUrl(?string $path): ?string
+    {
+        if (!$path) {
+            return null;
+        }
+
+        if (preg_match('/^(https?:)?\/\//', $path)) {
+            return $path;
+        }
+
+        $base = rtrim(env('APP_URL', 'http://localhost:8000'), '/');
+
+        if (str_starts_with($path, '/storage/') || str_starts_with($path, '/images/') || str_starts_with($path, '/')) {
+            return $base . '/' . ltrim($path, '/');
+        }
+
+        return $base . '/storage/' . ltrim($path, '/');
+    }
+}
+
 Route::get('/portfolio', function () {
     $profile = Profile::first();
     if (!$profile) {
@@ -116,15 +154,15 @@ Route::get('/portfolio', function () {
             'program' => $c->program,
             'description' => $c->description,
             'prerequisites' => $c->prerequisites,
-            'learningOutcomes' => json_decode($c->learning_outcomes ?? '[]', true) ?: [],
-            'syllabus' => json_decode($c->syllabus ?? '[]', true) ?: [],
-            'recommendedTextbooks' => json_decode($c->recommended_textbooks ?? '[]', true) ?: [],
+            'learningOutcomes' => decodeJson($c->learning_outcomes),
+            'syllabus' => decodeJson($c->syllabus),
+            'recommendedTextbooks' => decodeJson($c->recommended_textbooks),
             'iconName' => $c->icon_name,
         ]),
         'publications' => Publication::orderBy('year', 'desc')->get()->map(fn($p) => [
             'id' => (string) $p->id,
             'title' => $p->title,
-            'authors' => json_decode($p->authors ?? '[]', true) ?: [],
+            'authors' => decodeJson($p->authors),
             'year' => (int) $p->year,
             'journalOrConference' => $p->journal_or_conference,
             'publisher' => $p->publisher,
@@ -134,7 +172,7 @@ Route::get('/portfolio', function () {
             'url' => $p->url,
             'citationCount' => (int) $p->citation_count,
             'abstract' => $p->abstract,
-            'keywords' => json_decode($p->keywords ?? '[]', true) ?: [],
+            'keywords' => decodeJson($p->keywords),
         ]),
         'booksAndHKI' => BookHki::orderBy('year', 'desc')->get()->map(fn($b) => [
             'id' => (string) $b->id,
@@ -153,8 +191,8 @@ Route::get('/portfolio', function () {
             'targetCommunity' => $p->target_community,
             'partner' => $p->partner,
             'description' => $p->description,
-            'outcomes' => json_decode($p->outcomes ?? '[]', true) ?: [],
-            'imageUrl' => $p->image_url,
+            'outcomes' => decodeJson($p->outcomes),
+            'imageUrl' => resolveImageUrl($p->image_url),
             'fundingSource' => $p->funding_source,
         ]),
         'certifications' => Certification::orderBy('year', 'desc')->get()->map(fn($c) => [

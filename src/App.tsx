@@ -19,7 +19,7 @@ import { SearchModal } from './components/SearchModal';
 import { AdminModal } from './components/AdminModal';
 
 // Types & Initial Data
-import { Course, Publication, Profile, PkMProject, BookHKI } from './types';
+import { Course, Publication, Profile, PkMProject, BookHKI, Certification, Award, Organization } from './types';
 import {
   initialProfile,
   initialCourses,
@@ -60,6 +60,21 @@ export default function App() {
     return saved ? JSON.parse(saved) : initialPkMProjects;
   });
 
+  const [certifications, setCertifications] = useState<Certification[]>(() => {
+    const saved = localStorage.getItem('polsri_certifications');
+    return saved ? JSON.parse(saved) : initialCertifications;
+  });
+
+  const [awards, setAwards] = useState<Award[]>(() => {
+    const saved = localStorage.getItem('polsri_awards');
+    return saved ? JSON.parse(saved) : initialAwards;
+  });
+
+  const [organizations, setOrganizations] = useState<Organization[]>(() => {
+    const saved = localStorage.getItem('polsri_organizations');
+    return saved ? JSON.parse(saved) : initialOrganizations;
+  });
+
   // Sync data from Laravel on mount
   useEffect(() => {
     fetch(`${API_BASE}/api/portfolio`)
@@ -84,6 +99,9 @@ export default function App() {
         if (data.publications) setPublications(data.publications);
         if (data.booksAndHKI) setBooksAndHKI(data.booksAndHKI);
         if (data.pkmProjects) setPkmProjects(data.pkmProjects);
+        if (data.certifications) setCertifications(data.certifications);
+        if (data.awards) setAwards(data.awards);
+        if (data.organizations) setOrganizations(data.organizations);
       })
       .catch(() => {});
   }, []);
@@ -110,6 +128,18 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('polsri_publications', JSON.stringify(publications));
   }, [publications]);
+
+  useEffect(() => {
+    localStorage.setItem('polsri_certifications', JSON.stringify(certifications));
+  }, [certifications]);
+
+  useEffect(() => {
+    localStorage.setItem('polsri_awards', JSON.stringify(awards));
+  }, [awards]);
+
+  useEffect(() => {
+    localStorage.setItem('polsri_organizations', JSON.stringify(organizations));
+  }, [organizations]);
 
   // Handlers
   const handleUpdateProfile = (newProfile: Profile) => {
@@ -183,9 +213,9 @@ export default function App() {
 
         {/* 05 • PENUNJANG & PRESTASI Section */}
         <PenunjangSection
-          certifications={initialCertifications}
-          awards={initialAwards}
-          organizations={initialOrganizations}
+          certifications={certifications}
+          awards={awards}
+          organizations={organizations}
         />
 
         {/* 06 • KONTAK & LAYANAN AKADEMIK Section */}
@@ -213,7 +243,7 @@ export default function App() {
           courses={courses}
           publications={publications}
           pkmProjects={pkmProjects}
-          certifications={initialCertifications}
+          certifications={certifications}
           onClose={() => setIsCvModalOpen(false)}
         />
       )}
@@ -222,7 +252,7 @@ export default function App() {
         courses={courses}
         publications={publications}
         pkmProjects={pkmProjects}
-        certifications={initialCertifications}
+        certifications={certifications}
         isOpen={isSearchModalOpen}
         onClose={() => setIsSearchModalOpen(false)}
         onSelectCourse={(c) => setSelectedCourse(c)}

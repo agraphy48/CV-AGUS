@@ -10,35 +10,65 @@ export const ShaderCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Respect reduced-motion preference
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      canvas.width = 1;
+      canvas.height = 1;
+      return;
+    }
+
     let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    // Cap resolution to reduce fill cost on large screens
+    const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+    let width = (canvas.width = Math.floor(window.innerWidth / scale));
+    let height = (canvas.height = Math.floor(window.innerHeight / scale));
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const s = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = canvas.width = Math.floor(window.innerWidth / s);
+      height = canvas.height = Math.floor(window.innerHeight / s);
+      ctx.setTransform(s, 0, 0, s, 0, 0);
+    };
+
+    // Pause when tab hidden
+    let hidden = document.hidden;
+    const handleVisibility = () => {
+      hidden = document.hidden;
+      if (!hidden) render();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    // Throttle mousemove updates
+    let mouseX = width / 2;
+    let mouseY = height / 2;
+    let lastMouseUpdate = 0;
+    const handleMouseMove = (e: MouseEvent) => {
+      const now = performance.now();
+      if (now - lastMouseUpdate < 50) return;
+      lastMouseUpdate = now;
+      mouseX = e.clientX / scale;
+      mouseY = e.clientY / scale;
     };
 
     window.addEventListener('resize', handleResize);
-
-    // Mouse interactive effect
-    let mouseX = width / 2;
-    let mouseY = height / 2;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-
     window.addEventListener('mousemove', handleMouseMove);
 
     // Grid nodes
     const cols = Math.floor(width / 60) + 2;
     const rows = Math.floor(height / 60) + 2;
     let time = 0;
+    // Draw only every other frame (~30fps) to cut GPU load
+    let frame = 0;
 
     const render = () => {
+      if (hidden) return;
+      frame++;
+      if (frame % 2 !== 0) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
       time += 0.015;
       ctx.clearRect(0, 0, width, height);
 
@@ -51,7 +81,7 @@ export const ShaderCanvas: React.FC = () => {
       ctx.fillRect(0, 0, width, height);
 
       // Draw subtle glowing mesh grid
-      const gridSpacing = 70;
+      const gridSpacing = 100;
       const numX = Math.ceil(width / gridSpacing) + 1;
       const numY = Math.ceil(height / gridSpacing) + 1;
 
@@ -64,7 +94,7 @@ export const ShaderCanvas: React.FC = () => {
 
           // Compute wave displacement
           const distToMouse = Math.hypot(x - mouseX, y - mouseY);
-          const mouseFactor = Math.max(0, 1 - distToMouse / 250);
+          const mouseFactor = Math.max(0, 1 - distToMouse / 180);
 
           const offsetX = Math.sin(time + i * 0.3 + j * 0.2) * 8 + (mouseX - x) * 0.03 * mouseFactor;
           const offsetY = Math.cos(time + j * 0.3 + i * 0.2) * 8 + (mouseY - y) * 0.03 * mouseFactor;
@@ -109,13 +139,13 @@ export const ShaderCanvas: React.FC = () => {
       }
 
       // Draw subtle ambient light circles in corners
-      const glow1 = ctx.createRadialGradient(width * 0.2, height * 0.2, 0, width * 0.2, height * 0.2, 400);
+      const glow1 = ctx.createRadialGradient(width * 0.2, height * 0.2, 0, width * 0.2, height * 0.2, 320);
       glow1.addColorStop(0, 'rgba(245, 158, 11, 0.05)');
       glow1.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = glow1;
       ctx.fillRect(0, 0, width, height);
 
-      const glow2 = ctx.createRadialGradient(width * 0.8, height * 0.6, 0, width * 0.8, height * 0.6, 500);
+      const glow2 = ctx.createRadialGradient(width * 0.8, height * 0.6, 0, width * 0.8, height * 0.6, 400);
       glow2.addColorStop(0, 'rgba(14, 165, 233, 0.04)');
       glow2.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = glow2;
@@ -129,6 +159,7 @@ export const ShaderCanvas: React.FC = () => {
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('visibilitychange', handleVisibility);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

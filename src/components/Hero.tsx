@@ -162,6 +162,11 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCvModal }) => {
                   <img 
                     src={profile.heroImageUrl} 
                     alt={profile.name}
+                    width={1024}
+                    height={1024}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-90"></div>

@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { ShaderCanvas } from './components/ShaderCanvas';
 import { Navbar } from './components/Navbar';
-import { LoginModal } from './components/LoginModal';
 import { Hero } from './components/Hero';
 import { ProfilSection } from './components/ProfilSection';
 import { PengajaranSection } from './components/PengajaranSection';
@@ -11,12 +10,13 @@ import { PenunjangSection } from './components/PenunjangSection';
 import { KontakSection } from './components/KontakSection';
 import { Footer } from './components/Footer';
 
-// Modals
-import { CourseModal } from './components/CourseModal';
-import { PublicationModal } from './components/PublicationModal';
-import { CvModal } from './components/CvModal';
-import { SearchModal } from './components/SearchModal';
-import { AdminModal } from './components/AdminModal';
+// Modals (lazy-loaded to keep initial bundle small)
+const CourseModal = lazy(() => import('./components/CourseModal').then(m => ({ default: m.CourseModal })));
+const PublicationModal = lazy(() => import('./components/PublicationModal').then(m => ({ default: m.PublicationModal })));
+const CvModal = lazy(() => import('./components/CvModal').then(m => ({ default: m.CvModal })));
+const SearchModal = lazy(() => import('./components/SearchModal').then(m => ({ default: m.SearchModal })));
+const AdminModal = lazy(() => import('./components/AdminModal').then(m => ({ default: m.AdminModal })));
+const LoginModal = lazy(() => import('./components/LoginModal').then(m => ({ default: m.LoginModal })));
 
 // Types & Initial Data
 import { Course, Publication, Profile, PkMProject, BookHKI, Certification, Award, Organization } from './types';
@@ -227,55 +227,57 @@ export default function App() {
       <Footer profile={profile} />
 
       {/* Modals */}
-      <CourseModal
-        course={selectedCourse}
-        onClose={() => setSelectedCourse(null)}
-      />
+      <Suspense fallback={null}>
+        <CourseModal
+          course={selectedCourse}
+          onClose={() => setSelectedCourse(null)}
+        />
 
-      <PublicationModal
-        publication={selectedPublication}
-        onClose={() => setSelectedPublication(null)}
-      />
+        <PublicationModal
+          publication={selectedPublication}
+          onClose={() => setSelectedPublication(null)}
+        />
 
-      {isCvModalOpen && (
-        <CvModal
-          profile={profile}
+        {isCvModalOpen && (
+          <CvModal
+            profile={profile}
+            courses={courses}
+            publications={publications}
+            pkmProjects={pkmProjects}
+            certifications={certifications}
+            onClose={() => setIsCvModalOpen(false)}
+          />
+        )}
+
+        <SearchModal
           courses={courses}
           publications={publications}
           pkmProjects={pkmProjects}
           certifications={certifications}
-          onClose={() => setIsCvModalOpen(false)}
+          isOpen={isSearchModalOpen}
+          onClose={() => setIsSearchModalOpen(false)}
+          onSelectCourse={(c) => setSelectedCourse(c)}
+          onSelectPublication={(p) => setSelectedPublication(p)}
         />
-      )}
 
-      <SearchModal
-        courses={courses}
-        publications={publications}
-        pkmProjects={pkmProjects}
-        certifications={certifications}
-        isOpen={isSearchModalOpen}
-        onClose={() => setIsSearchModalOpen(false)}
-        onSelectCourse={(c) => setSelectedCourse(c)}
-        onSelectPublication={(p) => setSelectedPublication(p)}
-      />
+        <AdminModal
+          isOpen={isAdminModalOpen}
+          onClose={() => setIsAdminModalOpen(false)}
+          profile={profile}
+          courses={courses}
+          publications={publications}
+          onUpdateProfile={handleUpdateProfile}
+          onAddCourse={handleAddCourse}
+          onAddPublication={handleAddPublication}
+          onResetData={handleResetData}
+        />
 
-      <AdminModal
-        isOpen={isAdminModalOpen}
-        onClose={() => setIsAdminModalOpen(false)}
-        profile={profile}
-        courses={courses}
-        publications={publications}
-        onUpdateProfile={handleUpdateProfile}
-        onAddCourse={handleAddCourse}
-        onAddPublication={handleAddPublication}
-        onResetData={handleResetData}
-      />
-
-      <LoginModal
-        isOpen={isLoginModalOpen}
-        onClose={() => setIsLoginModalOpen(false)}
-        onLoginSuccess={(user) => setLoggedInUser(user)}
-      />
+        <LoginModal
+          isOpen={isLoginModalOpen}
+          onClose={() => setIsLoginModalOpen(false)}
+          onLoginSuccess={(user) => setLoggedInUser(user)}
+        />
+      </Suspense>
 
     </div>
   );

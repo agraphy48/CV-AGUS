@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Cache\RateLimiter;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,13 +19,27 @@ Route::post('/login', function (Request $request) {
         'password' => 'required',
     ]);
 
+    // Throttle login attempts per email to prevent brute force.
+    $limiter = app(RateLimiter::class);
+    $key = 'login:' . mb_strtolower($request->email);
+    if ($limiter->tooManyAttempts($key, 5)) {
+        $seconds = $limiter->availableIn($key);
+        return response()->json([
+            'success' => false,
+            'message' => "Terlalu banyak percobaan login. Coba lagi dalam {$seconds} detik.",
+        ], 429);
+    }
+
     $user = User::where('email', $request->email)->first();
 
     if (! $user || ! Hash::check($request->password, $user->password)) {
+        $limiter->hit($key, 60);
         throw ValidationException::withMessages([
             'email' => ['Email atau password salah.'],
         ]);
     }
+
+    $limiter->clear($key);
 
     $token = $user->createToken('auth-token')->plainTextToken;
 
@@ -251,7 +266,7 @@ Route::get('/portfolio', function () {
 });
 
 // Authenticated sync endpoints for professional portfolio data
-Route::middleware('auth:sanctum')->prefix('sync')->group(function () {
+Route::middleware(['auth:sanctum', 'can:is-admin'])->prefix('sync')->group(function () {
     Route::post('/work-experiences', function (Request $request) {
         $items = $request->input('items', []);
         if (!is_array($items)) {

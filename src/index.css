@@ -50,6 +50,40 @@
   box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.1);
 }
 
+/* Preserve colors & dark design when printing / saving as PDF */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #020617 !important;
+  }
+
+  /* Hide app UI chrome (navbar, canvas, other overlays) when printing */
+  header,
+  nav,
+  footer,
+  canvas,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure the CV modal content fits within printable area */
+  .print-area {
+    overflow: visible !important;
+    max-height: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 @keyframes pulse-slow {
   0%, 100% { opacity: 0.3; transform: scale(1); }
   50% { opacity: 0.6; transform: scale(1.03); }

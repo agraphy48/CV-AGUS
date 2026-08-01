@@ -13,6 +13,7 @@ use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Select;
 use Illuminate\Support\Facades\Hash;
 use Filament\Tables\Filters\SelectFilter;
+use Illuminate\Support\Facades\Gate;
 
 class UserResource extends Resource
 {
@@ -22,6 +23,11 @@ class UserResource extends Resource
     protected static ?string $navigationGroup = 'Pengaturan';
     protected static ?string $slug = 'users';
     protected static ?int $navigationSort = 99;
+
+    public static function canViewAny(): bool
+    {
+        return Gate::allows('manage-users');
+    }
 
     public static function form(Form $form): Form
     {

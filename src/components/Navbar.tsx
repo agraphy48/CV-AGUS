@@ -160,18 +160,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               </kbd>
             </button>
 
-            {/* Admin Toggle */}
-            <button
-              onClick={onToggleAdminModal}
-              className={`p-2 rounded-lg text-xs transition-all border ${
-                isAdmin 
-                  ? 'bg-amber-500/20 text-amber-400 border-amber-500/50 shadow-lg shadow-amber-500/20' 
-                  : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white hover:border-slate-700'
-              }`}
-              title="Kelola Data Portfolio"
-            >
-              <Settings className="w-4 h-4" />
-            </button>
+            {/* Admin Toggle — only visible to logged-in users */}
+            {loggedInUser && (
+              <button
+                onClick={onToggleAdminModal}
+                className={`p-2 rounded-lg text-xs transition-all border ${
+                  isAdmin 
+                    ? 'bg-amber-500/20 text-amber-400 border-amber-500/50 shadow-lg shadow-amber-500/20' 
+                    : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white hover:border-slate-700'
+                }`}
+                title="Kelola Data Portfolio"
+              >
+                <Settings className="w-4 h-4" />
+              </button>
+            )}
 
             {/* Download CV */}
             <button
@@ -245,13 +247,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>Unduh Curriculum Vitae (CV)</span>
             </button>
 
-            <button
-              onClick={() => { setMobileMenuOpen(false); onToggleAdminModal(); }}
-              className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-slate-300 bg-slate-900 border border-slate-800"
-            >
-              <Settings className="w-4 h-4 text-amber-400" />
-              <span>{isAdmin ? 'Mode Editor Aktif' : 'Kelola Data Portfolio'}</span>
-            </button>
+            {loggedInUser && (
+              <button
+                onClick={() => { setMobileMenuOpen(false); onToggleAdminModal(); }}
+                className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-slate-300 bg-slate-900 border border-slate-800"
+              >
+                <Settings className="w-4 h-4 text-amber-400" />
+                <span>{isAdmin ? 'Mode Editor Aktif' : 'Kelola Data Portfolio'}</span>
+              </button>
+            )}
           </div>
         </div>
       )}

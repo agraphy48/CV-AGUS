@@ -338,6 +338,11 @@ export default function App() {
             publications={publications}
             pkmProjects={pkmProjects}
             certifications={certifications}
+            booksAndHKI={booksAndHKI}
+            awards={awards}
+            organizations={organizations}
+            workExperiences={workExperiences}
+            projects={projects}
             onClose={() => setIsCvModalOpen(false)}
           />
         )}

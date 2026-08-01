@@ -1,0 +1,31 @@
+# Render blueprint — deploy the Laravel API backend
+# Root directory must be cv-agus-laravel. Set these env vars in the Render dashboard.
+services:
+  - type: web
+    name: cv-agus-api
+    runtime: php
+    rootDir: cv-agus-laravel
+    buildCommand: "composer install --no-dev --optimize-autoloader && php artisan config:clear && php artisan route:clear && php artisan view:clear"
+    startCommand: "php artisan serve --host=0.0.0.0 --port=$PORT"
+    healthCheckPath: /api/portfolio
+    envVars:
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        value: https://cv-agus-api.onrender.com
+      - key: DB_CONNECTION
+        value: postgres
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_DATABASE
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Printer, Download, FileText, CheckCircle2, GraduationCap, Building2, BookOpen, Award, Briefcase, FolderKanban, Users } from 'lucide-react';
 import { Profile, Course, Publication, PkMProject, Certification, BookHKI, Award as AwardType, Organization, WorkExperience, Project } from '../types';
+import { getCvDownloadUrl } from '../config';
 
 interface CvModalProps {
   profile: Profile;
@@ -44,7 +45,7 @@ export const CvModal: React.FC<CvModalProps> = ({
     setStatusMsg('Menyiapkan PDF...');
     try {
       const link = document.createElement('a');
-      link.href = 'http://localhost:8000/cv/download-dark';
+      link.href = getCvDownloadUrl();
       link.download = 'CV-Agus-Setiawan.pdf';
       document.body.appendChild(link);
       link.click();

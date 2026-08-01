@@ -34,7 +34,7 @@ import {
   initialProjects
 } from './data/portfolioData';
 
-const API_BASE = 'http://localhost:8000';
+import { API_BASE } from './config';
 
 export default function App() {
   // State with Local Storage persistence

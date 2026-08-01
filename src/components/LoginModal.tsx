@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { X, LogIn, Mail, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, GraduationCap } from 'lucide-react';
-
-const API_BASE = 'http://localhost:8000';
+import { API_BASE } from '../config';
 
 interface LoginModalProps {
   isOpen: boolean;

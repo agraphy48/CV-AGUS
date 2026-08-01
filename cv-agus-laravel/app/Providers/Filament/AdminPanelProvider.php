@@ -37,10 +37,10 @@ class AdminPanelProvider extends PanelProvider
                 'warning' => Color::Orange,
             ])
             ->brandName('Agus Setiawan, M.Kom.')
-            ->brandLogo('https://img.icons8.com/fluency/96/user.png')
-            ->brandLogoHeight('2rem')
+            ->brandLogo(asset('images/logo-polsri.svg'))
+            ->brandLogoHeight('2.4rem')
             ->font('Plus Jakarta Sans')
-            ->favicon('https://img.icons8.com/fluency/96/user.png')
+            ->favicon(asset('images/logo-polsri.svg'))
             ->renderHook(
                 \Filament\View\PanelsRenderHook::STYLES_AFTER,
                 fn () => '<link rel="stylesheet" href="' . asset('css/filament-custom.css') . '">',

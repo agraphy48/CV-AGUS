@@ -59,9 +59,23 @@ body {
 
 /* ---------- Topbar / Header ---------- */
 .fi-topbar {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.85);
     border-bottom: 1px solid #e2e8f0;
+}
+
+/* Ensure the user/account dropdown (logout) is not clipped by the topbar */
+.fi-topbar {
+    overflow: visible;
+    position: relative;
+    z-index: 40;
+}
+
+/* Keep the account dropdown floating above page content */
+.fi-user-menu .fi-dropdown-panel {
+    z-index: 60;
+    overflow: visible;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
 }
 
 .fi-header .fi-header-heading {
@@ -163,6 +177,37 @@ body {
 .fi-sidebar::-webkit-scrollbar-track,
 .fi-main-section-content::-webkit-scrollbar-track {
     background: transparent;
+}
+
+/* ---------- Responsive refinements ---------- */
+
+/* Keep stats compact on small screens */
+@media (max-width: 639px) {
+    .fi-wi-stats-overview-stat {
+        padding: 0.85rem !important;
+    }
+    .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* Tablets & small laptops: tighter page padding */
+@media (min-width: 640px) and (max-width: 1279px) {
+    .fi-main-ctn, .fi-header {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+/* Mobile: ensure tables can scroll horizontally instead of breaking layout */
+@media (max-width: 767px) {
+    .fi-ta-ctn {
+        border-radius: 0.75rem;
+    }
+    /* Prevent overflow of action buttons */
+    .fi-ta-actions .fi-btn {
+        padding: 0.35rem 0.6rem !important;
+    }
 }
 
 /* ---------- Reduced motion ---------- */

@@ -294,5 +294,9 @@ class DatabaseSeeder extends Seeder
             'period' => '2022 - 2024',
             'level' => 'Institusi',
         ]);
+
+        // Ensure the complete current dataset (including Google Scholar sync
+        // and admin edits) is seeded after the initial example data.
+        $this->call(DatabaseDataSeeder::class);
     }
 }

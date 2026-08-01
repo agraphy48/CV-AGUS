@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import html2pdf from 'html2pdf.js';
 import { X, Printer, Download, FileText, CheckCircle2, GraduationCap, Building2, BookOpen, Award, Briefcase, FolderKanban, Users } from 'lucide-react';
 import { Profile, Course, Publication, PkMProject, Certification, BookHKI, Award as AwardType, Organization, WorkExperience, Project } from '../types';
 
@@ -39,54 +38,32 @@ export const CvModal: React.FC<CvModalProps> = ({
   };
 
   const handleDownload = async () => {
-    const source = contentRef.current;
-    if (!source) return;
-
     setDownloading(true);
     setStatusMsg('Menyiapkan PDF...');
 
-    // Clone the CV content into a hidden, non-scrolling, normally-flowed element.
-    // Rendering directly from a position:fixed / overflow container breaks html2canvas.
-    const cloneContainer = document.createElement('div');
-    cloneContainer.style.cssText = 'position:absolute;left:-9999px;top:0;width:794px;background:#020617;z-index:-1;';
-    const clone = source.cloneNode(true) as HTMLElement;
-    clone.style.cssText = 'width:794px;overflow:visible;max-height:none;padding:32px;';
-    // Hide the cross-origin avatar image in the clone so html2canvas doesn't fail on CORS.
-    clone.querySelectorAll('img').forEach((img) => {
-      img.removeAttribute('src');
-      img.style.display = 'none';
-    });
-    cloneContainer.appendChild(clone);
-    document.body.appendChild(cloneContainer);
-
     try {
-      const opt = {
-        margin: [10, 10, 12, 10] as [number, number, number, number],
-        filename: `CV-Agus-Setiawan.pdf`,
-        image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          allowTaint: true,
-          backgroundColor: '#020617',
-          logging: false,
-          windowWidth: 794,
-        },
-        jsPDF: {
-          unit: 'mm',
-          format: 'a4',
-          orientation: 'portrait' as const,
-        },
-        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-      };
+      // Generate the PDF server-side (DomPDF) so the browser never renders
+      // a huge canvas, which previously froze the page.
+      const resp = await fetch(`http://localhost:8000/cv/download-dark`);
+      if (!resp.ok) {
+        throw new Error('Server responded with ' + resp.status);
+      }
+      const blob = await resp.blob();
 
-      await html2pdf().set(opt as any).from(clone).save();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'CV-Agus-Setiawan.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
       setStatusMsg('PDF berhasil diunduh!');
     } catch (e) {
       console.error('PDF generation error:', e);
       setStatusMsg('Gagal membuat PDF. Coba lagi.');
     } finally {
-      document.body.removeChild(cloneContainer);
       setDownloading(false);
       setTimeout(() => setStatusMsg(null), 3000);
     }

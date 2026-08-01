@@ -15,6 +15,7 @@ use App\Http\Controllers\Auth\LoginController;
 Route::redirect('/', '/login');
 Route::get('/search', [HomeController::class, 'search'])->name('search');
 Route::get('/cv/download', [HomeController::class, 'downloadCv'])->name('cv.download');
+Route::get('/cv/download-dark', [HomeController::class, 'downloadCvDark'])->name('cv.downloadDark');
 Route::post('/contact', [HomeController::class, 'contact'])->name('contact.send');
 
 // Redirect Filament's heavy admin login to our lightweight version

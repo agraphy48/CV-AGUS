@@ -10,6 +10,8 @@ use App\Models\PkmProject;
 use App\Models\Certification;
 use App\Models\Award;
 use App\Models\Organization;
+use App\Models\WorkExperience;
+use App\Models\Project;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -80,6 +82,39 @@ class HomeController extends Controller
         ));
 
         return $pdf->download('cv-agus-setiawan.pdf');
+    }
+
+    /**
+     * Generate a dark-themed PDF matching the frontend design,
+     * including ALL available data sections.
+     */
+    public function downloadCvDark()
+    {
+        $profile = Profile::first();
+        $courses = Course::orderBy('semester')->get();
+        $publications = Publication::orderBy('year', 'desc')->get();
+        $pkmProjects = PkmProject::orderBy('year', 'desc')->get();
+        $certifications = Certification::orderBy('year', 'desc')->get();
+        $booksAndHKI = BookHki::orderBy('year', 'desc')->get();
+        $awards = Award::orderBy('year', 'desc')->get();
+        $organizations = Organization::orderBy('period')->get();
+        $workExperiences = WorkExperience::orderBy('start_date', 'desc')->get();
+        $projects = Project::orderBy('sort_order')->orderBy('year', 'desc')->get();
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.cv-dark', compact(
+            'profile',
+            'courses',
+            'publications',
+            'pkmProjects',
+            'certifications',
+            'booksAndHKI',
+            'awards',
+            'organizations',
+            'workExperiences',
+            'projects'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->download('CV-Agus-Setiawan.pdf');
     }
 
     public function contact(Request $request)

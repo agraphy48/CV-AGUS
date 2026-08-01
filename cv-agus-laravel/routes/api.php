@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Cache\RateLimiter;
+use Illuminate\Support\Facades\Cache;
 
 /*
 |--------------------------------------------------------------------------
@@ -123,6 +124,21 @@ Route::get('/portfolio', function () {
     $profile = Profile::first();
     if (!$profile) {
         return response()->json(['error' => 'No data'], 404);
+    }
+
+    // Auto-sync Google Scholar publications at most once every 6 hours.
+    $lastSyncKey = 'scholar_last_sync';
+    if (!Cache::has($lastSyncKey)) {
+        try {
+            $service = app(\App\Services\GoogleScholarService::class);
+            $publications = $service->fetchPublications();
+            if (count($publications) > 0) {
+                $service->sync($publications);
+            }
+            Cache::put($lastSyncKey, now()->timestamp, now()->addHours(6));
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Auto Google Scholar sync failed: ' . $e->getMessage());
+        }
     }
 
     return response()->json([

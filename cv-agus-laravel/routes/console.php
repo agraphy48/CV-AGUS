@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schedule;
 
 /*
 |--------------------------------------------------------------------------
@@ -12,3 +12,6 @@ use Illuminate\Support\Facades\Route;
 | simple approach to interacting with each command's IO methods.
 |
 */
+
+// Auto-sync Google Scholar publications every 6 hours
+Schedule::command('scholar:sync')->everySixHours()->withoutOverlapping();

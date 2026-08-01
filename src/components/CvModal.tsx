@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { X, Printer, Download, FileText, CheckCircle2, GraduationCap, Building2, BookOpen, Award, Briefcase, FolderKanban, Users } from 'lucide-react';
 import { Profile, Course, Publication, PkMProject, Certification, BookHKI, Award as AwardType, Organization, WorkExperience, Project } from '../types';
 
@@ -29,7 +29,6 @@ export const CvModal: React.FC<CvModalProps> = ({
   projects,
   onClose
 }) => {
-  const contentRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
@@ -37,31 +36,22 @@ export const CvModal: React.FC<CvModalProps> = ({
     window.print();
   };
 
-  const handleDownload = async () => {
+  const handleDownload = () => {
+    // Navigate the browser directly to the server-generated PDF endpoint.
+    // The server streams the file via Content-Disposition, so it downloads
+    // natively without needing fetch/CORS and without freezing the page.
     setDownloading(true);
     setStatusMsg('Menyiapkan PDF...');
-
     try {
-      // Generate the PDF server-side (DomPDF) so the browser never renders
-      // a huge canvas, which previously froze the page.
-      const resp = await fetch(`http://localhost:8000/cv/download-dark`);
-      if (!resp.ok) {
-        throw new Error('Server responded with ' + resp.status);
-      }
-      const blob = await resp.blob();
-
-      const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = url;
+      link.href = 'http://localhost:8000/cv/download-dark';
       link.download = 'CV-Agus-Setiawan.pdf';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-
       setStatusMsg('PDF berhasil diunduh!');
     } catch (e) {
-      console.error('PDF generation error:', e);
+      console.error('PDF download error:', e);
       setStatusMsg('Gagal membuat PDF. Coba lagi.');
     } finally {
       setDownloading(false);
@@ -117,7 +107,7 @@ export const CvModal: React.FC<CvModalProps> = ({
         </div>
 
         {/* Printable CV Content Document Body */}
-        <div ref={contentRef} className="print-area p-8 overflow-y-auto space-y-6 text-slate-200 text-xs bg-slate-950">
+        <div className="print-area p-8 overflow-y-auto space-y-6 text-slate-200 text-xs bg-slate-950">
           
           {/* Header CV */}
           <div className="border-b border-slate-800 pb-6">

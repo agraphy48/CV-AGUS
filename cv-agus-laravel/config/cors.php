@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'paths' => ['api/*', 'sanctum/csrf-cookie'],
+    'paths' => ['api/*', 'sanctum/csrf-cookie', 'cv/download-dark'],
     'allowed_methods' => ['*'],
     'allowed_origins' => [env('APP_URL', 'http://localhost:8000'), 'http://localhost:3000', 'http://localhost:3001'],
     'allowed_origins_patterns' => [],

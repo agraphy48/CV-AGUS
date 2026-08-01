@@ -29,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
 
-      const sections = ['hero', 'profil', 'pengajaran', 'penelitian', 'pkm', 'penunjang', 'kontak'];
+      const sections = ['hero', 'profil', 'pengajaran', 'penelitian', 'pkm', 'penunjang', 'profesional', 'kontak'];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {

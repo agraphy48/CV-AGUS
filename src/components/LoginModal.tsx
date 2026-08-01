@@ -6,7 +6,7 @@ const API_BASE = 'http://localhost:8000';
 interface LoginModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onLoginSuccess: (user: { name: string; email: string; role: string }) => void;
+  onLoginSuccess: (user: { name: string; email: string; role: string }, token: string) => void;
 }
 
 export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onLoginSuccess }) => {
@@ -40,7 +40,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onLogin
 
       setSuccess(true);
       setTimeout(() => {
-        onLoginSuccess(data.user);
+        onLoginSuccess(data.user, data.token);
         onClose();
       }, 1200);
     } catch {

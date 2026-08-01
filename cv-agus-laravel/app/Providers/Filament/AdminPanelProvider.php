@@ -36,11 +36,15 @@ class AdminPanelProvider extends PanelProvider
                 'info' => Color::Sky,
                 'warning' => Color::Orange,
             ])
-            ->brandName('CV Agus Setiawan')
+            ->brandName('Agus Setiawan, M.Kom.')
             ->brandLogo('https://img.icons8.com/fluency/96/user.png')
             ->brandLogoHeight('2rem')
             ->font('Plus Jakarta Sans')
             ->favicon('https://img.icons8.com/fluency/96/user.png')
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::STYLES_AFTER,
+                fn () => '<link rel="stylesheet" href="' . asset('css/filament-custom.css') . '">',
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

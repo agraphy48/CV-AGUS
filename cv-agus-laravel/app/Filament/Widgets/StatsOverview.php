@@ -10,6 +10,8 @@ use App\Models\PkmProject;
 use App\Models\Certification;
 use App\Models\Award;
 use App\Models\Organization;
+use App\Models\WorkExperience;
+use App\Models\Project;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
@@ -25,6 +27,8 @@ class StatsOverview extends BaseWidget
         $totalPublications = Publication::count();
         $totalCitations = Publication::sum('citation_count');
         $scopusCount = Publication::where('indexation', 'Scopus')->count();
+        $activeWork = WorkExperience::where('is_current', true)->count();
+        $totalProjects = Project::count();
 
         return [
             Stat::make('Total Publikasi', $totalPublications)
@@ -68,6 +72,16 @@ class StatsOverview extends BaseWidget
                 ->description('Keanggotaan aktif')
                 ->descriptionIcon('heroicon-o-building-library')
                 ->color('info'),
+
+            Stat::make('Pengalaman Profesional', WorkExperience::count())
+                ->description(($activeWork > 0 ? "$activeWork posisi aktif saat ini" : 'Riwayat pekerjaan'))
+                ->descriptionIcon('heroicon-o-briefcase')
+                ->color('primary'),
+
+            Stat::make('Proyek', $totalProjects)
+                ->description('Pekerjaan yang telah dikerjakan')
+                ->descriptionIcon('heroicon-o-folder')
+                ->color('danger'),
         ];
     }
 }

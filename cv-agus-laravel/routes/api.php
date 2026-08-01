@@ -249,3 +249,63 @@ Route::get('/portfolio', function () {
         ]),
     ]);
 });
+
+// Authenticated sync endpoints for professional portfolio data
+Route::middleware('auth:sanctum')->prefix('sync')->group(function () {
+    Route::post('/work-experiences', function (Request $request) {
+        $items = $request->input('items', []);
+        if (!is_array($items)) {
+            return response()->json(['error' => 'Invalid payload'], 422);
+        }
+
+        WorkExperience::query()->delete();
+
+        foreach ($items as $item) {
+            if (!is_array($item) || empty($item['position'])) {
+                continue;
+            }
+            WorkExperience::create([
+                'position' => $item['position'],
+                'company' => $item['company'] ?? '',
+                'location' => $item['location'] ?? null,
+                'start_date' => $item['startDate'] ?? null,
+                'end_date' => $item['isCurrent'] ? 'Sekarang' : ($item['endDate'] ?? null),
+                'is_current' => (bool) ($item['isCurrent'] ?? false),
+                'type' => $item['type'] ?? null,
+                'description' => $item['description'] ?? null,
+                'achievements' => $item['achievements'] ?? [],
+                'icon' => $item['icon'] ?? null,
+            ]);
+        }
+
+        return response()->json(['success' => true, 'count' => count($items)]);
+    });
+
+    Route::post('/projects', function (Request $request) {
+        $items = $request->input('items', []);
+        if (!is_array($items)) {
+            return response()->json(['error' => 'Invalid payload'], 422);
+        }
+
+        Project::query()->delete();
+
+        foreach ($items as $index => $item) {
+            if (!is_array($item) || empty($item['title'])) {
+                continue;
+            }
+            Project::create([
+                'title' => $item['title'],
+                'client' => $item['client'] ?? null,
+                'year' => $item['year'] ?? null,
+                'category' => $item['category'] ?? null,
+                'status' => $item['status'] ?? 'Selesai',
+                'description' => $item['description'] ?? null,
+                'tech_stack' => $item['techStack'] ?? [],
+                'link' => $item['link'] ?? null,
+                'sort_order' => $index + 1,
+            ]);
+        }
+
+        return response()->json(['success' => true, 'count' => count($items)]);
+    });
+});

@@ -1,0 +1,176 @@
+/*
+ * Filament Admin Panel — Custom Polish (lightweight, no build step)
+ * Target: Filament v3 (`fi-*` classes).
+ */
+
+/* ---------- Layout & Background ---------- */
+body {
+    background-color: #f1f5f9;
+}
+
+.fi-layout {
+    background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+/* ---------- Sidebar ---------- */
+.fi-sidebar {
+    background: linear-gradient(180deg, #020617 0%, #0b1224 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.fi-sidebar .fi-sidebar-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.fi-sidebar .fi-sidebar-group-label {
+    color: #64748b;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+}
+
+.fi-sidebar .fi-sidebar-item a.fi-sidebar-item-button {
+    border-radius: 0.65rem;
+    margin: 0.15rem 0.5rem;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.fi-sidebar .fi-sidebar-item a.fi-sidebar-item-button:hover {
+    background: rgba(245, 158, 11, 0.12);
+    transform: translateX(3px);
+}
+
+.fi-sidebar .fi-sidebar-item a.fi-sidebar-item-button[aria-current="page"] {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.06));
+    color: #fbbf24;
+    box-shadow: inset 3px 0 0 #f59e0b;
+}
+
+.fi-sidebar .fi-sidebar-item-button .fi-sidebar-item-icon {
+    color: #94a3b8;
+}
+
+.fi-sidebar .fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-icon {
+    color: #fbbf24;
+}
+
+/* ---------- Topbar / Header ---------- */
+.fi-topbar {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.fi-header .fi-header-heading {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Cards & Sections ---------- */
+.fi-section {
+    border-radius: 1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+    background: #ffffff;
+}
+
+.fi-section:hover {
+    box-shadow: 0 4px 8px rgba(15, 23, 42, 0.05), 0 18px 40px -18px rgba(245, 158, 11, 0.35);
+}
+
+.fi-section-header .fi-section-header-heading {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* ---------- Widgets (Stats) ---------- */
+.fi-wi-stats-overview-stat {
+    border-radius: 1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: #ffffff;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -14px rgba(245, 158, 11, 0.4);
+}
+
+.fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-label {
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.02em;
+}
+
+.fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-value {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+}
+
+/* ---------- Buttons ---------- */
+.fi-btn {
+    border-radius: 0.6rem;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.fi-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* ---------- Table ---------- */
+.fi-ta {
+    border-radius: 0.9rem;
+    overflow: hidden;
+}
+
+.fi-ta .fi-ta-header {
+    background: #f8fafc;
+}
+
+.fi-ta .fi-ta-row:hover {
+    background: #fff7ed;
+}
+
+/* ---------- Forms ---------- */
+.fi-input, .fi-textarea, .fi-select-input {
+    border-radius: 0.6rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fi-input:focus, .fi-textarea:focus, .fi-select-input:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+/* ---------- Scrollbar ---------- */
+.fi-sidebar::-webkit-scrollbar,
+.fi-main-section-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.fi-sidebar::-webkit-scrollbar-thumb,
+.fi-main-section-content::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35);
+    border-radius: 999px;
+}
+
+.fi-sidebar::-webkit-scrollbar-track,
+.fi-main-section-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .fi-sidebar .fi-sidebar-item a.fi-sidebar-item-button:hover {
+        transform: none;
+    }
+    .fi-wi-stats-overview-stat:hover {
+        transform: none;
+    }
+}

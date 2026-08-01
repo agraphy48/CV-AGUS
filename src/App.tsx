@@ -130,6 +130,7 @@ export default function App() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [loggedInUser, setLoggedInUser] = useState<{ name: string; email: string; role: string } | null>(null);
+  const [apiToken, setApiToken] = useState<string | null>(() => localStorage.getItem('polsri_token'));
 
   // Save to LocalStorage on updates
   useEffect(() => {
@@ -175,6 +176,67 @@ export default function App() {
 
   const handleAddPublication = (newPub: Publication) => {
     setPublications([newPub, ...publications]);
+  };
+
+  const handleAddWorkExperience = (newWork: WorkExperience) => {
+    setWorkExperiences([newWork, ...workExperiences]);
+  };
+
+  const handleDeleteWorkExperience = (id: string) => {
+    setWorkExperiences(workExperiences.filter((w) => w.id !== id));
+  };
+
+  const handleAddProject = (newProject: Project) => {
+    setProjects([newProject, ...projects]);
+  };
+
+  const handleDeleteProject = (id: string) => {
+    setProjects(projects.filter((p) => p.id !== id));
+  };
+
+  const handleUpdateWorkExperience = (updated: WorkExperience) => {
+    setWorkExperiences(workExperiences.map((w) => (w.id === updated.id ? updated : w)));
+  };
+
+  const handleUpdateProject = (updated: Project) => {
+    setProjects(projects.map((p) => (p.id === updated.id ? updated : p)));
+  };
+
+  const handleLoginSuccess = (user: { name: string; email: string; role: string }, token: string) => {
+    setLoggedInUser(user);
+    setApiToken(token);
+    localStorage.setItem('polsri_token', token);
+  };
+
+  const handleSyncProfesional = async () => {
+    if (!apiToken) return { success: false, error: 'Anda belum login.' };
+    const headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': `Bearer ${apiToken}`,
+    };
+
+    try {
+      const [workRes, projRes] = await Promise.all([
+        fetch(`${API_BASE}/api/sync/work-experiences`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ items: workExperiences }),
+        }),
+        fetch(`${API_BASE}/api/sync/projects`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ items: projects }),
+        }),
+      ]);
+
+      if (!workRes.ok || !projRes.ok) {
+        return { success: false, error: 'Gagal menyimpan ke server. Periksa koneksi dan status login.' };
+      }
+      return { success: true, error: null };
+    } catch {
+      return { success: false, error: 'Gagal terhubung ke server.' };
+    }
   };
 
   const handleResetData = () => {
@@ -297,16 +359,26 @@ export default function App() {
           profile={profile}
           courses={courses}
           publications={publications}
+          workExperiences={workExperiences}
+          projects={projects}
           onUpdateProfile={handleUpdateProfile}
           onAddCourse={handleAddCourse}
           onAddPublication={handleAddPublication}
+          onAddWorkExperience={handleAddWorkExperience}
+          onDeleteWorkExperience={handleDeleteWorkExperience}
+          onAddProject={handleAddProject}
+          onDeleteProject={handleDeleteProject}
+          onUpdateWorkExperience={handleUpdateWorkExperience}
+          onUpdateProject={handleUpdateProject}
+          onSyncProfesional={handleSyncProfesional}
+          isLoggedIn={!!apiToken}
           onResetData={handleResetData}
         />
 
         <LoginModal
           isOpen={isLoginModalOpen}
           onClose={() => setIsLoginModalOpen(false)}
-          onLoginSuccess={(user) => setLoggedInUser(user)}
+          onLoginSuccess={handleLoginSuccess}
         />
       </Suspense>
 

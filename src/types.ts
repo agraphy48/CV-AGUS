@@ -128,3 +128,30 @@ export interface Organization {
   period: string;
   level: 'Nasional' | 'Internasional' | 'Institusi';
 }
+
+export interface WorkExperience {
+  id: string;
+  position: string;
+  company: string;
+  location?: string;
+  startDate: string;
+  endDate?: string;
+  isCurrent: boolean;
+  type?: string;
+  description?: string;
+  achievements?: string[];
+  icon?: string;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  client?: string;
+  year?: string;
+  category?: string;
+  status?: string;
+  description?: string;
+  techStack?: string[];
+  imageUrl?: string;
+  link?: string;
+}

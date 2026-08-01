@@ -63,6 +63,8 @@ use App\Models\PkmProject;
 use App\Models\Certification;
 use App\Models\Award;
 use App\Models\Organization;
+use App\Models\WorkExperience;
+use App\Models\Project;
 
 if (!function_exists('decodeJson')) {
     function decodeJson(mixed $value): array
@@ -219,6 +221,31 @@ Route::get('/portfolio', function () {
             'organizationName' => $o->organization_name,
             'period' => $o->period,
             'level' => $o->level,
+        ]),
+        'workExperiences' => WorkExperience::orderBy('start_date', 'desc')->get()->map(fn($w) => [
+            'id' => (string) $w->id,
+            'position' => $w->position,
+            'company' => $w->company,
+            'location' => $w->location,
+            'startDate' => $w->start_date,
+            'endDate' => $w->end_date,
+            'isCurrent' => (bool) $w->is_current,
+            'type' => $w->type,
+            'description' => $w->description,
+            'achievements' => decodeJson($w->achievements),
+            'icon' => $w->icon,
+        ]),
+        'projects' => Project::orderBy('sort_order')->orderBy('year', 'desc')->get()->map(fn($p) => [
+            'id' => (string) $p->id,
+            'title' => $p->title,
+            'client' => $p->client,
+            'year' => $p->year,
+            'category' => $p->category,
+            'status' => $p->status,
+            'description' => $p->description,
+            'techStack' => decodeJson($p->tech_stack),
+            'imageUrl' => resolveImageUrl($p->image_url),
+            'link' => $p->link,
         ]),
     ]);
 });

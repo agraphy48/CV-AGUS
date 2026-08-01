@@ -7,6 +7,7 @@ import { PengajaranSection } from './components/PengajaranSection';
 import { PenelitianSection } from './components/PenelitianSection';
 import { PkmSection } from './components/PkmSection';
 import { PenunjangSection } from './components/PenunjangSection';
+import { ProfesionalSection } from './components/ProfesionalSection';
 import { KontakSection } from './components/KontakSection';
 import { Footer } from './components/Footer';
 
@@ -19,7 +20,7 @@ const AdminModal = lazy(() => import('./components/AdminModal').then(m => ({ def
 const LoginModal = lazy(() => import('./components/LoginModal').then(m => ({ default: m.LoginModal })));
 
 // Types & Initial Data
-import { Course, Publication, Profile, PkMProject, BookHKI, Certification, Award, Organization } from './types';
+import { Course, Publication, Profile, PkMProject, BookHKI, Certification, Award, Organization, WorkExperience, Project } from './types';
 import {
   initialProfile,
   initialCourses,
@@ -28,7 +29,9 @@ import {
   initialPkMProjects,
   initialCertifications,
   initialAwards,
-  initialOrganizations
+  initialOrganizations,
+  initialWorkExperiences,
+  initialProjects
 } from './data/portfolioData';
 
 const API_BASE = 'http://localhost:8000';
@@ -75,6 +78,16 @@ export default function App() {
     return saved ? JSON.parse(saved) : initialOrganizations;
   });
 
+  const [workExperiences, setWorkExperiences] = useState<WorkExperience[]>(() => {
+    const saved = localStorage.getItem('polsri_workExperiences');
+    return saved ? JSON.parse(saved) : initialWorkExperiences;
+  });
+
+  const [projects, setProjects] = useState<Project[]>(() => {
+    const saved = localStorage.getItem('polsri_projects');
+    return saved ? JSON.parse(saved) : initialProjects;
+  });
+
   // Sync data from Laravel on mount
   useEffect(() => {
     fetch(`${API_BASE}/api/portfolio`)
@@ -102,6 +115,8 @@ export default function App() {
         if (data.certifications) setCertifications(data.certifications);
         if (data.awards) setAwards(data.awards);
         if (data.organizations) setOrganizations(data.organizations);
+        if (data.workExperiences) setWorkExperiences(data.workExperiences);
+        if (data.projects) setProjects(data.projects);
       })
       .catch(() => {});
   }, []);
@@ -141,6 +156,14 @@ export default function App() {
     localStorage.setItem('polsri_organizations', JSON.stringify(organizations));
   }, [organizations]);
 
+  useEffect(() => {
+    localStorage.setItem('polsri_workExperiences', JSON.stringify(workExperiences));
+  }, [workExperiences]);
+
+  useEffect(() => {
+    localStorage.setItem('polsri_projects', JSON.stringify(projects));
+  }, [projects]);
+
   // Handlers
   const handleUpdateProfile = (newProfile: Profile) => {
     setProfile(newProfile);
@@ -161,6 +184,8 @@ export default function App() {
     setPublications(initialPublications);
     setBooksAndHKI(initialBooksAndHKI);
     setPkmProjects(initialPkMProjects);
+    setWorkExperiences(initialWorkExperiences);
+    setProjects(initialProjects);
   };
 
   return (
@@ -218,7 +243,13 @@ export default function App() {
           organizations={organizations}
         />
 
-        {/* 06 • KONTAK & LAYANAN AKADEMIK Section */}
+        {/* 06 • RIWAYAT & PORTOFOLIO PROFESIONAL Section */}
+        <ProfesionalSection
+          workExperiences={workExperiences}
+          projects={projects}
+        />
+
+        {/* 07 • KONTAK & LAYANAN AKADEMIK Section */}
         <KontakSection profile={profile} />
 
       </main>

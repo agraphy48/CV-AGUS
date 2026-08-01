@@ -1,4 +1,4 @@
-import { Profile, Course, Publication, BookHKI, PkMProject, Certification, Award, Organization } from '../types';
+import { Profile, Course, Publication, BookHKI, PkMProject, Certification, Award, Organization, WorkExperience, Project } from '../types';
 
 export const initialProfile: Profile = {
   name: "Agus Setiawan",
@@ -558,5 +558,106 @@ export const initialOrganizations: Organization[] = [
     organizationName: "Politeknik Negeri Sriwijaya",
     period: "2022 - 2024",
     level: "Institusi"
+  }
+];
+
+export const initialWorkExperiences: WorkExperience[] = [
+  {
+    id: "work-1",
+    position: "Dosen Tetap (Lektor)",
+    company: "Politeknik Negeri Sriwijaya (POLSRI)",
+    location: "Palembang, Sumatera Selatan",
+    startDate: "2019",
+    endDate: "Sekarang",
+    isCurrent: true,
+    type: "Pendidikan",
+    description: "Mengampu mata kuliah pemrograman web, manajemen database, dan data mining untuk program D3 & D4 Manajemen Informatika.",
+    achievements: [
+      "Penulis modul ajar & kurikulum vokasi berbasis proyek industri",
+      "Pembimbing riset terapan mahasiswa di bidang sistem informasi",
+      "Aktif pada tridharma: pengajaran, penelitian, dan PkM"
+    ],
+    icon: "GraduationCap"
+  },
+  {
+    id: "work-2",
+    position: "Software Engineer / Web Developer",
+    company: "CV. Teknologi Informasi Nusantara",
+    location: "Palembang, Sumatera Selatan",
+    startDate: "2016",
+    endDate: "2019",
+    isCurrent: false,
+    type: "Profesional",
+    description: "Pengembangan sistem informasi dan aplikasi web untuk instansi pemerintahan serta usaha mikro kecil dan menengah (UMKM).",
+    achievements: [
+      "Merancang & mengembangkan sistem informasi terintegrasi",
+      "Optimasi arsitektur basis data untuk performa aplikasi",
+      "Mengelola siklus pengembangan dari analisis kebutuhan hingga deployment"
+    ],
+    icon: "Code"
+  },
+  {
+    id: "work-3",
+    position: "IT Consultant / Freelance",
+    company: "Proyek Mandiri & Mitra Swasta",
+    location: "Sumatera Selatan",
+    startDate: "2015",
+    endDate: "2019",
+    isCurrent: false,
+    type: "Profesional",
+    description: "Konsultasi dan implementasi teknologi informasi untuk perusahaan, koperasi, dan instansi pendidikan.",
+    achievements: [
+      "Implementasi sistem penjualan & inventori berbasis web",
+      "Pelatihan digitalisasi administrasi bagi pelaku UMKM",
+      "Audit & perbaikan infrastruktur jaringan sederhana"
+    ],
+    icon: "Briefcase"
+  }
+];
+
+export const initialProjects: Project[] = [
+  {
+    id: "proj-1",
+    title: "Sistem Informasi Akademik Terintegrasi",
+    client: "Politeknik Negeri Sriwijaya",
+    year: "2024",
+    category: "Sistem Informasi",
+    status: "Selesai",
+    description: "Pengembangan portal akademik untuk pengelolaan data perkuliahan, nilai, dan presensi yang terintegrasi dengan basis data kampus.",
+    techStack: ["Laravel", "MySQL", "React", "REST API"],
+    link: "https://polsri.ac.id"
+  },
+  {
+    id: "proj-2",
+    title: "Aplikasi Point of Sale & Inventori UMKM",
+    client: "UMKM Mitra Binaan",
+    year: "2023",
+    category: "Aplikasi Bisnis",
+    status: "Selesai",
+    description: "Aplikasi kasir dan manajemen stok untuk pelaku usaha kecil dengan laporan penjualan real-time dan manajemen produk.",
+    techStack: ["PHP", "MySQL", "Bootstrap", "Chart.js"],
+    link: "https://polsri.ac.id"
+  },
+  {
+    id: "proj-3",
+    title: "Sistem Monitoring Data Statistik Daerah",
+    client: "Dinas Instansi Pemerintah",
+    year: "2022",
+    category: "Data & Analitik",
+    status: "Selesai",
+    description: "Platform visualisasi dan monitoring data statistik dengan fitur dashboard analitik untuk mendukung pengambilan keputusan.",
+    techStack: ["React", "Node.js", "MongoDB", "D3.js"],
+    link: "https://polsri.ac.id"
+  },
+  {
+    id: "proj-4",
+    title: "Digitalisasi Administrasi Koperasi",
+    client: "Koperasi Sekunder",
+    year: "2021",
+    category: "Aplikasi Bisnis",
+    status: "Selesai",
+    description: "Sistem pengelolaan simpan pinjam dan keanggotaan koperasi berbasis web dengan laporan keuangan otomatis.",
+    techStack: ["Laravel", "MySQL", "Tailwind CSS"],
+    link: "https://polsri.ac.id"
   }
 ];

@@ -61,6 +61,7 @@ class UserResource extends Resource
                             ->options([
                                 'admin' => 'Admin',
                                 'editor' => 'Editor',
+                                'author' => 'Penulis',
                             ])
                             ->native(false)
                             ->default('admin'),
@@ -88,6 +89,8 @@ class UserResource extends Resource
                     ->color(fn (string $state): string => match ($state) {
                         'admin' => 'warning',
                         'editor' => 'info',
+                        'author' => 'success',
+                        default => 'gray',
                     }),
                 Tables\Columns\TextColumn::make('email_verified_at')
                     ->label('Verifikasi')
@@ -105,6 +108,7 @@ class UserResource extends Resource
                     ->options([
                         'admin' => 'Admin',
                         'editor' => 'Editor',
+                        'author' => 'Penulis',
                     ]),
             ])
             ->actions([

@@ -1,4 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { Link } from 'react-router-dom';
+import { Newspaper, ArrowRight } from 'lucide-react';
 import { ShaderCanvas } from './components/ShaderCanvas';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -311,7 +313,27 @@ export default function App() {
           projects={projects}
         />
 
-        {/* 07 • KONTAK & LAYANAN AKADEMIK Section */}
+        {/* 07 • PORTAL KABAR EDUKASI Section */}
+        <section id="berita" className="py-16 md:py-24 relative border-t border-slate-800/60 bg-slate-950/50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30 mb-4">
+              <Newspaper className="w-3.5 h-3.5" /> KABAR EDUKASI
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Baca Berita &amp; Artikel Edukasi Terbaru</h2>
+            <p className="mt-3 text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+              Informasi terkini seputar pendidikan, teknologi, penelitian, dan pengabdian masyarakat.
+            </p>
+            <Link
+              to="/berita"
+              className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-sm font-bold shadow-md shadow-amber-500/20 hover:shadow-amber-500/30 transition-all"
+            >
+              <Newspaper className="w-4 h-4" /> Kunjungi Portal Berita
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </section>
+
+        {/* 08 • KONTAK & LAYANAN AKADEMIK Section */}
         <KontakSection profile={profile} />
 
       </main>

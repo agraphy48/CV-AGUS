@@ -155,3 +155,44 @@ export interface Project {
   imageUrl?: string;
   link?: string;
 }
+
+export interface NewsCategory {
+  id: string;
+  name: string;
+  slug: string;
+  color?: string;
+}
+
+export interface NewsArticleSummary {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt?: string;
+  featured_image?: string;
+  category?: NewsCategory | null;
+  author?: string | null;
+  published_at?: string;
+  pageviews: number;
+}
+
+export interface NewsComment {
+  id: string;
+  name: string;
+  body: string;
+  created_at?: string;
+}
+
+export interface NewsArticleDetail extends NewsArticleSummary {
+  content: string;
+  video_url?: string | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
+  comments: NewsComment[];
+}
+
+export interface NewsAdBanner {
+  title?: string;
+  image_url?: string | null;
+  link_url?: string | null;
+  html?: string | null;
+}

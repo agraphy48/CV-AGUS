@@ -32,4 +32,24 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+
+    public function isEditor(): bool
+    {
+        return in_array($this->role, ['admin', 'editor']);
+    }
+
+    public function isAuthor(): bool
+    {
+        return in_array($this->role, ['admin', 'editor', 'author']);
+    }
+
+    public function canReview(): bool
+    {
+        return in_array($this->role, ['admin', 'editor']);
+    }
+
+    public function canModerate(): bool
+    {
+        return $this->role === 'admin';
+    }
 }

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Cache\RateLimiter;
 use Illuminate\Support\Facades\Cache;
+use App\Http\Controllers\NewsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -339,4 +340,14 @@ Route::middleware(['auth:sanctum', 'can:is-admin'])->prefix('sync')->group(funct
 
         return response()->json(['success' => true, 'count' => count($items)]);
     });
+});
+
+// ============================================================
+// News Portal (public)
+// ============================================================
+Route::prefix('news')->group(function () {
+    Route::get('/', [NewsController::class, 'index']);
+    Route::get('/{slug}', [NewsController::class, 'show']);
+    Route::post('/{slug}/comments', [NewsController::class, 'comment']);
+    Route::post('/ad-track/{id}', [NewsController::class, 'adTrack']);
 });

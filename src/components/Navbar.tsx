@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { FileText, Search, Menu, X, Settings, GraduationCap, LogIn, LogOut, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { FileText, Search, Menu, X, Settings, GraduationCap, LogIn, LogOut, User, Newspaper } from 'lucide-react';
 import { Profile } from '../types';
 
 interface NavbarProps {
@@ -29,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
 
-      const sections = ['hero', 'profil', 'pengajaran', 'penelitian', 'pkm', 'penunjang', 'profesional', 'kontak'];
+      const sections = ['hero', 'profil', 'pengajaran', 'penelitian', 'pkm', 'penunjang', 'profesional', 'berita', 'kontak'];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -59,6 +60,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'profesional', label: 'Profesional' },
     { id: 'kontak', label: 'Kontak' },
   ];
+
+  // News menu item is a routed page (not an in-page section).
+  const newsLink = { id: 'berita', label: 'Kabar Edukasi', to: '/berita' };
 
   const scrollTo = (id: string) => {
     setMobileMenuOpen(false);
@@ -126,6 +130,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               );
             })}
+            <Link
+              to={newsLink.to}
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 text-amber-400 font-semibold bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Newspaper className="w-3.5 h-3.5" /> {newsLink.label}
+              </span>
+            </Link>
           </nav>
 
           {/* Action Buttons */}
@@ -221,6 +233,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {link.label}
               </button>
             ))}
+            <Link
+              to="/berita"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 text-left px-4 py-2.5 rounded-lg text-sm font-medium text-amber-400 font-semibold bg-amber-500/10 border-l-4 border-amber-400"
+            >
+              <Newspaper className="w-4 h-4" /> Kabar Edukasi
+            </Link>
           </div>
 
           <div className="flex flex-col gap-2 pt-3 border-t border-slate-800">

@@ -2,19 +2,47 @@
 
 namespace App\Filament\Resources\PublicationResource\Pages;
 
+use App\Filament\Concerns\HasSisterImportActions;
 use App\Filament\Resources\PublicationResource;
 use App\Services\GoogleScholarService;
+use App\Services\SisterImportService;
 use Filament\Actions;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
 
 class ListPublications extends ListRecords
 {
+    use HasSisterImportActions;
+
     protected static string $resource = PublicationResource::class;
 
     protected function getHeaderActions(): array
     {
         return [
+            ...$this->sisterImportActions('penelitian', function (array $row, SisterImportService $service): ?array {
+                if ($row['judul_penelitian'] === '') {
+                    return null;
+                }
+
+                $type = in_array($row['jenis'], ['Jurnal', 'Prosiding', 'Buku', 'HKI'], true)
+                    ? $row['jenis']
+                    : 'Jurnal';
+
+                return [
+                    'title' => $row['judul_penelitian'],
+                    'authors' => $service->splitList($row['penulis']) ?: ['Agus Setiawan'],
+                    'year' => (int) ($row['tahun'] ?: date('Y')),
+                    'journal_or_conference' => $row['nama_jurnal_prosiding'] ?: '-',
+                    'publisher' => $row['penerbit'] ?: null,
+                    'type' => $type,
+                    'indexation' => $row['indeksasi'] ?: 'Unindexed',
+                    'doi' => $row['doi'] ?: null,
+                    'url' => $row['url'] ?: null,
+                    'citation_count' => (int) ($row['jumlah_sitasi'] ?: 0),
+                    'abstract' => $row['abstrak'] ?: '-',
+                    'keywords' => $service->splitList($row['kata_kunci']),
+                ];
+            }),
             Actions\Action::make('syncGoogleScholar')
                 ->label('Sync Google Scholar')
                 ->icon('heroicon-o-arrow-path')

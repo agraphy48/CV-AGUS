@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\SisterTemplateController;
 use App\Http\Controllers\Auth\LoginController;
 
 /*
@@ -33,4 +34,6 @@ Route::match(['get', 'post'], '/logout', [LoginController::class, 'logout'])->na
 Route::middleware('auth')->group(function () {
     Route::redirect('/admin/dashboard', '/admin')->name('admin.dashboard');
     Route::redirect('/admin/books', '/admin/books-hki');
+    Route::get('/admin-tools/sister-template/{category}', [SisterTemplateController::class, 'download'])
+        ->name('sister.template');
 });

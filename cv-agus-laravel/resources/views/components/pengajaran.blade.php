@@ -1,4 +1,4 @@
-<section id="pengajaran" class="relative py-24 lg:py-32">
+ <section id="pengajaran" class="relative py-24 lg:py-32">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
             <span class="text-amber-500 font-mono text-sm tracking-widest">02 — DHARMA 1</span>

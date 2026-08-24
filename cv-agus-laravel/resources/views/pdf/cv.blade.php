@@ -26,14 +26,14 @@
 </head>
 <body>
     <div class="header">
-        <h1>{{ $profile->name }}</h1>
+        <h1>{{ $profile->front_degree ? $profile->front_degree.' ' : '' }}{{ $profile->name }}</h1>
         <p>{{ $profile->degree }} • {{ $profile->title }}</p>
         <p>{{ $profile->institution }} | {{ $profile->email }} | NIDN: {{ $profile->nidn }}</p>
     </div>
 
     <h2>Profil</h2>
     <table class="info-table">
-        <tr><td>Nama</td><td>{{ $profile->name }}, {{ $profile->degree }}</td></tr>
+        <tr><td>Nama</td><td>{{ $profile->front_degree ? $profile->front_degree.' ' : '' }}{{ $profile->name }}, {{ $profile->degree }}</td></tr>
         <tr><td>NIDN</td><td>{{ $profile->nidn }}</td></tr>
         <tr><td>NIP</td><td>{{ $profile->nip }}</td></tr>
         <tr><td>Jabatan Fungsional</td><td>{{ $profile->functional_rank }}</td></tr>

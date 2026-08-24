@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import { X, Plus, RotateCcw, Save, Settings, BookOpen, FileText, Briefcase, FolderKanban, Trash2, CheckCircle2, PenLine, CloudUpload } from 'lucide-react';
-import { Profile, Course, Publication, PkMProject, WorkExperience, Project } from '../types';
+import { X, Plus, RotateCcw, Settings, BookOpen, FileText, Briefcase, FolderKanban, Trash2, CheckCircle2, PenLine, CloudUpload } from 'lucide-react';
+import { Course, Publication, PkMProject, WorkExperience, Project } from '../types';
 
 interface AdminModalProps {
   isOpen: boolean;
   onClose: () => void;
-  profile: Profile;
   courses: Course[];
   publications: Publication[];
   workExperiences: WorkExperience[];
   projects: Project[];
-  onUpdateProfile: (p: Profile) => void;
   onAddCourse: (c: Course) => void;
   onAddPublication: (p: Publication) => void;
   onAddWorkExperience: (w: WorkExperience) => void;
@@ -27,12 +25,10 @@ interface AdminModalProps {
 export const AdminModal: React.FC<AdminModalProps> = ({
   isOpen,
   onClose,
-  profile,
   courses,
   publications,
   workExperiences,
   projects,
-  onUpdateProfile,
   onAddCourse,
   onAddPublication,
   onAddWorkExperience,
@@ -45,13 +41,8 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   isLoggedIn,
   onResetData
 }) => {
-  const [activeTab, setActiveTab] = useState<'profile' | 'addPub' | 'addCourse' | 'profesional'>('profile');
+  const [activeTab, setActiveTab] = useState<'addPub' | 'addCourse' | 'profesional'>('addPub');
   const [proTab, setProTab] = useState<'work' | 'project'>('work');
-
-  // Profile Form
-  const [bioInput, setBioInput] = useState(profile.bio);
-  const [citationsInput, setCitationsInput] = useState(profile.scholarStats.citations);
-  const [hIndexInput, setHIndexInput] = useState(profile.scholarStats.hIndex);
 
   // New Pub Form
   const [pubTitle, setPubTitle] = useState('');
@@ -158,20 +149,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
     setSyncLoading(false);
     setSyncMessage(res.success ? 'Data Profesional berhasil disinkronkan ke server!' : res.error);
     setTimeout(() => setSyncMessage(null), 3500);
-  };
-
-  const handleSaveProfile = (e: React.FormEvent) => {
-    e.preventDefault();
-    onUpdateProfile({
-      ...profile,
-      bio: bioInput,
-      scholarStats: {
-        ...profile.scholarStats,
-        citations: Number(citationsInput),
-        hIndex: Number(hIndexInput)
-      }
-    });
-    showMessage('Profil & Statistik berhasil diperbarui!');
   };
 
   const handleCreatePub = (e: React.FormEvent) => {
@@ -297,16 +274,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
         {/* Tab Selection */}
         <div className="flex flex-wrap gap-x-1 border-b border-slate-800 bg-slate-950 px-4">
           <button
-            onClick={() => setActiveTab('profile')}
-            className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap ${
-              activeTab === 'profile'
-                ? 'border-amber-400 text-amber-400'
-                : 'border-transparent text-slate-400 hover:text-white'
-            }`}
-          >
-            Edit Bio Stats
-          </button>
-          <button
             onClick={() => setActiveTab('addPub')}
             className={`px-4 py-2.5 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap ${
               activeTab === 'addPub'
@@ -348,48 +315,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
             </div>
           )}
 
-          {activeTab === 'profile' && (
-            <form onSubmit={handleSaveProfile} className="space-y-4">
-              <div>
-                <label className="block text-slate-300 font-mono mb-1">Bio Dosen Ringkas</label>
-                <textarea
-                  rows={4}
-                  value={bioInput}
-                  onChange={(e) => setBioInput(e.target.value)}
-                  className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-white focus:border-amber-500 focus:outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-slate-300 font-mono mb-1">Jumlah Citasi Google Scholar</label>
-                  <input
-                    type="number"
-                    value={citationsInput}
-                    onChange={(e) => setCitationsInput(Number(e.target.value))}
-                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-slate-300 font-mono mb-1">h-Index Scholar</label>
-                  <input
-                    type="number"
-                    value={hIndexInput}
-                    onChange={(e) => setHIndexInput(Number(e.target.value))}
-                    className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400"
-              >
-                Simpan Perubahan Bio
-              </button>
-            </form>
-          )}
-
           {activeTab === 'addPub' && (
             <form onSubmit={handleCreatePub} className="space-y-3">
               <div>
@@ -404,7 +329,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-300 font-mono mb-1">Penulis (pisah koma)</label>
                   <input
@@ -426,7 +351,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-300 font-mono mb-1">Nama Jurnal / Seminar</label>
                   <input
@@ -475,7 +400,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
 
           {activeTab === 'addCourse' && (
             <form onSubmit={handleCreateCourse} className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-300 font-mono mb-1">Kode MK *</label>
                   <input
@@ -498,7 +423,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-300 font-mono mb-1">Semester</label>
                   <input
@@ -604,7 +529,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         </button>
                       )}
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-slate-300 font-mono mb-1">Jabatan / Posisi *</label>
                         <input type="text" required value={workPosition} onChange={(e) => setWorkPosition(e.target.value)} className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white" />
@@ -618,7 +543,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                       <label className="block text-slate-300 font-mono mb-1">Lokasi</label>
                       <input type="text" value={workLocation} onChange={(e) => setWorkLocation(e.target.value)} className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white" />
                     </div>
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
                         <label className="block text-slate-300 font-mono mb-1">Tahun Mulai</label>
                         <input type="text" placeholder="2019" value={workStartDate} onChange={(e) => setWorkStartDate(e.target.value)} className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white" />
@@ -634,7 +559,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         </label>
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-slate-300 font-mono mb-1">Tipe</label>
                         <select value={workType} onChange={(e) => setWorkType(e.target.value)} className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white">
@@ -715,7 +640,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                       <label className="block text-slate-300 font-mono mb-1">Judul Proyek *</label>
                       <input type="text" required value={projTitle} onChange={(e) => setProjTitle(e.target.value)} className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white" />
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-slate-300 font-mono mb-1">Klien</label>
                         <input type="text" value={projClient} onChange={(e) => setProjClient(e.target.value)} className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white" />
@@ -725,7 +650,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                         <input type="text" placeholder="2024" value={projYear} onChange={(e) => setProjYear(e.target.value)} className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white" />
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-slate-300 font-mono mb-1">Kategori</label>
                         <input type="text" placeholder="Sistem Informasi" value={projCategory} onChange={(e) => setProjCategory(e.target.value)} className="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white" />

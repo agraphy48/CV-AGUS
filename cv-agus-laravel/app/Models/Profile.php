@@ -9,6 +9,7 @@ class Profile extends Model
 {
     protected $fillable = [
         'name',
+        'front_degree',
         'degree',
         'title',
         'institution',

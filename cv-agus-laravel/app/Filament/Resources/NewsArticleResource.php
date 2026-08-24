@@ -16,7 +16,6 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\Filter;
@@ -98,11 +97,12 @@ class NewsArticleResource extends Resource
                     TextInput::make('meta_description')->label('SEO Description')->columnSpan(2),
                     TextInput::make('meta_keywords')->label('SEO Keywords')->columnSpan(3),
                 ]),
-            Toggle::make('pageviews')
+            TextInput::make('pageviews')
                 ->label('Jumlah Pageviews')
+                ->numeric()
                 ->disabled()
                 ->dehydrated(false)
-                ->default(false),
+                ->default(0),
         ]);
     }
 
@@ -120,10 +120,12 @@ class NewsArticleResource extends Resource
                 Tables\Columns\TextColumn::make('category.name')
                     ->label('Kategori')
                     ->badge()
-                    ->color(fn ($record) => $record->category?->color ?: 'gray'),
+                    ->color(fn ($record) => $record->category?->color ?: 'gray')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('author.name')
                     ->label('Penulis')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('status')
                     ->label('Status')
                     ->badge()
@@ -136,7 +138,8 @@ class NewsArticleResource extends Resource
                 Tables\Columns\TextColumn::make('pageviews')
                     ->label('View')
                     ->sortable()
-                    ->alignCenter(),
+                    ->alignCenter()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('published_at')
                     ->label('Terbit')
                     ->dateTime('d M Y H:i')
@@ -203,7 +206,7 @@ class NewsArticleResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        $query = parent::getEloquentQuery();
+        $query = parent::getEloquentQuery()->with(['category', 'author']);
 
         // Authors only see their own articles; editors/admins see all.
         if (auth()->check() && auth()->user()->role === 'author') {

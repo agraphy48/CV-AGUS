@@ -38,47 +38,21 @@ import {
 import { API_BASE } from './config';
 
 export default function App() {
-  // State with Local Storage persistence
-  const [profile, setProfile] = useState<Profile>(() => {
-    const saved = localStorage.getItem('polsri_profile');
-    return saved ? JSON.parse(saved) : initialProfile;
-  });
+  // Profile & content are owned by the Laravel backend (edited via the admin
+  // CRUD) — always start from the bundled defaults and let the mount-time
+  // fetch below fill in the real data, so a stale local cache can never mask
+  // a fresh admin edit.
+  const [profile, setProfile] = useState<Profile>(initialProfile);
+  const [courses, setCourses] = useState<Course[]>(initialCourses);
+  const [publications, setPublications] = useState<Publication[]>(initialPublications);
+  const [booksAndHKI, setBooksAndHKI] = useState<BookHKI[]>(initialBooksAndHKI);
+  const [pkmProjects, setPkmProjects] = useState<PkMProject[]>(initialPkMProjects);
+  const [certifications, setCertifications] = useState<Certification[]>(initialCertifications);
+  const [awards, setAwards] = useState<Award[]>(initialAwards);
+  const [organizations, setOrganizations] = useState<Organization[]>(initialOrganizations);
 
-  const [courses, setCourses] = useState<Course[]>(() => {
-    const saved = localStorage.getItem('polsri_courses');
-    return saved ? JSON.parse(saved) : initialCourses;
-  });
-
-  const [publications, setPublications] = useState<Publication[]>(() => {
-    const saved = localStorage.getItem('polsri_publications');
-    return saved ? JSON.parse(saved) : initialPublications;
-  });
-
-  const [booksAndHKI, setBooksAndHKI] = useState<BookHKI[]>(() => {
-    const saved = localStorage.getItem('polsri_books');
-    return saved ? JSON.parse(saved) : initialBooksAndHKI;
-  });
-
-  const [pkmProjects, setPkmProjects] = useState<PkMProject[]>(() => {
-    const saved = localStorage.getItem('polsri_pkm');
-    return saved ? JSON.parse(saved) : initialPkMProjects;
-  });
-
-  const [certifications, setCertifications] = useState<Certification[]>(() => {
-    const saved = localStorage.getItem('polsri_certifications');
-    return saved ? JSON.parse(saved) : initialCertifications;
-  });
-
-  const [awards, setAwards] = useState<Award[]>(() => {
-    const saved = localStorage.getItem('polsri_awards');
-    return saved ? JSON.parse(saved) : initialAwards;
-  });
-
-  const [organizations, setOrganizations] = useState<Organization[]>(() => {
-    const saved = localStorage.getItem('polsri_organizations');
-    return saved ? JSON.parse(saved) : initialOrganizations;
-  });
-
+  // Work experience & projects support a local-draft-then-sync workflow
+  // (Profesional tab in AdminModal), so keep persisting drafts locally.
   const [workExperiences, setWorkExperiences] = useState<WorkExperience[]>(() => {
     const saved = localStorage.getItem('polsri_workExperiences');
     return saved ? JSON.parse(saved) : initialWorkExperiences;
@@ -98,7 +72,7 @@ export default function App() {
         const p = data.profile;
         if (p) {
           setProfile({
-            name: p.name, degree: p.degree, title: p.title,
+            name: p.name, frontDegree: p.frontDegree, degree: p.degree, title: p.title,
             institution: p.institution, department: p.department,
             studyProgram: p.studyProgram, nidn: p.nidn, nip: p.nip,
             functionalRank: p.functionalRank, kumPoints: p.kumPoints,
@@ -133,31 +107,7 @@ export default function App() {
   const [loggedInUser, setLoggedInUser] = useState<{ name: string; email: string; role: string } | null>(null);
   const [apiToken, setApiToken] = useState<string | null>(() => localStorage.getItem('polsri_token'));
 
-  // Save to LocalStorage on updates
-  useEffect(() => {
-    localStorage.setItem('polsri_profile', JSON.stringify(profile));
-  }, [profile]);
-
-  useEffect(() => {
-    localStorage.setItem('polsri_courses', JSON.stringify(courses));
-  }, [courses]);
-
-  useEffect(() => {
-    localStorage.setItem('polsri_publications', JSON.stringify(publications));
-  }, [publications]);
-
-  useEffect(() => {
-    localStorage.setItem('polsri_certifications', JSON.stringify(certifications));
-  }, [certifications]);
-
-  useEffect(() => {
-    localStorage.setItem('polsri_awards', JSON.stringify(awards));
-  }, [awards]);
-
-  useEffect(() => {
-    localStorage.setItem('polsri_organizations', JSON.stringify(organizations));
-  }, [organizations]);
-
+  // Save local drafts (work experience & projects only — see note above).
   useEffect(() => {
     localStorage.setItem('polsri_workExperiences', JSON.stringify(workExperiences));
   }, [workExperiences]);
@@ -167,10 +117,6 @@ export default function App() {
   }, [projects]);
 
   // Handlers
-  const handleUpdateProfile = (newProfile: Profile) => {
-    setProfile(newProfile);
-  };
-
   const handleAddCourse = (newCourse: Course) => {
     setCourses([newCourse, ...courses]);
   };
@@ -365,12 +311,10 @@ export default function App() {
         <AdminModal
           isOpen={isAdminModalOpen}
           onClose={() => setIsAdminModalOpen(false)}
-          profile={profile}
           courses={courses}
           publications={publications}
           workExperiences={workExperiences}
           projects={projects}
-          onUpdateProfile={handleUpdateProfile}
           onAddCourse={handleAddCourse}
           onAddPublication={handleAddPublication}
           onAddWorkExperience={handleAddWorkExperience}

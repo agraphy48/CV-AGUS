@@ -108,14 +108,14 @@ export const CvModal: React.FC<CvModalProps> = ({
         </div>
 
         {/* Printable CV Content Document Body */}
-        <div className="print-area p-8 overflow-y-auto space-y-6 text-slate-200 text-xs bg-slate-950">
+        <div className="print-area p-4 sm:p-8 overflow-y-auto space-y-6 text-slate-200 text-xs bg-slate-950">
           
           {/* Header CV */}
           <div className="border-b border-slate-800 pb-6">
             <div className="flex justify-between items-start">
               <div>
                 <h1 className="text-2xl font-extrabold text-white">
-                  {profile.name}, {profile.degree}
+                  {profile.frontDegree ? `${profile.frontDegree} ` : ''}{profile.name}, {profile.degree}
                 </h1>
                 <p className="text-sm font-semibold text-amber-400 mt-0.5">
                   {profile.title} • {profile.institution}
@@ -175,7 +175,7 @@ export const CvModal: React.FC<CvModalProps> = ({
             <h2 className="text-sm font-bold font-mono text-amber-400 uppercase tracking-wider border-b border-slate-800/80 pb-1">
               III. Pengampu Mata Kuliah (D3 / D4 POLSRI)
             </h2>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {courses.map((c) => (
                 <div key={c.id} className="p-2 rounded bg-slate-900/60 border border-slate-800/80">
                   <p className="font-bold text-white">{c.code} — {c.title}</p>
@@ -218,7 +218,7 @@ export const CvModal: React.FC<CvModalProps> = ({
             <h2 className="text-sm font-bold font-mono text-amber-400 uppercase tracking-wider border-b border-slate-800/80 pb-1">
               VI. Sertifikasi Pendidik & Profesi
             </h2>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {certifications.map((cert) => (
                 <p key={cert.id} className="text-slate-300 font-medium">
                   • {cert.title} ({cert.issuer}, {cert.year})

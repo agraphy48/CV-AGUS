@@ -59,7 +59,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>{{ $profile->name }}, {{ $profile->degree }}</h1>
+        <h1>{{ $profile->front_degree ? $profile->front_degree.' ' : '' }}{{ $profile->name }}, {{ $profile->degree }}</h1>
         <div class="sub">{{ $profile->title }} • {{ $profile->institution }}</div>
         <div class="meta">NIDN: {{ $profile->nidn }} | NIP: {{ $profile->nip }} | Jabatan: {{ $profile->functional_rank }} ({{ $profile->employment_status }})</div>
         <div class="meta">Email: {{ $profile->email }} | Lokasi: Kampus POLSRI Palembang</div>

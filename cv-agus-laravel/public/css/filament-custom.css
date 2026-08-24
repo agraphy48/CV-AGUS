@@ -5,11 +5,11 @@
 
 /* ---------- Layout & Background ---------- */
 body {
-    background-color: #f1f5f9;
+    background-color: #0f172a;
 }
 
 .fi-layout {
-    background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 100%);
+    background: linear-gradient(160deg, #0b1224 0%, #0f172a 55%, #111827 100%);
 }
 
 /* ---------- Sidebar ---------- */
@@ -59,8 +59,10 @@ body {
 
 /* ---------- Topbar / Header ---------- */
 .fi-topbar {
-    background: rgba(255, 255, 255, 0.85);
-    border-bottom: 1px solid #e2e8f0;
+    background: rgba(15, 23, 42, 0.85);
+    border-bottom: 1px solid #1e293b;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 /* Ensure the user/account dropdown (logout) is not clipped by the topbar */
@@ -86,28 +88,28 @@ body {
 /* ---------- Cards & Sections ---------- */
 .fi-section {
     border-radius: 1rem;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+    border: 1px solid #1e293b;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
     transition: box-shadow 0.25s ease, transform 0.25s ease;
-    background: #ffffff;
+    background: rgba(15, 23, 42, 0.8);
 }
 
 .fi-section:hover {
-    box-shadow: 0 4px 8px rgba(15, 23, 42, 0.05), 0 18px 40px -18px rgba(245, 158, 11, 0.35);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35), 0 18px 40px -18px rgba(245, 158, 11, 0.35);
 }
 
 .fi-section-header .fi-section-header-heading {
     font-weight: 700;
-    color: #0f172a;
+    color: #f1f5f9;
 }
 
 /* ---------- Widgets (Stats) ---------- */
 .fi-wi-stats-overview-stat {
     border-radius: 1rem;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+    border: 1px solid #1e293b;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    background: #ffffff;
+    background: rgba(15, 23, 42, 0.8);
 }
 
 .fi-wi-stats-overview-stat:hover {
@@ -117,14 +119,14 @@ body {
 
 .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-label {
     font-weight: 600;
-    color: #64748b;
+    color: #94a3b8;
     letter-spacing: 0.02em;
 }
 
 .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-value {
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: #0f172a;
+    color: #f8fafc;
 }
 
 /* ---------- Buttons ---------- */
@@ -144,11 +146,11 @@ body {
 }
 
 .fi-ta .fi-ta-header {
-    background: #f8fafc;
+    background: #0f172a;
 }
 
 .fi-ta .fi-ta-row:hover {
-    background: #fff7ed;
+    background: rgba(245, 158, 11, 0.08);
 }
 
 /* ---------- Forms ---------- */

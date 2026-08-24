@@ -1,5 +1,6 @@
 export interface Profile {
   name: string;
+  frontDegree?: string;
   degree: string;
   title: string;
   institution: string;

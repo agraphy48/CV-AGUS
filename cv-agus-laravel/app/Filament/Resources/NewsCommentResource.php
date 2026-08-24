@@ -28,6 +28,11 @@ class NewsCommentResource extends Resource
         return auth()->user()?->canModerate() ?? false;
     }
 
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->with(['article', 'user']);
+    }
+
     public static function form(Form $form): Form
     {
         return $form->schema([
@@ -46,7 +51,7 @@ class NewsCommentResource extends Resource
                 Tables\Columns\TextColumn::make('body')->label('Komentar')->limit(50)->searchable(),
                 Tables\Columns\IconColumn::make('is_approved')->label('Disetujui')->boolean(),
                 Tables\Columns\IconColumn::make('is_banned')->label('Banned')->boolean(),
-                Tables\Columns\TextColumn::make('created_at')->label('Waktu')->dateTime('d M Y H:i')->sortable(),
+                Tables\Columns\TextColumn::make('created_at')->label('Waktu')->dateTime('d M Y H:i')->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([

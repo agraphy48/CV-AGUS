@@ -26,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
                 className="w-10 h-10 rounded-full object-cover object-top border border-amber-500/60"
               />
               <div>
-                <span className="font-bold text-white text-base block">{profile.name} {profile.degree}</span>
+                <span className="font-bold text-white text-base block">{profile.frontDegree ? `${profile.frontDegree} ` : ''}{profile.name} {profile.degree}</span>
                 <span className="text-amber-400 font-mono text-xs">{profile.title}</span>
               </div>
             </div>
@@ -85,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
 
         {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-[11px] font-mono">
-          <p>© {new Date().getFullYear()} {profile.name} {profile.degree}. Politeknik Negeri Sriwijaya (POLSRI).</p>
+          <p>© {new Date().getFullYear()} {profile.frontDegree ? `${profile.frontDegree} ` : ''}{profile.name} {profile.degree}. Politeknik Negeri Sriwijaya (POLSRI).</p>
 
           <button
             onClick={scrollToTop}

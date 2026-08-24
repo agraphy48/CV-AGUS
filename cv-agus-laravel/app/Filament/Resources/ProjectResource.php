@@ -9,7 +9,7 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Forms\Components\Grid;
-use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\TagsInput;
 use Filament\Tables\Filters\SelectFilter;
 
 class ProjectResource extends Resource
@@ -58,12 +58,10 @@ class ProjectResource extends Resource
                     ->label('Deskripsi')
                     ->rows(3)
                     ->columnSpanFull(),
-                Repeater::make('tech_stack')
+                TagsInput::make('tech_stack')
                     ->label('Teknologi')
-                    ->schema([
-                        Forms\Components\TextInput::make('item')->label('Teknologi'),
-                    ])
-                    ->default([])
+                    ->placeholder('Tambah teknologi')
+                    ->splitKeys(['tab', 'enter'])
                     ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image_url')
                     ->label('Gambar')

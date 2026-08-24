@@ -30,6 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->darkMode(isForced: true)
             ->colors([
                 'primary' => Color::Amber,
                 'danger' => Color::Rose,

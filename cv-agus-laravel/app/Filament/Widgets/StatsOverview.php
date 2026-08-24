@@ -21,14 +21,9 @@ class StatsOverview extends BaseWidget
     protected static ?int $sort = 1;
     protected int | string | array $columnSpan = 'full';
 
-    protected function getStatsColumns(): int | array
+    protected function getColumns(): int
     {
-        return [
-            'sm' => 2,
-            'lg' => 3,
-            'xl' => 5,
-            '2xl' => 5,
-        ];
+        return 4;
     }
 
     protected function getStats(): array

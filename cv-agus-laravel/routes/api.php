@@ -145,6 +145,7 @@ Route::get('/portfolio', function () {
     return response()->json([
         'profile' => [
             'name' => $profile->name,
+            'frontDegree' => $profile->front_degree,
             'degree' => $profile->degree,
             'title' => $profile->title,
             'institution' => $profile->institution,

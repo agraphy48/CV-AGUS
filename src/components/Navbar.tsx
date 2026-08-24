@@ -102,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-bold text-slate-100 text-sm sm:text-base group-hover:text-amber-400 transition-colors tracking-tight">
-                  {profile.name} <span className="text-amber-400 font-semibold">{profile.degree}</span>
+                  {profile.frontDegree ? `${profile.frontDegree} ` : ''}{profile.name} <span className="text-amber-400 font-semibold">{profile.degree}</span>
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 font-mono tracking-tight flex items-center gap-1">
@@ -141,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2.5">
             {/* Login / User Button */}
             {loggedInUser ? (
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/30">
@@ -198,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex sm:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
             <button
               onClick={onOpenSearchModal}
               className="p-2 text-slate-300 hover:text-white bg-slate-900 rounded-lg border border-slate-800"
@@ -218,7 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="sm:hidden bg-slate-950/95 border-b border-slate-800 px-4 py-4 backdrop-blur-xl animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden bg-slate-950/95 border-b border-slate-800 px-4 py-4 backdrop-blur-xl animate-in slide-in-from-top duration-200">
           <div className="flex flex-col gap-1.5 mb-4">
             {navLinks.map((link) => (
               <button

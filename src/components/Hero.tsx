@@ -27,7 +27,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCvModal }) => {
             {/* Main Name & Title */}
             <div className="space-y-2">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-                {profile.name} <span className="text-amber-400 font-serif-heading font-normal">{profile.degree}</span>
+                {profile.frontDegree ? `${profile.frontDegree} ` : ''}{profile.name} <span className="text-amber-400 font-serif-heading font-normal">{profile.degree}</span>
               </h1>
               <p className="text-base sm:text-xl font-medium text-amber-200/90 leading-relaxed">
                 {profile.title} • {profile.institution}

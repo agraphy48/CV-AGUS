@@ -10,7 +10,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\TagsInput;
 use Filament\Tables\Filters\SelectFilter;
 
 class WorkExperienceResource extends Resource
@@ -66,12 +66,10 @@ class WorkExperienceResource extends Resource
                     ->label('Deskripsi')
                     ->rows(3)
                     ->columnSpanFull(),
-                Repeater::make('achievements')
+                TagsInput::make('achievements')
                     ->label('Pencapaian')
-                    ->schema([
-                        Forms\Components\TextInput::make('item')->label('Pencapaian'),
-                    ])
-                    ->default([])
+                    ->placeholder('Tambah pencapaian')
+                    ->splitKeys(['tab', 'enter'])
                     ->columnSpanFull(),
             ]);
     }

@@ -32,14 +32,18 @@ class ProfileResource extends Resource
                         Tabs\Tab::make('Identitas Diri')
                             ->icon('heroicon-o-identification')
                             ->schema([
-                                Grid::make(3)->schema([
+                                Grid::make(4)->schema([
+                                    Forms\Components\TextInput::make('front_degree')
+                                        ->label('Gelar Depan')
+                                        ->maxLength(50)
+                                        ->placeholder('Dr.'),
                                     Forms\Components\TextInput::make('name')
                                         ->label('Nama Lengkap')
                                         ->required()
                                         ->maxLength(255)
                                         ->columnSpan(2),
                                     Forms\Components\TextInput::make('degree')
-                                        ->label('Gelar Akademik')
+                                        ->label('Gelar Belakang')
                                         ->required()
                                         ->maxLength(100)
                                         ->placeholder('M.Kom.'),
@@ -218,7 +222,8 @@ class ProfileResource extends Resource
                     ->label('Nama')
                     ->searchable()
                     ->sortable()
-                    ->weight('bold'),
+                    ->weight('bold')
+                    ->formatStateUsing(fn ($state, $record) => $record->front_degree ? "{$record->front_degree} {$state}" : $state),
                 Tables\Columns\TextColumn::make('degree')
                     ->label('Gelar')
                     ->badge()
@@ -235,15 +240,18 @@ class ProfileResource extends Resource
                     ->label('Sitasi')
                     ->numeric()
                     ->sortable()
-                    ->color('warning'),
+                    ->color('warning')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('h_index')
                     ->label('h-index')
                     ->numeric()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('functional_rank')
                     ->label('Jabatan')
                     ->badge()
-                    ->color('info'),
+                    ->color('info')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->label('Diperbarui')
                     ->dateTime('d M Y')

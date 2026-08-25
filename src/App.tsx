@@ -229,33 +229,33 @@ export default function App() {
         {/* 01 • PROFIL Section */}
         <ProfilSection profile={profile} />
 
-        {/* 02 • DHARMA 1: PENGAJARAN Section */}
+        {/* 02 • RIWAYAT & PORTOFOLIO PROFESIONAL Section */}
+        <ProfesionalSection
+          workExperiences={workExperiences}
+          projects={projects}
+        />
+
+        {/* 03 • DHARMA 1: PENGAJARAN Section */}
         <PengajaranSection
           courses={courses}
           onSelectCourse={(c) => setSelectedCourse(c)}
         />
 
-        {/* 03 • DHARMA 2: PENELITIAN Section */}
+        {/* 04 • DHARMA 2: PENELITIAN Section */}
         <PenelitianSection
           publications={publications}
           booksAndHKI={booksAndHKI}
           onSelectPublication={(p) => setSelectedPublication(p)}
         />
 
-        {/* 04 • DHARMA 3: PENGABDIAN Section */}
+        {/* 05 • DHARMA 3: PENGABDIAN Section */}
         <PkmSection pkmProjects={pkmProjects} />
 
-        {/* 05 • PENUNJANG & PRESTASI Section */}
+        {/* 06 • PENUNJANG & PRESTASI Section */}
         <PenunjangSection
           certifications={certifications}
           awards={awards}
           organizations={organizations}
-        />
-
-        {/* 06 • RIWAYAT & PORTOFOLIO PROFESIONAL Section */}
-        <ProfesionalSection
-          workExperiences={workExperiences}
-          projects={projects}
         />
 
         {/* 07 • PORTAL KABAR EDUKASI Section */}

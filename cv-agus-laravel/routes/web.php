@@ -13,7 +13,21 @@ use App\Http\Controllers\Auth\LoginController;
 */
 
 // Public Routes
-Route::redirect('/', '/login');
+
+// When the built React SPA is bundled alongside this app (single-domain
+// deploy), serve it for '/' and any unmatched path so client-side routing
+// (e.g. /berita/:slug) survives a full page reload. Locally, where the SPA
+// is served separately by Vite, this file won't exist and '/' just
+// redirects to the admin login as before.
+$spaIndex = public_path('spa/index.html');
+if (file_exists($spaIndex)) {
+    $serveSpa = fn () => response(file_get_contents($spaIndex), 200)->header('Content-Type', 'text/html');
+    Route::get('/', $serveSpa);
+    Route::fallback($serveSpa);
+} else {
+    Route::redirect('/', '/login');
+}
+
 Route::get('/search', [HomeController::class, 'search'])->name('search');
 Route::get('/cv/download', [HomeController::class, 'downloadCv'])->name('cv.download');
 Route::get('/cv/download-dark', [HomeController::class, 'downloadCvDark'])->name('cv.downloadDark');

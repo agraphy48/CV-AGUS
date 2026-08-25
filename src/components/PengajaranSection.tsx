@@ -41,7 +41,7 @@ export const PengajaranSection: React.FC<PengajaranSectionProps> = ({ courses, o
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30 mb-3">
-              <span>02 • DHARMA 1 — PENDIDIKAN & PENGAJARAN</span>
+              <span>03 • DHARMA 1 — PENDIDIKAN & PENGAJARAN</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
               Mata Kuliah Yang Diampu

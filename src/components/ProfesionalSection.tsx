@@ -18,7 +18,7 @@ export const ProfesionalSection: React.FC<ProfesionalSectionProps> = ({
         {/* Header */}
         <div className="mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30 mb-3">
-            <span>• RIWAYAT & PORTOFOLIO PROFESIONAL</span>
+            <span>02 • RIWAYAT & PORTOFOLIO PROFESIONAL</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Pengalaman Kerja & Proyek yang Dikerjakan

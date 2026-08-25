@@ -17,7 +17,7 @@ class WorkExperienceResource extends Resource
 {
     protected static ?string $model = WorkExperience::class;
     protected static ?string $navigationIcon = 'heroicon-o-briefcase';
-    protected static ?string $navigationLabel = 'Pengalaman Profesional';
+    protected static ?string $navigationLabel = 'Riwayat Pekerjaan Profesional';
     protected static ?string $navigationGroup = 'Konten Utama';
     protected static ?string $slug = 'work-experiences';
     protected static ?int $navigationSort = 5;

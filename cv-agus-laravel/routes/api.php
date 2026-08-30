@@ -83,43 +83,9 @@ use App\Models\Organization;
 use App\Models\WorkExperience;
 use App\Models\Project;
 
-if (!function_exists('decodeJson')) {
-    function decodeJson(mixed $value): array
-    {
-        if (is_array($value)) {
-            return $value;
-        }
-
-        if (is_string($value)) {
-            $decoded = json_decode($value, true);
-
-            return is_array($decoded) ? $decoded : [];
-        }
-
-        return [];
-    }
-}
-
-if (!function_exists('resolveImageUrl')) {
-    function resolveImageUrl(?string $path): ?string
-    {
-        if (!$path) {
-            return null;
-        }
-
-        if (preg_match('/^(https?:)?\/\//', $path)) {
-            return $path;
-        }
-
-        $base = rtrim(env('APP_URL', 'http://localhost:8000'), '/');
-
-        if (str_starts_with($path, '/storage/') || str_starts_with($path, '/images/') || str_starts_with($path, '/')) {
-            return $base . '/' . ltrim($path, '/');
-        }
-
-        return $base . '/storage/' . ltrim($path, '/');
-    }
-}
+// decodeJson() and resolveImageUrl() live in app/helpers.php (autoloaded via
+// composer's "files" so they're still defined when routes are served from
+// the route cache, which skips executing this file).
 
 Route::get('/portfolio', function () {
     $profile = Profile::first();

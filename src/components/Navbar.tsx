@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Search, Menu, X, Settings, GraduationCap, LogIn, LogOut, User, Newspaper } from 'lucide-react';
+import { FileText, Search, Menu, X, Settings, GraduationCap, LogIn, LogOut, User, Newspaper, KeyRound } from 'lucide-react';
 import { Profile } from '../types';
+import { API_BASE } from '../config';
 
 interface NavbarProps {
   profile: Profile;
@@ -149,14 +150,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="hidden md:inline">{loggedInUser.name}</span>
               </div>
             ) : (
-              <button
-                onClick={onOpenLoginModal}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
-                title="Login ke Admin Panel"
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Login</span>
-              </button>
+              <>
+                <a
+                  href={`${API_BASE}/login`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
+                  title="Login ke Dashboard Admin"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">Login</span>
+                </a>
+                <button
+                  onClick={onOpenLoginModal}
+                  className="p-2 rounded-lg text-slate-500 bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
+                  title="Login Editor Lokal (sinkron Riwayat Pekerjaan/Proyek)"
+                >
+                  <KeyRound className="w-3.5 h-3.5" />
+                </button>
+              </>
             )}
 
             {/* Search Palette Button */}
@@ -249,13 +261,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{loggedInUser.name}</span>
               </div>
             ) : (
-              <button
-                onClick={() => { setMobileMenuOpen(false); onOpenLoginModal(); }}
-                className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-slate-300 bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
-              >
-                <LogIn className="w-4 h-4" />
-                <span>Login Admin Panel</span>
-              </button>
+              <>
+                <a
+                  href={`${API_BASE}/login`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-slate-300 bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>Login Dashboard Admin</span>
+                </a>
+                <button
+                  onClick={() => { setMobileMenuOpen(false); onOpenLoginModal(); }}
+                  className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-[11px] text-slate-500 bg-slate-900/60 border border-slate-800"
+                >
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span>Login Editor Lokal (sinkron data)</span>
+                </button>
+              </>
             )}
 
             <button

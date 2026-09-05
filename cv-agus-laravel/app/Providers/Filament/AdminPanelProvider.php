@@ -64,6 +64,10 @@ class AdminPanelProvider extends PanelProvider
                     ->icon('heroicon-o-document-duplicate')
                     ->collapsed(false),
                 NavigationGroup::make()
+                    ->label('AI Generator')
+                    ->icon('heroicon-o-sparkles')
+                    ->collapsed(false),
+                NavigationGroup::make()
                     ->label('Pengaturan')
                     ->icon('heroicon-o-cog-6-tooth')
                     ->collapsed(),

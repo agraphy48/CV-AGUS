@@ -14,12 +14,17 @@ class NewsArticle extends Model
         'category_id', 'author_id', 'editor_id', 'status', 'editor_note',
         'pageviews', 'meta_title', 'meta_description', 'meta_keywords',
         'published_at', 'scheduled_for',
+        // AI Generator fields
+        'ai_generated', 'source_url', 'rss_source_id', 'ai_notes',
+        'visual_suggestions', 'focus_keyword', 'reference_list',
     ];
 
     protected $casts = [
         'published_at' => 'datetime',
         'scheduled_for' => 'datetime',
         'pageviews' => 'integer',
+        'ai_generated' => 'boolean',
+        'reference_list' => 'array',
     ];
 
     protected static function booted(): void
@@ -49,6 +54,21 @@ class NewsArticle extends Model
     public function comments(): HasMany
     {
         return $this->hasMany(NewsComment::class, 'article_id');
+    }
+
+    public function rssSource(): BelongsTo
+    {
+        return $this->belongsTo(RssSource::class, 'rss_source_id');
+    }
+
+    public function aiLogs(): HasMany
+    {
+        return $this->hasMany(AiGenerationLog::class, 'news_article_id');
+    }
+
+    public function scopePendingReview($query)
+    {
+        return $query->where('status', 'pending_review');
     }
 
     public function approvedComments(): HasMany

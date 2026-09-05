@@ -3,6 +3,7 @@
 namespace App\Livewire\Ai;
 
 use App\Models\AiProviderProfile;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
@@ -28,6 +29,18 @@ class ProviderProfileTable extends Component implements HasForms, HasTable
     use InteractsWithForms;
     use InteractsWithTable;
 
+    /**
+     * Known presets for the "provider" picker. Only `vendor` (always 'openai_compatible' - the
+     * only client this app implements) is actually persisted from the DB's point of view; `base_url`
+     * and `model` are what change per preset, and 'custom' just leaves them for the admin to fill in.
+     * Keyed by what platform.deepseek.com/OpenAI actually document as their base URL.
+     */
+    protected const PRESETS = [
+        'openai' => ['label' => 'OpenAI', 'base_url' => null, 'model' => 'gpt-4o-mini'],
+        'deepseek' => ['label' => 'DeepSeek', 'base_url' => 'https://api.deepseek.com', 'model' => 'deepseek-chat'],
+        'custom' => ['label' => 'Custom Endpoint (OpenAI-compatible lainnya)', 'base_url' => null, 'model' => null],
+    ];
+
     protected function profileForm(): array
     {
         return [
@@ -36,24 +49,41 @@ class ProviderProfileTable extends Component implements HasForms, HasTable
                 ->placeholder('mis. DeepSeek Utama')
                 ->required()
                 ->maxLength(255),
-            Select::make('vendor')
-                ->label('Tipe Vendor')
-                ->options([
-                    'openai_compatible' => 'OpenAI-compatible (OpenAI, DeepSeek, dll.)',
-                ])
-                ->default('openai_compatible')
+            Select::make('preset')
+                ->label('Provider')
+                ->options(collect(self::PRESETS)->map(fn ($p) => $p['label'])->all())
+                ->default('openai')
+                ->live()
+                ->dehydrated(false)
+                ->afterStateUpdated(function (?string $state, callable $set) {
+                    $preset = self::PRESETS[$state] ?? null;
+                    if (! $preset) {
+                        return;
+                    }
+                    $set('base_url', $preset['base_url']);
+                    if (filled($preset['model'])) {
+                        $set('model', $preset['model']);
+                    }
+                })
+                ->helperText('Menentukan endpoint & model default secara otomatis - kamu masih bisa mengubahnya di bawah.')
                 ->required(),
+            // Always the OpenAI-compatible client - this is the only vendor shape this app
+            // implements (see class docblock). Kept as a hidden, always-dehydrated value rather
+            // than a user-facing choice so the preset picker above is the only thing admins deal
+            // with.
+            Hidden::make('vendor')->default('openai_compatible'),
             TextInput::make('model')
                 ->label('Nama Model')
                 ->placeholder('mis. deepseek-chat, gpt-4o-mini')
                 ->required()
                 ->maxLength(255),
             TextInput::make('base_url')
-                ->label('Base URL (opsional)')
-                ->placeholder('https://api.deepseek.com/v1')
-                ->helperText('Kosongkan untuk memakai endpoint OpenAI resmi. Isi untuk DeepSeek atau endpoint custom lain.')
+                ->label('Base URL')
+                ->placeholder('https://api.deepseek.com')
+                ->helperText('Wajib diisi kalau Provider di atas bukan OpenAI - salah satu penyebab paling umum gagal generate adalah field ini kosong padahal pakai DeepSeek/endpoint lain.')
                 ->url()
-                ->maxLength(255),
+                ->maxLength(255)
+                ->required(fn (callable $get) => $get('preset') !== 'openai'),
             TextInput::make('api_key')
                 ->label('API Key')
                 ->password()
@@ -99,6 +129,11 @@ class ProviderProfileTable extends Component implements HasForms, HasTable
                     ->fillForm(fn (AiProviderProfile $record) => [
                         'name' => $record->name,
                         'vendor' => $record->vendor,
+                        'preset' => match (true) {
+                            str_contains((string) $record->base_url, 'deepseek.com') => 'deepseek',
+                            blank($record->base_url) => 'openai',
+                            default => 'custom',
+                        },
                         'model' => $record->model,
                         'base_url' => $record->base_url,
                         'api_key' => null, // never prefill the decrypted key back into the form

@@ -108,7 +108,12 @@ Route::get('/portfolio', function () {
         }
     }
 
-    return response()->json([
+    // The rest of this payload (~10 full-table queries) is identical for every visitor and only
+    // changes when an admin edits something in Filament. Cache it; every model behind these
+    // queries uses the ClearsPortfolioCache trait to invalidate this key on save/delete, so the
+    // short TTL here is just a safety net (e.g. for the Google Scholar auto-sync above, or mass
+    // deletes that bypass model events), not the only invalidation path.
+    return response()->json(Cache::remember('api_portfolio_response', now()->addMinutes(10), fn () => [
         'profile' => [
             'name' => $profile->name,
             'frontDegree' => $profile->front_degree,
@@ -246,7 +251,7 @@ Route::get('/portfolio', function () {
             'imageUrl' => resolveImageUrl($p->image_url),
             'link' => $p->link,
         ]),
-    ]);
+    ]));
 });
 
 // Authenticated sync endpoints for professional portfolio data
@@ -277,6 +282,10 @@ Route::middleware(['auth:sanctum', 'can:is-admin'])->prefix('sync')->group(funct
             ]);
         }
 
+        // Query-builder mass delete above doesn't fire model events, so force an invalidation
+        // here in case $items was empty (no create() call to trigger the trait's own clearing).
+        Cache::forget('api_portfolio_response');
+
         return response()->json(['success' => true, 'count' => count($items)]);
     });
 
@@ -305,6 +314,9 @@ Route::middleware(['auth:sanctum', 'can:is-admin'])->prefix('sync')->group(funct
             ]);
         }
 
+        // See the same comment in /sync/work-experiences above.
+        Cache::forget('api_portfolio_response');
+
         return response()->json(['success' => true, 'count' => count($items)]);
     });
 });
@@ -315,6 +327,6 @@ Route::middleware(['auth:sanctum', 'can:is-admin'])->prefix('sync')->group(funct
 Route::prefix('news')->group(function () {
     Route::get('/', [NewsController::class, 'index']);
     Route::get('/{slug}', [NewsController::class, 'show']);
-    Route::post('/{slug}/comments', [NewsController::class, 'comment']);
+    Route::post('/{slug}/comments', [NewsController::class, 'comment'])->middleware('throttle:comments');
     Route::post('/ad-track/{id}', [NewsController::class, 'adTrack']);
 });

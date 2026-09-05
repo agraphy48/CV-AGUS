@@ -4,9 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Models\Concerns\ClearsPortfolioCache;
 
 class Profile extends Model
 {
+    use ClearsPortfolioCache;
+
     protected $fillable = [
         'name',
         'front_degree',

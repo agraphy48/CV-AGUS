@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\ClearsPortfolioCache;
 
 class Course extends Model
 {
+    use ClearsPortfolioCache;
+
     protected $fillable = [
         'code',
         'title',

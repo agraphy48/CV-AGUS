@@ -10,6 +10,7 @@ use App\Models\NewsArticle;
 use App\Models\NewsCategory;
 use App\Models\RssSource;
 use App\Models\User;
+use App\Support\HtmlSanitizer;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -152,7 +153,10 @@ class ArticleGenerationPipeline
         $article = NewsArticle::create([
             'title' => Str::limit((string) ($draft['title'] ?? $item['title']), 250, ''),
             'excerpt' => $draft['excerpt'] ?? null,
-            'content' => $draft['content'] ?? '<p></p>',
+            // AI Writer output is untrusted (its prompt embeds RSS feed text a malicious source
+            // could poison) and goes straight to the public site via dangerouslySetInnerHTML -
+            // sanitize before it ever touches the DB.
+            'content' => HtmlSanitizer::sanitize($draft['content'] ?? '<p></p>'),
             'category_id' => $categoryId,
             'author_id' => $authorId,
             'status' => 'pending_review',
@@ -217,7 +221,8 @@ class ArticleGenerationPipeline
             $updates['title'] = Str::limit((string) $data['edited_title'], 250, '');
         }
         if (! empty($data['edited_content'])) {
-            $updates['content'] = $data['edited_content'];
+            // Same untrusted-output concern as the writer draft above.
+            $updates['content'] = HtmlSanitizer::sanitize($data['edited_content']);
         }
 
         AiGenerationLog::write('review', 'success', "Verdict AI Editor: {$verdict}", articleId: $article->id, providerProfileId: $editor->provider_profile_id, role: 'editor', context: ['usage' => $result['usage'] ?? null]);

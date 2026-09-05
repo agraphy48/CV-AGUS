@@ -16,6 +16,12 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
 
+        // Public news comments are published immediately with no moderation queue, so cap volume
+        // per IP to blunt basic spam/flood attempts without building a full review workflow.
+        RateLimiter::for('comments', function (Request $request) {
+            return Limit::perMinutes(10, 5)->by($request->ip());
+        });
+
         $this->routes(function () {
             Route::middleware('api')
                 ->prefix('api')

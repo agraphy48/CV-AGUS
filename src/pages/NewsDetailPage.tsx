@@ -7,6 +7,32 @@ import {
 import { API_BASE } from '../config';
 import { NewsArticleDetail, NewsArticleSummary, NewsComment, NewsAdBanner } from '../types';
 
+/**
+ * Client-side defense-in-depth HTML sanitizer (paired with backend App\Support\HtmlSanitizer)
+ * to strip script/iframe/object/svg tags, inline on* handlers, and javascript:/data: URLs.
+ */
+function sanitizeHtmlClient(raw: string): string {
+  if (!raw || typeof window === 'undefined') return '';
+  const doc = new DOMParser().parseFromString(raw, 'text/html');
+  doc.querySelectorAll('script, style, iframe, object, embed, form, svg, math, link, meta').forEach((el) => el.remove());
+  doc.querySelectorAll('*').forEach((el) => {
+    for (const attr of Array.from(el.attributes)) {
+      const name = attr.name.toLowerCase();
+      const val = attr.value.trim().toLowerCase();
+      if (name.startsWith('on') || name === 'srcdoc') {
+        el.removeAttribute(attr.name);
+      } else if ((name === 'href' || name === 'src') && /^(javascript|vbscript|data):/i.test(val)) {
+        el.removeAttribute(attr.name);
+      }
+    }
+    if (el.tagName === 'A' && el.hasAttribute('href')) {
+      el.setAttribute('rel', 'noopener noreferrer nofollow');
+      el.setAttribute('target', '_blank');
+    }
+  });
+  return doc.body.innerHTML;
+}
+
 export const NewsDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [article, setArticle] = useState<NewsArticleDetail | null>(null);
@@ -125,7 +151,7 @@ export const NewsDetailPage: React.FC = () => {
             )}
 
             <div className="prose prose-invert prose-amber max-w-none mt-8 text-slate-300 leading-relaxed news-content"
-              dangerouslySetInnerHTML={{ __html: article.content }} />
+              dangerouslySetInnerHTML={{ __html: sanitizeHtmlClient(article.content) }} />
 
             {/* Share */}
             <div className="flex items-center gap-3 mt-8 pt-6 border-t border-slate-800">
@@ -182,7 +208,7 @@ export const NewsDetailPage: React.FC = () => {
                     <img src={ad.image_url} alt={ad.title || 'Iklan'} className="w-full h-40 object-cover" loading="lazy" />
                   </a>
                 ) : ad.html ? (
-                  <div dangerouslySetInnerHTML={{ __html: ad.html }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHtmlClient(ad.html) }} />
                 ) : (
                   <div className="h-40 flex items-center justify-center text-slate-600 text-xs">Ad Space</div>
                 )}

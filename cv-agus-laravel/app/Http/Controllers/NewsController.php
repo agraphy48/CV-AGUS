@@ -6,6 +6,7 @@ use App\Models\NewsArticle;
 use App\Models\NewsCategory;
 use App\Models\NewsComment;
 use App\Models\AdBanner;
+use App\Support\HtmlSanitizer;
 use Illuminate\Http\Request;
 
 class NewsController extends Controller
@@ -24,13 +25,15 @@ class NewsController extends Controller
         }
 
         if ($request->filled('search')) {
-            $query->where(function ($q) use ($request) {
-                $q->where('title', 'like', "%{$request->search}%")
-                    ->orWhere('excerpt', 'like', "%{$request->search}%");
+            $safeSearch = addcslashes(mb_substr(trim((string) $request->search), 0, 100), '%_\\');
+            $query->where(function ($q) use ($safeSearch) {
+                $q->where('title', 'like', "%{$safeSearch}%")
+                    ->orWhere('excerpt', 'like', "%{$safeSearch}%");
             });
         }
 
-        $articles = $query->paginate($request->integer('per_page', 9));
+        $perPage = min(max($request->integer('per_page', 9), 1), 50);
+        $articles = $query->paginate($perPage);
 
         return response()->json([
             'articles' => $articles->map(fn (NewsArticle $a) => $this->summarize($a)),
@@ -66,7 +69,7 @@ class NewsController extends Controller
                 'title' => $article->title,
                 'slug' => $article->slug,
                 'excerpt' => $article->excerpt,
-                'content' => $article->content,
+                'content' => HtmlSanitizer::sanitize($article->content),
                 'featured_image' => $article->featured_image,
                 'video_url' => $article->video_url,
                 'category' => $article->category ? ['id' => $article->category->id, 'name' => $article->category->name, 'slug' => $article->category->slug, 'color' => $article->category->color] : null,
@@ -89,7 +92,12 @@ class NewsController extends Controller
                 ->limit(3)
                 ->get()
                 ->map(fn (NewsArticle $a) => $this->summarize($a)),
-            'ad_banners' => AdBanner::active()->where('position', 'sidebar')->get(['title', 'image_url', 'link_url', 'html']),
+            'ad_banners' => AdBanner::active()->where('position', 'sidebar')->get(['title', 'image_url', 'link_url', 'html'])->map(fn (AdBanner $ad) => [
+                'title' => $ad->title,
+                'image_url' => $ad->image_url,
+                'link_url' => $ad->link_url,
+                'html' => $ad->html ? HtmlSanitizer::sanitize($ad->html) : null,
+            ]),
         ]);
     }
 
@@ -108,8 +116,8 @@ class NewsController extends Controller
         $comment = NewsComment::create([
             'article_id' => $article->id,
             'user_id' => $request->user()?->id,
-            'guest_name' => $request->user() ? null : ($validated['name'] ?? 'Anonim'),
-            'body' => $validated['body'],
+            'guest_name' => $request->user() ? null : (trim(strip_tags((string) ($validated['name'] ?? ''))) ?: 'Anonim'),
+            'body' => trim(strip_tags($validated['body'])),
             'is_approved' => true,
         ]);
 

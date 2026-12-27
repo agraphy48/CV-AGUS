@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Cache\RateLimiter;
 use Illuminate\Support\Facades\Cache;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
 
 /*
@@ -21,11 +22,13 @@ Route::post('/login', function (Request $request) {
         'password' => 'required',
     ]);
 
-    // Throttle login attempts per email to prevent brute force.
+    // Dual rate limiting: per email+IP (5/min) AND per IP global (20/min) to stop brute force & password spraying
     $limiter = app(RateLimiter::class);
-    $key = 'login:' . mb_strtolower($request->email);
-    if ($limiter->tooManyAttempts($key, 5)) {
-        $seconds = $limiter->availableIn($key);
+    $ip = (string) $request->ip();
+    $key = 'login:' . mb_strtolower($request->email) . '|' . $ip;
+    $ipKey = 'login-ip:' . $ip;
+    if ($limiter->tooManyAttempts($key, 5) || $limiter->tooManyAttempts($ipKey, 20)) {
+        $seconds = max($limiter->availableIn($key), $limiter->availableIn($ipKey));
         return response()->json([
             'success' => false,
             'message' => "Terlalu banyak percobaan login. Coba lagi dalam {$seconds} detik.",
@@ -36,6 +39,7 @@ Route::post('/login', function (Request $request) {
 
     if (! $user || ! Hash::check($request->password, $user->password)) {
         $limiter->hit($key, 60);
+        $limiter->hit($ipKey, 60);
         throw ValidationException::withMessages([
             'email' => ['Email atau password salah.'],
         ]);
@@ -322,11 +326,16 @@ Route::middleware(['auth:sanctum', 'can:is-admin'])->prefix('sync')->group(funct
 });
 
 // ============================================================
+// Public Contact API (rate-limited + honeypot anti-spam)
+// ============================================================
+Route::post('/contact', [HomeController::class, 'contact'])->middleware('throttle:contact');
+
+// ============================================================
 // News Portal (public)
 // ============================================================
 Route::prefix('news')->group(function () {
     Route::get('/', [NewsController::class, 'index']);
     Route::get('/{slug}', [NewsController::class, 'show']);
     Route::post('/{slug}/comments', [NewsController::class, 'comment'])->middleware('throttle:comments');
-    Route::post('/ad-track/{id}', [NewsController::class, 'adTrack']);
+    Route::post('/ad-track/{id}', [NewsController::class, 'adTrack'])->middleware('throttle:ad-track');
 });

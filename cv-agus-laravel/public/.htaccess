@@ -5,6 +5,16 @@
 
     RewriteEngine On
 
+    # Force HTTPS (supports direct TLS and Cloudflare / reverse-proxy X-Forwarded-Proto)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Block direct web access to dotfiles and sensitive files (.env, .git, backups, SQL, scripts)
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(env|log|sql|bak|old|orig|swp|ini|sh|yml|yaml|lock)$ - [F,L,NC]
+    RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json|supabase_push\.php|artisan)$ - [F,L,NC]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -18,4 +28,15 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Defense-in-depth fallback security headers for static assets served directly by LiteSpeed/Apache
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+    Header always unset X-Powered-By
+    Header always unset x-turbo-charged-by
 </IfModule>

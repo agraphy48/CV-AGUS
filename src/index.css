@@ -4,7 +4,7 @@
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
-  
+
   h1, h2, h3, .font-display {
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
@@ -37,17 +37,102 @@
   background: #475569;
 }
 
-/* Custom subtle mesh glow */
+/* Studio Glass Bento Cards (aligned with aGraphy v4.0 Dark Studio Stage 2.5D brand) */
 .bento-card {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(14, 20, 36, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .bento-card:hover {
-  border-color: rgba(245, 158, 11, 0.3);
-  box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.38);
+  box-shadow: 0 16px 36px -14px rgba(37, 99, 235, 0.18), 0 8px 24px -12px rgba(245, 158, 11, 0.14);
+}
+
+/* ============================================================================
+   Executive Light Mode Theme Override (html.theme-light)
+   Clean, crisp readability across all existing and new sections
+   ============================================================================ */
+html.theme-light body,
+html.theme-light .theme-root {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html.theme-light canvas {
+  opacity: 0.14 !important;
+}
+
+html.theme-light header {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+}
+
+html.theme-light section,
+html.theme-light footer {
+  border-color: rgba(226, 232, 240, 0.9) !important;
+}
+
+html.theme-light .bg-slate-950,
+html.theme-light .bg-slate-950\/50,
+html.theme-light .bg-slate-950\/60,
+html.theme-light .bg-slate-950\/70,
+html.theme-light .bg-slate-950\/80,
+html.theme-light .bg-slate-950\/85,
+html.theme-light .bg-slate-950\/95 {
+  background-color: rgba(241, 245, 249, 0.92) !important;
+}
+
+html.theme-light .bg-slate-900,
+html.theme-light .bg-slate-900\/70,
+html.theme-light .bg-slate-900\/80,
+html.theme-light .bg-slate-900\/90 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html.theme-light .bento-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+}
+
+html.theme-light .bento-card:hover {
+  border-color: rgba(37, 99, 235, 0.4) !important;
+  box-shadow: 0 14px 30px -12px rgba(37, 99, 235, 0.15);
+}
+
+html.theme-light .border-slate-800,
+html.theme-light .border-slate-800\/60,
+html.theme-light .border-slate-800\/70,
+html.theme-light .border-slate-800\/80 {
+  border-color: rgba(203, 213, 225, 0.85) !important;
+}
+
+html.theme-light .text-white,
+html.theme-light .text-slate-100 {
+  color: #0f172a !important;
+}
+
+html.theme-light .text-slate-200,
+html.theme-light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.theme-light .text-slate-400,
+html.theme-light .text-slate-500 {
+  color: #475569 !important;
+}
+
+html.theme-light .text-amber-200\/90,
+html.theme-light .text-amber-300,
+html.theme-light .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html.theme-light .keep-white,
+html.theme-light .keep-white * {
+  color: #ffffff !important;
 }
 
 /* Preserve colors & dark design when printing / saving as PDF */
@@ -66,7 +151,6 @@
     background: #020617 !important;
   }
 
-  /* Hide app UI chrome (navbar, canvas, other overlays) when printing */
   header,
   nav,
   footer,
@@ -75,7 +159,6 @@
     display: none !important;
   }
 
-  /* Ensure the CV modal content fits within printable area */
   .print-area {
     overflow: visible !important;
     max-height: none !important;
@@ -85,8 +168,8 @@
 }
 
 @keyframes pulse-slow {
-  0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.03); }
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.03); }
 }
 
 .animate-pulse-slow {

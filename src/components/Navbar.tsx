@@ -1,11 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Search, Menu, X, Settings, GraduationCap, LogIn, LogOut, User, Newspaper, KeyRound } from 'lucide-react';
+import {
+  FileText,
+  Search,
+  Menu,
+  X,
+  Settings,
+  GraduationCap,
+  LogIn,
+  User,
+  Newspaper,
+  KeyRound,
+  Sun,
+  Moon,
+  Instagram,
+} from 'lucide-react';
 import { Profile } from '../types';
 import { API_BASE } from '../config';
+import { INSTAGRAM_URL } from '../data/socialLinks';
 
 interface NavbarProps {
   profile: Profile;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
   onOpenCvModal: () => void;
   onOpenSearchModal: () => void;
   onToggleAdminModal: () => void;
@@ -16,22 +33,37 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   profile,
+  theme,
+  onToggleTheme,
   onOpenCvModal,
   onOpenSearchModal,
   onToggleAdminModal,
   onOpenLoginModal,
   isAdmin,
-  loggedInUser
+  loggedInUser,
 }) => {
   const [activeSection, setActiveSection] = useState('hero');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const fullFront = profile.frontDegree || 'Ir.';
+  const fullDegree = profile.degree?.includes('S.Kom.') ? profile.degree : 'S.Kom., M.Kom.';
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
 
-      const sections = ['hero', 'profil', 'profesional', 'pengajaran', 'penelitian', 'pkm', 'penunjang', 'berita', 'kontak'];
+      const sections = [
+        'hero',
+        'profil',
+        'profesional',
+        'instagram-hub',
+        'pengajaran',
+        'penelitian',
+        'pkm',
+        'penunjang',
+        'kontak',
+      ];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -47,23 +79,19 @@ export const Navbar: React.FC<NavbarProps> = ({
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
     { id: 'hero', label: 'Beranda' },
-    { id: 'profil', label: 'Profil' },
-    { id: 'profesional', label: 'Profesional' },
+    { id: 'profil', label: 'Keahlian' },
+    { id: 'profesional', label: 'Proyek' },
+    { id: 'instagram-hub', label: 'IG & Sosmed' },
     { id: 'pengajaran', label: 'Pengajaran' },
-    { id: 'penelitian', label: 'Penelitian' },
-    { id: 'pkm', label: 'PkM' },
-    { id: 'penunjang', label: 'Penunjang' },
+    { id: 'penelitian', label: 'Riset' },
     { id: 'kontak', label: 'Kontak' },
   ];
-
-  // News menu item is a routed page (not an in-page section).
-  const newsLink = { id: 'berita', label: 'Kabar Edukasi', to: '/berita' };
 
   const scrollTo = (id: string) => {
     setMobileMenuOpen(false);
@@ -74,56 +102,64 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-      isScrolled 
-        ? 'bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-2xl shadow-slate-950/50' 
-        : 'bg-transparent py-5'
-    }`}>
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-2xl shadow-slate-950/40'
+          : 'bg-transparent py-4'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
+        <div className="flex items-center justify-between gap-2">
           {/* Logo & Brand */}
-          <a 
-            href="#hero" 
-            onClick={(e) => { e.preventDefault(); scrollTo('hero'); }}
-            className="flex items-center gap-3 group"
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo('hero');
+            }}
+            className="flex items-center gap-3 group min-w-0"
           >
-            <div className="relative">
-              <img 
-                src={profile.avatarUrl} 
+            <div className="relative shrink-0">
+              <img
+                src={profile.avatarUrl}
                 alt={profile.name}
                 width={40}
                 height={40}
                 loading="lazy"
                 decoding="async"
-                className="w-10 h-10 rounded-full object-cover object-top border-2 border-amber-500/60 group-hover:border-amber-400 transition-colors shadow-md shadow-amber-500/10" 
+                className="w-10 h-10 rounded-full object-cover object-top border-2 border-amber-500/60 group-hover:border-amber-400 transition-colors shadow-md"
               />
-              <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-slate-950" title="Aktif Mengajar Semester Ini"></span>
+              <span
+                className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-slate-950"
+                title="Aktif · POLSRI & Kedukan Aksara"
+              />
             </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-bold text-slate-100 text-sm sm:text-base group-hover:text-amber-400 transition-colors tracking-tight">
-                  {profile.frontDegree ? `${profile.frontDegree} ` : ''}{profile.name} <span className="text-amber-400 font-semibold">{profile.degree}</span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1 truncate">
+                <span className="font-bold text-slate-100 text-xs sm:text-sm group-hover:text-amber-400 transition-colors tracking-tight truncate">
+                  {fullFront} {profile.name},{' '}
+                  <span className="text-amber-400 font-semibold">{fullDegree}</span>
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 font-mono tracking-tight flex items-center gap-1">
-                <GraduationCap className="w-3 h-3 text-amber-500/80" />
-                POLSRI • Manajemen Informatika
+              <p className="text-[10px] text-slate-400 font-mono tracking-tight flex items-center gap-1 truncate">
+                <GraduationCap className="w-3 h-3 text-amber-500/80 shrink-0" />
+                POLSRI • AI, Cybersecurity & Audit TI
               </p>
             </div>
           </a>
 
           {/* Desktop Nav Items */}
-          <nav className="hidden lg:flex items-center gap-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-md shadow-inner">
+          <nav className="hidden xl:flex items-center gap-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 relative ${
-                    isActive 
-                      ? 'text-amber-400 font-semibold bg-amber-500/10 border border-amber-500/30' 
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'text-amber-400 font-semibold bg-amber-500/10 border border-amber-500/30'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                   }`}
                 >
@@ -132,105 +168,127 @@ export const Navbar: React.FC<NavbarProps> = ({
               );
             })}
             <Link
-              to={newsLink.to}
-              className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 text-amber-400 font-semibold bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20"
+              to="/berita"
+              className="px-3 py-1.5 rounded-full text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition-all inline-flex items-center gap-1"
             >
-              <span className="inline-flex items-center gap-1.5">
-                <Newspaper className="w-3.5 h-3.5" /> {newsLink.label}
-              </span>
+              <Newspaper className="w-3.5 h-3.5" /> Berita
             </Link>
           </nav>
 
           {/* Action Buttons */}
-          <div className="hidden lg:flex items-center gap-2.5">
-            {/* Login / User Button */}
+          <div className="hidden lg:flex items-center gap-2">
+            {/* Dark / Light Theme Toggle */}
+            <button
+              onClick={onToggleTheme}
+              aria-label="Ubah mode terang atau gelap"
+              title={theme === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap'}
+              className="p-2 rounded-lg bg-slate-900/90 text-amber-400 border border-slate-800 hover:border-amber-500/50 transition-all"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            {/* Quick Search */}
+            <button
+              onClick={onOpenSearchModal}
+              className="p-2 rounded-lg bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all"
+              title="Cari publikasi, mata kuliah, atau PkM (Ctrl + K)"
+            >
+              <Search className="w-4 h-4 text-amber-400" />
+            </button>
+
+            {/* Primary Instagram Funnel Button in Sticky Header */}
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="keep-white inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white shadow-md shadow-pink-500/20 hover:opacity-95 transition-all"
+              title="Ikuti @agraphies di Instagram"
+            >
+              <Instagram className="w-3.5 h-3.5" />
+              <span>@agraphies</span>
+            </a>
+
+            {/* Unduh CV */}
+            <button
+              onClick={onOpenCvModal}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition-all"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>CV</span>
+            </button>
+
+            {/* Login / Admin Controls */}
             {loggedInUser ? (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                <User className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">{loggedInUser.name}</span>
+              <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                  <User className="w-3.5 h-3.5" />
+                </div>
+                <button
+                  onClick={onToggleAdminModal}
+                  className={`p-2 rounded-lg text-xs transition-all border ${
+                    isAdmin
+                      ? 'bg-amber-500/20 text-amber-400 border-amber-500/50'
+                      : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
+                  }`}
+                  title="Kelola Data Portfolio"
+                >
+                  <Settings className="w-4 h-4" />
+                </button>
               </div>
             ) : (
-              <>
+              <div className="flex items-center gap-1.5">
                 <a
                   href={`${API_BASE}/login`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
-                  title="Login ke Dashboard Admin"
+                  className="p-2 rounded-lg bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
+                  title="Login Dashboard Admin"
                 >
-                  <LogIn className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Login</span>
+                  <LogIn className="w-4 h-4" />
                 </a>
                 <button
                   onClick={onOpenLoginModal}
                   className="p-2 rounded-lg text-slate-500 bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
-                  title="Login Editor Lokal (sinkron Riwayat Pekerjaan/Proyek)"
+                  title="Login Editor Lokal"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                 </button>
-              </>
+              </div>
             )}
-
-            {/* Search Palette Button */}
-            <button
-              onClick={onOpenSearchModal}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all shadow-sm group"
-              title="Cari publikasi, mata kuliah, atau PkM (Ctrl + K)"
-            >
-              <Search className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
-              <span className="hidden md:inline">Cari...</span>
-              <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-slate-800 rounded border border-slate-700">
-                Ctrl K
-              </kbd>
-            </button>
-
-            {/* Admin Toggle — only visible to logged-in users */}
-            {loggedInUser && (
-              <button
-                onClick={onToggleAdminModal}
-                className={`p-2 rounded-lg text-xs transition-all border ${
-                  isAdmin 
-                    ? 'bg-amber-500/20 text-amber-400 border-amber-500/50 shadow-lg shadow-amber-500/20' 
-                    : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white hover:border-slate-700'
-                }`}
-                title="Kelola Data Portfolio"
-              >
-                <Settings className="w-4 h-4" />
-              </button>
-            )}
-
-            {/* Download CV */}
-            <button
-              onClick={onOpenCvModal}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-md shadow-amber-500/20 hover:shadow-amber-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Unduh CV</span>
-            </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex lg:hidden items-center gap-2">
+          {/* Mobile Controls */}
+          <div className="flex lg:hidden items-center gap-1.5">
             <button
-              onClick={onOpenSearchModal}
-              className="p-2 text-slate-300 hover:text-white bg-slate-900 rounded-lg border border-slate-800"
+              onClick={onToggleTheme}
+              aria-label="Toggle tema"
+              className="p-2 text-amber-400 bg-slate-900 rounded-lg border border-slate-800"
             >
-              <Search className="w-4 h-4 text-amber-400" />
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram @agraphies"
+              className="keep-white p-2 rounded-lg bg-gradient-to-r from-pink-500 to-amber-500 text-white"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Menu navigasi"
               className="p-2 text-slate-300 hover:text-white bg-slate-900 rounded-lg border border-slate-800"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-
         </div>
       </div>
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-slate-950/95 border-b border-slate-800 px-4 py-4 backdrop-blur-xl animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden bg-slate-950/95 border-b border-slate-800 px-4 py-4 backdrop-blur-xl">
           <div className="flex flex-col gap-1.5 mb-4">
             {navLinks.map((link) => (
               <button
@@ -248,57 +306,44 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Link
               to="/berita"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 text-left px-4 py-2.5 rounded-lg text-sm font-medium text-amber-400 font-semibold bg-amber-500/10 border-l-4 border-amber-400"
+              className="flex items-center gap-2 text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10 border-l-4 border-amber-400"
             >
               <Newspaper className="w-4 h-4" /> Kabar Edukasi
             </Link>
           </div>
 
           <div className="flex flex-col gap-2 pt-3 border-t border-slate-800">
-            {loggedInUser ? (
-              <div className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30">
-                <User className="w-4 h-4" />
-                <span>{loggedInUser.name}</span>
-              </div>
-            ) : (
-              <>
-                <a
-                  href={`${API_BASE}/login`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-slate-300 bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition-all"
-                >
-                  <LogIn className="w-4 h-4" />
-                  <span>Login Dashboard Admin</span>
-                </a>
-                <button
-                  onClick={() => { setMobileMenuOpen(false); onOpenLoginModal(); }}
-                  className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-[11px] text-slate-500 bg-slate-900/60 border border-slate-800"
-                >
-                  <KeyRound className="w-3.5 h-3.5" />
-                  <span>Login Editor Lokal (sinkron data)</span>
-                </button>
-              </>
-            )}
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="keep-white w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white"
+            >
+              <Instagram className="w-4 h-4" />
+              <span>Ikuti @agraphies di Instagram</span>
+            </a>
 
             <button
-              onClick={() => { setMobileMenuOpen(false); onOpenCvModal(); }}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenCvModal();
+              }}
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950"
             >
               <FileText className="w-4 h-4" />
               <span>Unduh Curriculum Vitae (CV)</span>
             </button>
 
-            {loggedInUser && (
-              <button
-                onClick={() => { setMobileMenuOpen(false); onToggleAdminModal(); }}
-                className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-slate-300 bg-slate-900 border border-slate-800"
-              >
-                <Settings className="w-4 h-4 text-amber-400" />
-                <span>{isAdmin ? 'Mode Editor Aktif' : 'Kelola Data Portfolio'}</span>
-              </button>
-            )}
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenSearchModal();
+              }}
+              className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs text-slate-300 bg-slate-900 border border-slate-800"
+            >
+              <Search className="w-4 h-4 text-amber-400" />
+              <span>Cari Konten & Publikasi</span>
+            </button>
           </div>
         </div>
       )}

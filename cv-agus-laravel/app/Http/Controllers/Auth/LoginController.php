@@ -18,10 +18,12 @@ class LoginController extends Controller
         ]);
 
         $limiter = app(RateLimiter::class);
-        $key = 'web-login:' . mb_strtolower($credentials['email']);
+        $ip = (string) $request->ip();
+        $key = 'web-login:' . mb_strtolower($credentials['email']) . '|' . $ip;
+        $ipKey = 'web-login-ip:' . $ip;
 
-        if ($limiter->tooManyAttempts($key, 5)) {
-            $seconds = $limiter->availableIn($key);
+        if ($limiter->tooManyAttempts($key, 5) || $limiter->tooManyAttempts($ipKey, 20)) {
+            $seconds = max($limiter->availableIn($key), $limiter->availableIn($ipKey));
             throw ValidationException::withMessages([
                 'email' => ["Terlalu banyak percobaan login. Coba lagi dalam {$seconds} detik."],
             ]);
@@ -35,6 +37,7 @@ class LoginController extends Controller
         }
 
         $limiter->hit($key, 60);
+        $limiter->hit($ipKey, 60);
 
         return back()->withErrors([
             'email' => 'Email atau password salah.',

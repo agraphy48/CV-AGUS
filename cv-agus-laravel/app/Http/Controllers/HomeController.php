@@ -41,21 +41,33 @@ class HomeController extends Controller
 
     public function search(Request $request)
     {
-        $query = $request->get('q');
-        
+        $validated = $request->validate([
+            'q' => 'nullable|string|max:100',
+        ]);
+
+        $raw = trim((string) ($validated['q'] ?? ''));
+        if ($raw === '') {
+            return response()->json(['courses' => [], 'publications' => [], 'pkmProjects' => []]);
+        }
+
+        $query = addcslashes($raw, '%_\\');
+
         $courses = Course::where('title', 'like', "%{$query}%")
             ->orWhere('code', 'like', "%{$query}%")
             ->orWhere('description', 'like', "%{$query}%")
+            ->limit(25)
             ->get();
 
         $publications = Publication::where('title', 'like', "%{$query}%")
             ->orWhere('abstract', 'like', "%{$query}%")
             ->orWhere('journal_or_conference', 'like', "%{$query}%")
+            ->limit(25)
             ->get();
 
         $pkmProjects = PkmProject::where('title', 'like', "%{$query}%")
             ->orWhere('description', 'like', "%{$query}%")
             ->orWhere('location', 'like', "%{$query}%")
+            ->limit(25)
             ->get();
 
         return response()->json([
@@ -119,20 +131,52 @@ class HomeController extends Controller
 
     public function contact(Request $request)
     {
+        // Anti-bot honeypot field: silent accept for bots without sending email
+        if (filled($request->input('website'))) {
+            if ($request->expectsJson()) {
+                return response()->json(['success' => true, 'message' => 'Pesan berhasil dikirim!']);
+            }
+            return back()->with('success', 'Pesan berhasil dikirim!');
+        }
+
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'subject' => 'required|string|max:255',
-            'message' => 'required|string',
+            'name' => 'required|string|min:2|max:120',
+            'email' => 'required|email:rfc|max:180',
+            'category' => 'nullable|string|max:100',
+            'subject' => 'required|string|min:3|max:180',
+            'message' => 'required|string|min:5|max:3000',
         ]);
 
-        // Send email or store contact message
-        // For now, we'll just return a success response
-        \Mail::raw($validated['message'], function ($mail) use ($validated) {
-            $mail->to('agus.setiawan@polsri.ac.id')
-                ->subject($validated['subject'])
-                ->from($validated['email'], $validated['name']);
-        });
+        // Sanitize header-injectable newlines & strip raw HTML tags
+        $cleanName = trim(preg_replace('/[\r\n]+/', ' ', strip_tags($validated['name'])));
+        $cleanSubject = trim(preg_replace('/[\r\n]+/', ' ', strip_tags($validated['subject'])));
+        $cleanCategory = trim(preg_replace('/[\r\n]+/', ' ', strip_tags((string) ($validated['category'] ?? 'Umum'))));
+        $cleanMessage = trim(strip_tags($validated['message']));
+        $recipient = env('CONTACT_TO_EMAIL', 'agus48@polsri.ac.id');
+
+        $body = "Pesan Baru dari Website agus.portal-egn.com\n"
+            . "Nama     : {$cleanName}\n"
+            . "Email    : {$validated['email']}\n"
+            . "Kategori : {$cleanCategory}\n"
+            . "Subjek   : {$cleanSubject}\n\n"
+            . $cleanMessage;
+
+        try {
+            \Mail::raw($body, function ($mail) use ($validated, $cleanName, $cleanSubject, $recipient) {
+                $mail->to($recipient)
+                    ->replyTo($validated['email'], $cleanName)
+                    ->subject("[Portal Agus] {$cleanSubject}");
+            });
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Contact mail delivery failed: ' . $e->getMessage());
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Pesan berhasil dikirim! Pak Agus akan merespons dalam 1–2 hari kerja.',
+            ]);
+        }
 
         return back()->with('success', 'Pesan berhasil dikirim! Saya akan menghubungi Anda segera.');
     }

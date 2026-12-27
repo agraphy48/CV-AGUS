@@ -8,6 +8,7 @@ import { PenelitianSection } from './components/PenelitianSection';
 import { PkmSection } from './components/PkmSection';
 import { PenunjangSection } from './components/PenunjangSection';
 import { ProfesionalSection } from './components/ProfesionalSection';
+import { SocialHubSection } from './components/SocialHubSection';
 import { NewsTeaser } from './components/NewsTeaser';
 import { KontakSection } from './components/KontakSection';
 import { Footer } from './components/Footer';
@@ -42,7 +43,21 @@ export default function App() {
   // CRUD) — always start from the bundled defaults and let the mount-time
   // fetch below fill in the real data, so a stale local cache can never mask
   // a fresh admin edit.
-  const [profile, setProfile] = useState<Profile>(initialProfile);
+  const [profile, setProfile] = useState<Profile>({
+    ...initialProfile,
+    frontDegree: initialProfile.frontDegree || 'Ir.',
+    degree: 'S.Kom., M.Kom.',
+    email: 'agus48@polsri.ac.id',
+  });
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    const saved = localStorage.getItem('agus_theme');
+    return saved === 'light' ? 'light' : 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-light', theme === 'light');
+    localStorage.setItem('agus_theme', theme);
+  }, [theme]);
   const [courses, setCourses] = useState<Course[]>(initialCourses);
   const [publications, setPublications] = useState<Publication[]>(initialPublications);
   const [booksAndHKI, setBooksAndHKI] = useState<BookHKI[]>(initialBooksAndHKI);
@@ -72,11 +87,11 @@ export default function App() {
         const p = data.profile;
         if (p) {
           setProfile({
-            name: p.name, frontDegree: p.frontDegree, degree: p.degree, title: p.title,
+            name: p.name, frontDegree: p.frontDegree || 'Ir.', degree: p.degree?.includes('S.Kom.') ? p.degree : 'S.Kom., M.Kom.', title: p.title,
             institution: p.institution, department: p.department,
             studyProgram: p.studyProgram, nidn: p.nidn, nip: p.nip,
             functionalRank: p.functionalRank, kumPoints: p.kumPoints,
-            employmentStatus: p.employmentStatus, email: p.email,
+            employmentStatus: p.employmentStatus, email: 'agus48@polsri.ac.id',
             officeLocation: p.officeLocation, bio: p.bio,
             scholarStats: p.scholarStats, profiles: p.profiles,
             avatarUrl: p.avatarUrl, heroImageUrl: p.heroImageUrl,
@@ -198,7 +213,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 relative font-sans selection:bg-amber-500 selection:text-slate-950">
+    <div className="theme-root min-h-screen bg-slate-950 text-slate-100 relative font-sans selection:bg-amber-500 selection:text-slate-950 transition-colors duration-300">
       
       {/* Dynamic Animated Canvas Shader Background */}
       <ShaderCanvas />
@@ -206,6 +221,8 @@ export default function App() {
       {/* Navigation Header */}
       <Navbar
         profile={profile}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onOpenCvModal={() => setIsCvModalOpen(true)}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
         onToggleAdminModal={() => {
@@ -234,6 +251,9 @@ export default function App() {
           workExperiences={workExperiences}
           projects={projects}
         />
+
+        {/* 03 • LATEST ON INSTAGRAM & SOCIAL MEDIA HUB (Conversion Funnel) */}
+        <SocialHubSection />
 
         {/* 03 • DHARMA 1: PENGAJARAN Section */}
         <PengajaranSection

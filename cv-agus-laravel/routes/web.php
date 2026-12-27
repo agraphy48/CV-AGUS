@@ -28,10 +28,10 @@ if (file_exists($spaIndex)) {
     Route::redirect('/', '/login');
 }
 
-Route::get('/search', [HomeController::class, 'search'])->name('search');
+Route::get('/search', [HomeController::class, 'search'])->middleware('throttle:search')->name('search');
 Route::get('/cv/download', [HomeController::class, 'downloadCv'])->name('cv.download');
 Route::get('/cv/download-dark', [HomeController::class, 'downloadCvDark'])->name('cv.downloadDark');
-Route::post('/contact', [HomeController::class, 'contact'])->name('contact.send');
+Route::post('/contact', [HomeController::class, 'contact'])->middleware('throttle:contact')->name('contact.send');
 
 // Redirect Filament's heavy admin login to our lightweight version
 Route::redirect('/admin/login', '/login');
@@ -42,7 +42,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'authenticate'])->name('login.post');
 });
 
-Route::match(['get', 'post'], '/logout', [LoginController::class, 'logout'])->name('logout');
+Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
 // Redirect legacy admin URLs to Filament
 Route::middleware('auth')->group(function () {

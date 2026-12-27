@@ -3,6 +3,7 @@
 namespace App\Services\Ai;
 
 use App\Models\AiProviderProfile;
+use App\Support\UrlGuard;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Throwable;
@@ -29,9 +30,11 @@ class OpenAiCompatibleClient
         $url = $this->profile->resolvedBaseUrl() . '/chat/completions';
 
         try {
+            UrlGuard::assertPublicHttpUrl($url);
             $response = Http::withToken($this->profile->api_key)
                 ->timeout(75)
                 ->connectTimeout(10)
+                ->withoutRedirecting()
                 ->retry(1, 500, throw: false)
                 ->post($url, [
                     'model' => $this->profile->model,

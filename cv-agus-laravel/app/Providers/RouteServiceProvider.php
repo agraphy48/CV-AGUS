@@ -22,6 +22,18 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinutes(10, 5)->by($request->ip());
         });
 
+        RateLimiter::for('contact', function (Request $request) {
+            return Limit::perMinutes(10, 3)->by($request->ip());
+        });
+
+        RateLimiter::for('search', function (Request $request) {
+            return Limit::perMinute(30)->by($request->ip());
+        });
+
+        RateLimiter::for('ad-track', function (Request $request) {
+            return Limit::perMinute(30)->by($request->ip());
+        });
+
         $this->routes(function () {
             Route::middleware('api')
                 ->prefix('api')

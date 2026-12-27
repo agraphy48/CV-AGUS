@@ -2,6 +2,7 @@
 
 namespace App\Services\Ai;
 
+use App\Support\UrlGuard;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use SimpleXMLElement;
@@ -20,12 +21,14 @@ class RssFeedService
     public function fetch(string $url): array
     {
         try {
+            UrlGuard::assertPublicHttpUrl($url);
             $response = Http::timeout(15)
                 ->connectTimeout(8)
+                ->withoutRedirecting()
                 ->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; CV-AGUS-AI-Generator/1.0)'])
                 ->get($url);
         } catch (Throwable $e) {
-            Log::warning("RSS fetch failed for {$url}: " . $e->getMessage());
+            Log::warning("RSS fetch blocked/failed for {$url}: " . $e->getMessage());
 
             return [];
         }
@@ -45,7 +48,7 @@ class RssFeedService
     public function parse(string $xml): array
     {
         libxml_use_internal_errors(true);
-        $doc = simplexml_load_string($xml);
+        $doc = simplexml_load_string($xml, SimpleXMLElement::class, LIBXML_NONET | LIBXML_NOCDATA);
         libxml_clear_errors();
 
         if ($doc === false) {

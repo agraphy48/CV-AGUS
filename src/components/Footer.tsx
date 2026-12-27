@@ -4,7 +4,6 @@ import {
   Instagram,
   AtSign,
   Share2,
-  MessageCircle,
   Send,
   ShieldCheck,
 } from 'lucide-react';
@@ -94,7 +93,6 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
                   {ch.id === 'instagram' && <Instagram className="w-3.5 h-3.5" />}
                   {ch.id === 'threads' && <AtSign className="w-3.5 h-3.5" />}
                   {ch.id === 'facebook' && <Share2 className="w-3.5 h-3.5" />}
-                  {ch.id === 'whatsapp' && <MessageCircle className="w-3.5 h-3.5" />}
                   {ch.id === 'telegram' && <Send className="w-3.5 h-3.5" />}
                   <span>{ch.name}</span>
                 </a>

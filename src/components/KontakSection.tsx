@@ -9,12 +9,11 @@ import {
   Building2,
   ExternalLink,
   Instagram,
-  MessageCircle,
   AlertCircle,
 } from 'lucide-react';
 import { Profile } from '../types';
 import { API_BASE } from '../config';
-import { INSTAGRAM_URL, SOCIAL_CHANNELS } from '../data/socialLinks';
+import { INSTAGRAM_URL } from '../data/socialLinks';
 
 interface KontakSectionProps {
   profile: Profile;
@@ -34,8 +33,6 @@ export const KontakSection: React.FC<KontakSectionProps> = ({ profile }) => {
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const whatsappUrl =
-    SOCIAL_CHANNELS.find((c) => c.id === 'whatsapp')?.url || 'https://wa.me/6285378587299';
   const contactEmail = 'agus48@polsri.ac.id';
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -63,7 +60,7 @@ export const KontakSection: React.FC<KontakSectionProps> = ({ profile }) => {
       });
 
       if (res.status === 429) {
-        setErrorMessage('Terlalu banyak pengiriman pesan. Mohon tunggu beberapa menit atau hubungi via WhatsApp.');
+        setErrorMessage('Terlalu banyak pengiriman pesan. Mohon tunggu beberapa menit atau kirim pesan melalui email / DM Instagram.');
         return;
       }
 
@@ -86,14 +83,14 @@ export const KontakSection: React.FC<KontakSectionProps> = ({ profile }) => {
         website: '',
       });
     } catch {
-      setErrorMessage('Koneksi ke server terputus. Silakan kirim pesan langsung melalui WhatsApp atau email.');
+      setErrorMessage('Koneksi ke server terputus. Silakan kirim pesan langsung melalui email resmi atau DM Instagram @agraphies.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="kontak" className="py-16 md:py-24 relative border-t border-slate-800/60">
+    <section id="kontak" className="py-12 sm:py-16 md:py-24 relative border-t border-slate-800/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12">
@@ -120,11 +117,11 @@ export const KontakSection: React.FC<KontakSectionProps> = ({ profile }) => {
               <div className="space-y-3.5 text-xs">
                 <div className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
                   <Mail className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] font-mono text-slate-400 uppercase">Email Resmi Akademik</p>
                     <a
                       href={`mailto:${contactEmail}`}
-                      className="font-bold text-slate-100 hover:text-amber-400 text-sm transition-colors mt-0.5 block"
+                      className="font-bold text-slate-100 hover:text-amber-400 text-sm transition-colors mt-0.5 block break-all"
                     >
                       {contactEmail}
                     </a>
@@ -149,29 +146,27 @@ export const KontakSection: React.FC<KontakSectionProps> = ({ profile }) => {
                   <div>
                     <p className="text-[10px] font-mono text-slate-400 uppercase">Jam Layanan & Konsultasi</p>
                     <p className="font-bold text-slate-200 mt-0.5">Senin – Jumat: 09.00 – 16.00 WIB</p>
-                    <p className="text-slate-400 mt-0.5">Respons tercepat via WhatsApp & DM Instagram @agraphies</p>
+                    <p className="text-slate-400 mt-0.5">Respons tercepat via DM Instagram @agraphies & Email Resmi</p>
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                 <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="keep-white flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Chat WhatsApp</span>
-                </a>
-                <a
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="keep-white flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-amber-500 text-white transition-all"
+                  className="keep-white flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white shadow-md transition-all"
                 >
-                  <Instagram className="w-4 h-4" />
+                  <Instagram className="w-4 h-4 shrink-0" />
                   <span>DM Instagram</span>
+                </a>
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-500/40 transition-all"
+                >
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>Kirim Email</span>
                 </a>
               </div>
 

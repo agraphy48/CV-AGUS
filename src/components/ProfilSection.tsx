@@ -64,7 +64,7 @@ function renderPillarIcon(id: string) {
 
 export const ProfilSection: React.FC<ProfilSectionProps> = ({ profile }) => {
   return (
-    <section id="profil" className="py-16 md:py-24 relative border-t border-slate-800/60 bg-slate-950/50">
+    <section id="profil" className="py-12 sm:py-16 md:py-24 relative border-t border-slate-800/60 bg-slate-950/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -145,7 +145,7 @@ export const ProfilSection: React.FC<ProfilSectionProps> = ({ profile }) => {
 
               <div className="space-y-3.5">
                 <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-emerald-500/35 transition-colors">
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                     <div>
                       <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300 font-semibold mb-1">
                         Profesi Insinyur (Ir.) & Asesor Kompetensi BNSP
@@ -155,14 +155,14 @@ export const ProfilSection: React.FC<ProfilSectionProps> = ({ profile }) => {
                         Sertifikasi kompetensi asesor nasional BNSP untuk evaluasi tata kelola, audit keamanan, dan standar mutu sistem TI.
                       </p>
                     </div>
-                    <span className="text-xs font-mono text-emerald-400 bg-slate-900 px-2 py-1 rounded border border-slate-800 shrink-0">
+                    <span className="self-start text-xs font-mono text-emerald-400 bg-slate-900 px-2 py-1 rounded border border-slate-800 shrink-0">
                       Aktif
                     </span>
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-amber-500/35 transition-colors">
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                     <div>
                       <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-300 font-semibold mb-1">
                         S2 — Magister Ilmu Komputer (M.Kom.)
@@ -170,14 +170,14 @@ export const ProfilSection: React.FC<ProfilSectionProps> = ({ profile }) => {
                       <h4 className="text-sm font-bold text-white">Universitas Bina Darma Palembang</h4>
                       <p className="text-xs text-slate-300 mt-1">Fokus Riset: Algoritma Data Mining, AI & Sistem Informasi Manajemen</p>
                     </div>
-                    <span className="text-xs font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded border border-slate-800 shrink-0">
+                    <span className="self-start text-xs font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded border border-slate-800 shrink-0">
                       2014 - 2016
                     </span>
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-sky-500/35 transition-colors">
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                     <div>
                       <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/20 text-sky-300 font-semibold mb-1">
                         S1 — Teknik Informatika (S.Kom.)
@@ -185,7 +185,7 @@ export const ProfilSection: React.FC<ProfilSectionProps> = ({ profile }) => {
                       <h4 className="text-sm font-bold text-white">Universitas Sriwijaya (UNSRI)</h4>
                       <p className="text-xs text-slate-300 mt-1">Fokus: Arsitektur Basis Data & Rekayasa Web</p>
                     </div>
-                    <span className="text-xs font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded border border-slate-800 shrink-0">
+                    <span className="self-start text-xs font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded border border-slate-800 shrink-0">
                       2007 - 2011
                     </span>
                   </div>

@@ -10,7 +10,6 @@ import {
   Instagram,
   ShieldCheck,
   Cpu,
-  MessageCircle,
   Send,
   Share2,
   AtSign,
@@ -29,7 +28,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCvModal }) => {
   const fullDegree = profile.degree?.includes('S.Kom.') ? profile.degree : 'S.Kom., M.Kom.';
 
   return (
-    <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
+    <section id="hero" className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Positioning, Value Proposition & Instagram Funnel */}
@@ -37,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCvModal }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="lg:col-span-7 space-y-6"
+            className="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0"
           >
             {/* Status & BNSP Assessor Badges */}
             <div className="flex flex-wrap items-center gap-2">
@@ -57,12 +56,12 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCvModal }) => {
             </div>
 
             {/* Name & Sharp Positioning Headline */}
-            <div className="space-y-3">
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-white tracking-tight leading-[1.12]">
+            <div className="space-y-2.5 sm:space-y-3">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold text-white tracking-tight leading-[1.14] break-words">
                 {fullFront} {profile.name},{' '}
                 <span className="text-amber-400 font-serif-heading font-semibold">{fullDegree}</span>
               </h1>
-              <p className="text-base sm:text-xl font-semibold text-amber-200/90 leading-snug">
+              <p className="text-sm sm:text-lg md:text-xl font-semibold text-amber-200/90 leading-snug">
                 Membangun Sistem AI Lokal, Pertahanan Siber & Arsitektur Web Enterprise yang Terukur.
               </p>
             </div>
@@ -75,37 +74,39 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCvModal }) => {
             </p>
 
             {/* Primary CTA Funnel -> Instagram (@agraphies) + Secondary Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <motion.a
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="keep-white flex items-center gap-2.5 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 transition-all"
+                className="keep-white w-full sm:w-auto flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 transition-all"
               >
-                <Instagram className="w-4 h-4" />
+                <Instagram className="w-4 h-4 shrink-0" />
                 <span>Ikuti Insight AI & Tech di Instagram</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </motion.a>
 
-              <a
-                href="#profesional"
-                className="flex items-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all"
-              >
-                <span>Proyek Unggulan</span>
-              </a>
+              <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3">
+                <a
+                  href="#profesional"
+                  className="flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all"
+                >
+                  <span>Proyek Unggulan</span>
+                </a>
 
-              <button
-                onClick={onOpenCvModal}
-                className="flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 hover:border-amber-500/40 transition-all"
-              >
-                <FileSpreadsheet className="w-4 h-4 text-amber-400" />
-                <span>Unduh CV (PDF)</span>
-              </button>
+                <button
+                  onClick={onOpenCvModal}
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 hover:border-amber-500/40 transition-all"
+                >
+                  <FileSpreadsheet className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>Unduh CV</span>
+                </button>
+              </div>
             </div>
 
-            {/* Active 5-Channel Social Strip */}
+            {/* Active 4-Channel Social Strip */}
             <div className="pt-1 flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mr-1">
                 Kanal Aktif:
@@ -125,7 +126,6 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCvModal }) => {
                   {ch.id === 'instagram' && <Instagram className="w-3.5 h-3.5" />}
                   {ch.id === 'threads' && <AtSign className="w-3.5 h-3.5" />}
                   {ch.id === 'facebook' && <Share2 className="w-3.5 h-3.5" />}
-                  {ch.id === 'whatsapp' && <MessageCircle className="w-3.5 h-3.5" />}
                   {ch.id === 'telegram' && <Send className="w-3.5 h-3.5" />}
                   <span>{ch.name}</span>
                 </a>

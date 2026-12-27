@@ -5,7 +5,6 @@ import {
   ExternalLink,
   Play,
   Sparkles,
-  MessageCircle,
   Send,
   Share2,
   AtSign,
@@ -49,8 +48,6 @@ function renderSocialIcon(id: SocialChannel['id'], className = 'w-5 h-5') {
       return <AtSign className={className} />;
     case 'facebook':
       return <Share2 className={className} />;
-    case 'whatsapp':
-      return <MessageCircle className={className} />;
     case 'telegram':
       return <Send className={className} />;
   }
@@ -60,12 +57,12 @@ export const SocialHubSection: React.FC = () => {
   return (
     <section
       id="instagram-hub"
-      className="py-16 md:py-24 relative border-t border-slate-800/60 overflow-hidden"
+      className="py-12 sm:py-16 md:py-24 relative border-t border-slate-800/60 overflow-x-clip"
     >
-      {/* Subtle studio floor spotlight backdrop */}
+      {/* Subtle studio floor spotlight backdrop (responsive width -> zero mobile overflow) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto w-[720px] h-[340px] rounded-full bg-gradient-to-r from-pink-500/10 via-blue-500/15 to-amber-500/10 blur-3xl"
+        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto w-[min(720px,95vw)] h-[280px] sm:h-[340px] rounded-full bg-gradient-to-r from-pink-500/10 via-blue-500/15 to-amber-500/10 blur-3xl"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -93,27 +90,27 @@ export const SocialHubSection: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
               <motion.a
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="keep-white inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 transition-all"
+                className="keep-white w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 transition-all"
               >
-                <Instagram className="w-5 h-5" />
+                <Instagram className="w-5 h-5 shrink-0" />
                 <span>Follow @agraphies di Instagram</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
               </motion.a>
 
               <a
                 href={BIO_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 transition-all"
               >
-                <Gift className="w-4 h-4" />
+                <Gift className="w-4 h-4 shrink-0" />
                 <span>Brankas Prompt & E-Book</span>
               </a>
             </div>
@@ -168,7 +165,7 @@ export const SocialHubSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* All 5 Active Social Channels Hub */}
+        {/* All 4 Active Public Social Channels Hub (Balanced 4-col Desktop / 2x2 Tablet / 1-col Mobile) */}
         <div className="mt-10">
           <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
             <div className="flex items-center gap-2">
@@ -178,11 +175,11 @@ export const SocialHubSection: React.FC = () => {
               </h3>
             </div>
             <span className="text-xs font-mono text-slate-400">
-              Instagram · Threads · Facebook · WhatsApp · Telegram
+              Instagram · Threads · Facebook · Telegram
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {SOCIAL_CHANNELS.map((ch, idx) => (
               <motion.a
                 key={ch.id}

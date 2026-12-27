@@ -1,7 +1,7 @@
 import { Project } from '../types';
 
 export interface SocialChannel {
-  id: 'instagram' | 'threads' | 'facebook' | 'whatsapp' | 'telegram';
+  id: 'instagram' | 'threads' | 'facebook' | 'telegram';
   name: string;
   handle: string;
   url: string;
@@ -43,15 +43,6 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
     tagline: 'Video edukasi teknologi, dokumentasi seminar, & komunitas praktisi IT',
     cta: 'Ikuti Facebook',
     accentGradient: 'from-blue-600 to-indigo-600',
-  },
-  {
-    id: 'whatsapp',
-    name: 'WhatsApp',
-    handle: '+62 853-7858-7299',
-    url: 'https://wa.me/6285378587299?text=Halo%20Pak%20Agus%2C%20saya%20melihat%20profil%20Bapak%20di%20agus.portal-egn.com%20dan%20ingin%20berdiskusi.',
-    tagline: 'Konsultasi proyek AI/Web, Audit TI BNSP, & undangan pembicara/workshop',
-    cta: 'Chat WhatsApp',
-    accentGradient: 'from-emerald-500 to-green-600',
   },
   {
     id: 'telegram',

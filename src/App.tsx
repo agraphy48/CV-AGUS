@@ -213,7 +213,7 @@ export default function App() {
   };
 
   return (
-    <div className="theme-root min-h-screen bg-slate-950 text-slate-100 relative font-sans selection:bg-amber-500 selection:text-slate-950 transition-colors duration-300">
+    <div className="theme-root min-h-screen overflow-x-clip bg-slate-950 text-slate-100 relative font-sans selection:bg-amber-500 selection:text-slate-950 transition-colors duration-300">
       
       {/* Dynamic Animated Canvas Shader Background */}
       <ShaderCanvas />

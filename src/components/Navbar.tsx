@@ -118,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               e.preventDefault();
               scrollTo('hero');
             }}
-            className="flex items-center gap-3 group min-w-0"
+            className="flex items-center gap-2.5 sm:gap-3 group min-w-0 max-w-[calc(100vw-9.5rem)] lg:max-w-[260px] xl:max-w-none"
           >
             <div className="relative shrink-0">
               <img
@@ -149,15 +149,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </a>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden xl:flex items-center gap-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-md">
+          {/* Desktop Nav Items (visible cleanly from lg:1024px+ so zero missing nav gap!) */}
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-slate-900/80 p-1 xl:p-1.5 rounded-full border border-slate-800/80 backdrop-blur-md shrink-0">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+                  className={`px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-medium transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? 'text-amber-400 font-semibold bg-amber-500/10 border border-amber-500/30'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
@@ -169,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
             <Link
               to="/berita"
-              className="px-3 py-1.5 rounded-full text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition-all inline-flex items-center gap-1"
+              className="px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition-all inline-flex items-center gap-1 whitespace-nowrap"
             >
               <Newspaper className="w-3.5 h-3.5" /> Berita
             </Link>
@@ -286,9 +286,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile & Tablet Drawer Navigation (<1024px) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-slate-950/95 border-b border-slate-800 px-4 py-4 backdrop-blur-xl">
+        <div className="lg:hidden bg-slate-950/95 border-b border-slate-800 px-4 py-4 backdrop-blur-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto shadow-2xl">
           <div className="flex flex-col gap-1.5 mb-4">
             {navLinks.map((link) => (
               <button

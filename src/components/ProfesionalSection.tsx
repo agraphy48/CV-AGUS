@@ -45,7 +45,7 @@ export const ProfesionalSection: React.FC<ProfesionalSectionProps> = ({
   return (
     <section
       id="profesional"
-      className="py-16 md:py-24 relative border-t border-slate-800/60 bg-slate-950/50"
+      className="py-12 sm:py-16 md:py-24 relative border-t border-slate-800/60 bg-slate-950/50"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}

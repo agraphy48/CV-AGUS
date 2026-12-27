@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   Instagram,
@@ -14,7 +15,6 @@ import {
 import {
   SOCIAL_CHANNELS,
   INSTAGRAM_URL,
-  BIO_STORE_URL,
   INSTAGRAM_HIGHLIGHTS,
   SocialChannel,
 } from '../data/socialLinks';
@@ -104,15 +104,13 @@ export const SocialHubSection: React.FC = () => {
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </motion.a>
 
-              <a
-                href={BIO_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/bio"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 transition-all"
               >
                 <Gift className="w-4 h-4 shrink-0" />
                 <span>Brankas Prompt & E-Book</span>
-              </a>
+              </Link>
             </div>
           </div>
 

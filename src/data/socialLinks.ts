@@ -56,7 +56,7 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
 ];
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/agraphies/';
-export const BIO_STORE_URL = 'https://sosmed.kedukanaksara.com/bio';
+export const BIO_STORE_URL = 'https://agus.portal-egn.com/bio';
 
 export interface ExpertisePillar {
   id: string;

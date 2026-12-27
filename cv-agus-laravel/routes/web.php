@@ -21,7 +21,9 @@ use App\Http\Controllers\Auth\LoginController;
 // redirects to the admin login as before.
 $spaIndex = public_path('spa/index.html');
 if (file_exists($spaIndex)) {
-    $serveSpa = fn () => response(file_get_contents($spaIndex), 200)->header('Content-Type', 'text/html');
+    $serveSpa = fn () => response(file_get_contents($spaIndex), 200)
+        ->header('Content-Type', 'text/html; charset=utf-8')
+        ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     Route::get('/', $serveSpa);
     Route::fallback($serveSpa);
 } else {

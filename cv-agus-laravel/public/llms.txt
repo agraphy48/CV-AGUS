@@ -1,0 +1,30 @@
+# Ir. Agus Setiawan, S.Kom., M.Kom. — Official Profile & Knowledge Hub
+
+> Official academic portfolio, AI & Multi-Agent Systems engineering showcase, Cybersecurity & BNSP IT Audit credentials, and free AI prompt vault of Ir. Agus Setiawan, S.Kom., M.Kom. (Politeknik Negeri Sriwijaya & Kedukan Aksara, Palembang, Indonesia).
+
+## Primary Pages
+- [Home / Academic & Engineering Portfolio](https://agus.portal-egn.com/): Complete profile, Bento expertise pillars, featured projects, Tridharma teaching/research/community service, and verified contact form.
+- [Link Bio, Free Prompt Vault & E-Book Store](https://agus.portal-egn.com/bio): 4 free copy-ready AI/Cybersecurity/Digital Health prompts, 3 premium PDF e-books (Agentic AI, Cybersecurity Enterprise, AI Digital Marketing), and consulting services.
+- [Kabar Edukasi & Tech Articles](https://agus.portal-egn.com/berita): Curated technology, AI, cybersecurity, and vocational education articles.
+
+## Core Expertise & Credentials
+- **Affiliation:** Lecturer, D4 Manajemen Informatika, Politeknik Negeri Sriwijaya (POLSRI) & Lead Architect, Kedukan Aksara AI-Server Lab.
+- **Certification:** Asesor Kompetensi BNSP — Skema Audit Teknologi Informasi.
+- **Specializations:** Local-first LLM, Multi-Agent Systems (RAG/LightRAG, LangGraph, MCP), Explainable AI (XAI), Full-Stack Web Engineering (React, Next.js, Laravel, Python/FastAPI), Cybersecurity Penetration Testing & OWASP ASVS Hardening.
+
+## Flagship Projects
+1. **Hermes Tridarma / Agraphies:** Offline-first local Multi-Agent AI ecosystem for research, teaching, academic writing, coding, and cybersecurity.
+2. **Proyek Pengembangan Web Pupuk Indonesia:** Enterprise corporate web application (Phase 1 completed).
+3. **Aplikasi Manajemen Sekolah Terintegrasi:** 1 km GPS geofenced attendance, clash-free auto-scheduling, parent portal, curriculum report cards, and diploma printing.
+4. **Aplikasi Penetration Testing & Bug Hunting:** Automated OWASP Top 10 / ASVS web & server security auditing system.
+5. **Explainable AI (XAI) Malaria Vulnerability Research:** Environmental & climate modeling using transparent SHAP/XAI methods.
+
+## Official Ecosystem & Social Profiles
+- Instagram (Primary): https://www.instagram.com/agraphies/
+- Threads: https://www.threads.net/@agraphies
+- Facebook: https://www.facebook.com/895280280345662
+- Telegram: https://t.me/aGraphybot
+- Portal Teknologi Info Nusantara: https://portal-egn.com/
+- AI Server & Agent Hub: https://ai.kedukanaksara.com/
+- CBT Edukasi: https://edukasi.portal-egn.com/
+- Contact Email: agus48@polsri.ac.id
